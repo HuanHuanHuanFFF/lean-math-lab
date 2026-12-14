@@ -4,6 +4,7 @@
 
 | 题目 | 入口 |
 |---|---|
+| JSP-000031 / Fermat–Catalan | [累计归约、条件推论与核验](tasks/JSP-000031-FermatCatalan/OVERVIEW.md) · [固定题面](tasks/JSP-000031-FermatCatalan/README.md) |
 | F1 / A071999 | [题目与研究入口](tasks/F1-A071999/README.md) |
 | M1 / Hypercomb | [题目与研究入口](tasks/M1-Hypercomb/README.md) |
 | B686 / Four | [题目与研究入口](tasks/B686-Four/README.md) |
@@ -16,6 +17,8 @@
 [全部批次目录](CATALOG.md) · [材料去重与历史路径恢复](../docs/ARTIFACTS.md)
 
 ## 新任务与历史调查
+
+- [2026-11-22 重大猜想的下游证明待办](2026-11-22-条件推论待办.md)（031、143、009、1025）。
 
 - 新建或接续遵循[目录与批次规则](../docs/STRUCTURE.md)，数学目标和验收字段参考[任务模板](../.agents/skills/lean-research/assets/task.md)，变化字段写到本批。
 - [候选优先级](赏金猎人候选优先级.md)、[首批候选调查](2026-09-06-数学研究候选清单.md)、[基础设施候选](2026-09-06-Lean基础设施候选.md)保留调查当时的状态，已立项题目以上表为入口。

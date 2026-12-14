@@ -1,0 +1,94 @@
+{
+  "verifier": "/root/b699_contribution_scope",
+  "observedAtUtc": "2026-10-06T13:46:14.324761+00:00",
+  "runId": 37471585643,
+  "sourceCommit": "417c4bd94e907d13f7449ae4bb4d85a8c46b5ba2",
+  "classification": "trusted cache interpreter bootstrap thread-creation exception; no candidate proof execution",
+  "failedModule": "Cache.Cli",
+  "leanReturnCode": -6,
+  "bootstrapWrapperExitCode": 1,
+  "stderrDiagnostic": "libc++abi lean::exception failed to create thread",
+  "actualTrustedCompilerFlags": [
+    "--memory=768",
+    "--threads=1"
+  ],
+  "rlimitASBytesFromFixedRunnerSource": 3221225472,
+  "physicalAvailableBytesAtFailureStage": 15568674816,
+  "cpuAffinityCount": 4,
+  "visibleCgroupLimits": [
+    {
+      "kind": "cgroup2",
+      "membership": "/system.slice/hosted-compute-agent.service",
+      "mountRoot": "/",
+      "mountpoint": "/sys/fs/cgroup",
+      "directory": "/sys/fs/cgroup/system.slice/hosted-compute-agent.service",
+      "memoryLimit": "max",
+      "memoryCurrent": "5131218944",
+      "inactiveFileReclaimableBytes": 4659859456,
+      "cpuQuota": "max 100000"
+    },
+    {
+      "kind": "cgroup2",
+      "membership": "/system.slice/hosted-compute-agent.service",
+      "mountRoot": "/",
+      "mountpoint": "/sys/fs/cgroup",
+      "directory": "/sys/fs/cgroup/system.slice",
+      "memoryLimit": "max",
+      "memoryCurrent": "7693664256",
+      "inactiveFileReclaimableBytes": 6644453376,
+      "cpuQuota": "max 100000"
+    },
+    {
+      "kind": "cgroup2",
+      "membership": "/system.slice/hosted-compute-agent.service",
+      "mountRoot": "/",
+      "mountpoint": "/sys/fs/cgroup",
+      "directory": "/sys/fs/cgroup",
+      "memoryLimit": null,
+      "memoryCurrent": null,
+      "inactiveFileReclaimableBytes": 6671626240,
+      "cpuQuota": null
+    }
+  ],
+  "diskAvailableBytes": 87825002496,
+  "diagnosisBoundary": "AS limit constrains virtual addresses, not RSS. It can block thread/runtime reservations; log lacks peakVMS/thread/pids data, so it is a plausible cause rather than uniquely proved. Existing j1 excludes missing thread-flag diagnosis. No measured physical exhaustion proved.",
+  "candidateCompileCount": 0,
+  "proofAccepted": false,
+  "passedTrustedStages": [
+    "source-policy",
+    "fixed-fc-source",
+    "toolchain-extract",
+    "lake-fixed-environment"
+  ],
+  "actualLeanFingerprint": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "lake": "60330ab6f07dce20f3fa9ebb08e8b984ea9549eac172afeb15d9d2227060e2b3",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+    "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+  },
+  "evidence": {
+    "resource-cache-tool-serial.json": {
+      "path": "D:\\ResearchArtifacts\\b699-contribution-validation-20261006\\37471585643\\resource-cache-tool-serial.json",
+      "bytes": 8881,
+      "sha256": "4af1b79e4efb0aeabfa89c20a8ebf9d4d3e4756e39405ee011581868f3adc0ad"
+    },
+    "STAGES.json": {
+      "path": "D:\\ResearchArtifacts\\b699-contribution-validation-20261006\\37471585643\\STAGES.json",
+      "bytes": 5288,
+      "sha256": "4716d77f27626738de8ce0c0e933df4ba5691bd8d74d7c9b5ba539ac65ea594d"
+    },
+    "BINARIES.json": {
+      "path": "D:\\ResearchArtifacts\\b699-contribution-validation-20261006\\37471585643\\BINARIES.json",
+      "bytes": 478,
+      "sha256": "6d92707e2920202a55252fa011cd7a74ea52f182f0762ac3faa40b6e497464e3"
+    },
+    "cache-tool-serial.log": {
+      "path": "D:\\ResearchArtifacts\\b699-contribution-validation-20261006\\37471585643\\cache-tool-serial.log",
+      "bytes": 1151,
+      "sha256": "ebb81384f16144b801b038822137d523559d022d8afdd6cac9d8925f3c57b080"
+    }
+  },
+  "recommendedBoundedCorrection": "replace trusted bootstrap virtual-AS ceiling with actual Docker2GiB RSS memory/memory-swap equal, pids256,cpus1; keepM768/j1 and addElab.async=false; fixed source readonly/output-only writable, actual cgroupguard; no source7/pins/literal/std3 changes",
+  "correctedRunnerActualAcceptance": "pending fixed source review and real execution"
+}
