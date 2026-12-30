@@ -1,0 +1,19 @@
+# Index eight: an infinite family reduced without a height assumption
+
+**Status at first checkpoint (2026-12-30).** Paper argument and self-contained exact Python cover. The general prime-power and row-divisibility lemmas have compiled in local pinned Lean. The full 210-slope finite part is being checked; do not call the family kernel-certified until the final theorem and its dependencies have been replayed.
+
+**Proposition.** For every legal triple with `i=8`, if the denominator of `j/n` in lowest terms divides 420, the required common prime exists. In particular, a bad row at this index must be divisible by **at least one of 8,9,25,49**. The first statement is stronger: it also excludes columns in many rows divisible by those powers. It is not an exclusion of the whole index.
+
+Write `j=am,n=bm`, with coprime positive `a,b` and `2a≤b`. Suppose there is no common prime ≥8. For a shift `0≤t<8`, let `p^e` be a full prime-power component of `n−t` with `p>7`. Such a prime exceeds 8, as 8 is composite. By Lucas, the least digit `n mod p=t<8` forces `p|C(n,8)`. Thus `p∤C(n,j)`; the carry-free rule forces `r=j mod p^e≤n mod p^e=t`. Multiplying by `b` gives `p^e | at−br` because `bj=an`. Now put `t=0`: every such full component of n divides j. If n has none of `8,9,25,49` as a divisor, its remaining 2,3,5,7 part divides 420. Then `n|420j`; equivalently `b|420`. This proves the implication from the slope claim to the stated necessary condition on the whole row.
+
+**Finite reduction.** For each t=1,…,7, set `K_t=0` if any determinant `at−br`, `0≤r≤t`, vanishes (this marks a resonant shift, not a modulus). Otherwise let `K_t` be the lcm of their positive absolute values after removing powers of 2,3,5,7. If none of `8,9,25,49` divides `x=n−t`, its full small-prime part is exactly `gcd(x,420)`. Prime-power transfer then requires
+```
+             x | gcd(x,420) K_t,             K_t > 0.
+```
+Both the applicability test and that gcd depend only on `n mod 88200`. A positive x dividing that positive right side is at most the right side, giving an inclusive upper bound n≤t+gcd(x,420)K_t **for every row in that residue class**, not just a sampled row.
+
+The verifier enumerates every divisor b≥2 of 420 and each coprime 1≤a≤b/2. Because b divides 88200, `m mod (88200/b)` parametrizes all possible row residues. For each residue at least one nonresonant applicable t exists (checked, not assumed); use the minimum bound and then take the maximum over residues for each slope. For every positive m within that inclusive bound with 8<am, the verifier finds an applicable t for which the necessary divisibility fails. No arithmetic on giant binomial coefficients is needed. Distinct slopes: 210; residue/slope pairs: 469,350; maximum cap among slopes: 2,569,394; positive multipliers up to their individual caps (before applying 8<j): 127,934; survivors: zero.
+
+Run `python3 verify/row8.py` from this batch. All arithmetic is integral. `lean/RowCriterion.lean` proves the transfer, full-power row criterion, low-digit direct witness and `zero_row`. `lean/SlopePacket.lean` proves soundness of numerical high/low packets. These claims are different from saying the conjecture holds for *all* j at index eight.
+
+**Attribution.** The local determinant mechanism is present in Plasma AI's [indices 4 and 5](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/indices_4_5_row_zero) and [general effective row-zero bound](https://erdosproblems.ai/wiki/research/erdos_699/methods/details/row_zero_effective); full prime-power transfer also predates this batch in this repository and Paul Lee’s [Lean work](https://github.com/Paulee314/erdos699-lean). This batch constructs and verifies the explicit eight-index family using an lcm certificate, not a new Lucas theorem. No claim of publication priority.
