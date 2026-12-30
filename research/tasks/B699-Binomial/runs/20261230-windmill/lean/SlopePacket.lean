@@ -28,6 +28,17 @@ def checkRange (bound depth : ℕ) (f : ℕ → Bool) : Bool :=
   decide (bound ≤ 2^depth) &&
   treeAll (fun k => if k < bound then f k else true) depth 0
 
+/-- Combine separately kernel-checked blocks; bounding the normalization
+memory per assertion does not alter the boolean being proved. -/
+theorem treeAll_join {f : ℕ → Bool} {h start : ℕ}
+    (hl : treeAll f h start = true) (hr : treeAll f h (start + 2^h) = true) :
+    treeAll f (h+1) start = true := by simp [treeAll, hl, hr]
+
+theorem checkRange_intro {bound depth : ℕ} {f : ℕ → Bool} (hb : bound ≤ 2^depth)
+    (ht : treeAll (fun x => if x < bound then f x else true) depth 0 = true) :
+    checkRange bound depth f = true := by
+  exact Bool.and_eq_true_iff.mpr ⟨decide_eq_true hb, ht⟩
+
 theorem checkRange_sound {bound depth : ℕ} {f : ℕ → Bool}
     (hc : checkRange bound depth f = true) {x : ℕ} (hx : x < bound) : f x = true := by
   have h := Bool.and_eq_true_iff.mp hc
