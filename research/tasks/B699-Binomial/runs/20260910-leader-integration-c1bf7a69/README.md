@@ -13,6 +13,6 @@
 
 这次没有整理旧纸面目录，也没有更改旧源码、原验证器、pins、CI或正式库导入。现有历史报告的局部前沿保持原文，以本快照说明交付间的覆盖关系。
 
-接管本批先读 [handoff.md](handoff.md)；控制中心职责见 [根目录 LEADER.md](../../../../../LEADER.md)。会话卡住的诊断与纠正规则来源见 [session-recovery.md](session-recovery.md)。
+接管本批先读 [handoff.md](handoff.md)；控制中心职责见 [已归档的 LEADER.md](../../../../../docs/archive/LEADER.md)。会话卡住的诊断与纠正规则来源见 [session-recovery.md](session-recovery.md)。
 
 原 ZIP 保存在本轮下载附件，Git 中的文本成员保持原字节；恢复说明见[原件保存](../../../../external-results/20260910-web-results-c1bf7a69/ARCHIVES.md)。四份最终任务文件在 `prompts/`；发布完成后由 handoff 链入。

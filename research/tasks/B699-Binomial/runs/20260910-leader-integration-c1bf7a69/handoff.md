@@ -10,4 +10,4 @@
 
 证据边界：没有新数学或Lean验收；huan验收和VPS阻塞按原报告保存。CI不能覆盖全部research或提高证据等级；文档CI按AGENTS非阻塞，最终状态以本PR检查为准。
 
-接续入口：[LEADER](../../../../../LEADER.md)、[frontier](frontier.md)、[验收](acceptance.md)、[分支](BRANCHES.md)、[恢复诊断](session-recovery.md)。下一动作由用户合并PR并派发四份提示词，后续Leader按实际新交付继续接收。
+接续入口：[LEADER](../../../../../docs/archive/LEADER.md)、[frontier](frontier.md)、[验收](acceptance.md)、[分支](BRANCHES.md)、[恢复诊断](session-recovery.md)。下一动作由用户合并PR并派发四份提示词，后续Leader按实际新交付继续接收。

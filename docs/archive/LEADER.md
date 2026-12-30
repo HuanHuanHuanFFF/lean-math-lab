@@ -1,10 +1,12 @@
+> **已归档** · 以下是旧调度记录，原指令和权限已失效。[归档说明](README.md) · [返回研究题目](../../research/README.md)
+
 # Leader：任务指挥调度中心
 
-Leader 负责维护当前状态、安排研究与核验任务、控制资源、整合已交付成果并持续给出下一项可执行任务。数学审读、证书复跑、Lean 实现、编译和公理审计全部交给具名执行者或核验者；Leader 根据他们的记录登记结果，不自行核验数学。职责由 [AGENTS.md](AGENTS.md) 触发。
+Leader 负责维护当前状态、安排研究与核验任务、控制资源、整合已交付成果并持续给出下一项可执行任务。数学审读、证书复跑、Lean 实现、编译和公理审计全部交给具名执行者或核验者；Leader 根据他们的记录登记结果，不自行核验数学。职责由 [AGENTS.md](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/AGENTS.md) 触发。
 
 ## 接管与状态
 
-1. 读取 AGENTS、[目录与归属规则](docs/STRUCTURE.md)、题目入口和本轮调度记录。先保护本地修改，再读取相关 run 的 frontier、acceptance、handoff；旧 run 身份、来源和原始记录保留。
+1. 读取 AGENTS、[目录与归属规则](../../docs/STRUCTURE.md)、题目入口和本轮调度记录。先保护本地修改，再读取相关 run 的 frontier、acceptance、handoff；旧 run 身份、来源和原始记录保留。
 2. 查看实际 main、Leader 和来源分支的提交、PR 状态及已提供的核验记录。分别登记研究交付、技术接受、代码发布和合并；聊天中的“正在发布”不等于已 push，工作流绿灯不等于覆盖完整原题。
 3. 每个任务记录目标、负责人、写入范围、固定输入、可用权限、验收者、最后已交付结果、阻塞和下一步。使用“已拟定／用户已派发／执行中／已交付／待核验／已接受／已推送／已整合”等准确状态，绑定记录时点。不能仅凭共享文件声称可控制另一个会话。
 
@@ -15,7 +17,7 @@ Leader 负责维护当前状态、安排研究与核验任务、控制资源、�
 - 自动化协作：用户已说明后续消息可能由其电脑上的Luna Max发送。将此类内容登记为代理提案、投递回执或结果转述；Leader结合原件与失败边界决定方向，不把提案直接当作用户变更目标或授权。Luna负责投递与回传。按既有授权自主推进；实际读取/采用须由交付来源记录确认。
 
 - 先读取原题、现有结果及缺口，再给研究者能减少未知范围或打开具体证明链的任务。按已有方法和接口分配优先方向，保留改法、跨指标统一结论和精确反例的空间；不把下标大小或剩余项数当作难度排序。
-- 每份任务先按 [AGENTS.md 的委派规则](AGENTS.md#task-ownership-and-delegation)判断数学不确定性和执行难度，自动选择模型与推理档位；任务正文记录分类、模型、档位、目标、实际可访问材料、写入范围、预算、检查与发布责任。验证也按具体难度分类；模型调整保留原任务、证据和截止点。提示词使用 Prompt Entropy；代理文档使用 Writing for Agents。跨环境任务提供自包含输入包或可访问的固定来源，不能把 Leader 的 scratch 路径当作 huan 或网页会话的本地路径。
+- 每份任务先按 [AGENTS.md 的委派规则](https://github.com/HuanHuanHuanFFF/lean-math-lab/blob/1f32febca87ccf9c390e0d9ca42fbb9e3847aa69/AGENTS.md#task-ownership-and-delegation)判断数学不确定性和执行难度，自动选择模型与推理档位；任务正文记录分类、模型、档位、目标、实际可访问材料、写入范围、预算、检查与发布责任。验证也按具体难度分类；模型调整保留原任务、证据和截止点。提示词使用 Prompt Entropy；代理文档使用 Writing for Agents。跨环境任务提供自包含输入包或可访问的固定来源，不能把 Leader 的 scratch 路径当作 huan 或网页会话的本地路径。
 - 附件交付：发出需要资料包的任务提示词前，先把所需原件、必要上游依赖、完整任务正文和阅读入口整理成一份可下载ZIP，与提示词一起交付。每份提示词明确唯一附件文件名及包内任务路径；多个任务共用同一包时逐一写明。资料或任务更新后同步提供新包，使用户只需复制对应提示词并附一个ZIP即可投递。
 - 把资源预检、依赖恢复和代表性编译交给执行者。采用所在机器的实际限额与负载，内存重任务先串行；每轮按实际峰值调批量，不把 CI runner 与 huan 或 Work 容器视为同一机器。
 - 独立任务以已交付输入开工，不等待其他研究者本轮的新结果。用户明确要求先合并时保留该顺序；否则已授权任务可采用固定 Leader 提交或冻结资料开工，不额外添加等待 PR 的闸门。
@@ -55,18 +57,18 @@ Leader 负责维护当前状态、安排研究与核验任务、控制资源、�
 
 ## 当前入口
 
-先读[VPS 接管记录](research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/notes/20260914-vps-leader-takeover.md)，再从[canonical 当前状态](research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/CURRENT_STATUS.md)接续。十份交付统一在[成果索引](research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/DELIVERIES.md)。A已交回nonic新成果，旧疑似卡住状态已更新，见[最新接收评估](research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/notes/20260914-a-nonic-assessment.md)；B与误收B任务的新D两份i3成果保留准确身份。用户要求下一轮三份自主选法提示词，已准备[v3任务与共用附件](research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/intake/20260914-open-next-round-v3/DISPATCH.md)，由用户投递，新D恢复i4–i8及跨指标主责；没有自动启动数学研究。最多两路实质研究并发，Lean继续暂停。整理后commit/push按上方持续授权执行，不重复询问；此前c69a037与578a33a仅本地提交，实际远端发布须核对ref，见[发布记录](research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/intake/20260914-leader-publication/README.md)。
+先读[VPS 接管记录](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/notes/20260914-vps-leader-takeover.md)，再从[canonical 当前状态](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/CURRENT_STATUS.md)接续。十份交付统一在[成果索引](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/DELIVERIES.md)。A已交回nonic新成果，旧疑似卡住状态已更新，见[最新接收评估](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/notes/20260914-a-nonic-assessment.md)；B与误收B任务的新D两份i3成果保留准确身份。用户要求下一轮三份自主选法提示词，已准备[v3任务与共用附件](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/intake/20260914-open-next-round-v3/DISPATCH.md)，由用户投递，新D恢复i4–i8及跨指标主责；没有自动启动数学研究。最多两路实质研究并发，Lean继续暂停。整理后commit/push按上方持续授权执行，不重复询问；此前c69a037与578a33a仅本地提交，实际远端发布须核对ref，见[发布记录](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-joint-58-c8c256bc/intake/20260914-leader-publication/README.md)。
 
 以下历史批次位于当前VPS稀疏检出的范围之外；本地路径未物化不表示材料已删除。需要读取时按接管记录的固定来源恢复，当前十份交付从上方成果索引进入。
 
-上一接收从 [2026-09-12 R7 三路新成果与下一轮任务](research/tasks/B699-Binomial/runs/20260912-leader-r7-continuation-c8c256bc/README.md) 进入：A 的 i9 全局约束、B 的双侧素数幂消费者、D 的五因子与平方根整行消费者，另补收D上一轮误接B任务的单侧a≤21闭合；当前D仍为D。A继续i9，B转向一般混合余因子，D保留自由探索。三份修订任务共用v2完整附件。R7 未减少，作者证据、独立接受和发布状态分别登记。
+上一接收从 [2026-09-12 R7 三路新成果与下一轮任务](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-continuation-c8c256bc/README.md) 进入：A 的 i9 全局约束、B 的双侧素数幂消费者、D 的五因子与平方根整行消费者，另补收D上一轮误接B任务的单侧a≤21闭合；当前D仍为D。A继续i9，B转向一般混合余因子，D保留自由探索。三份修订任务共用v2完整附件。R7 未减少，作者证据、独立接受和发布状态分别登记。
 
-上一接收从 [2026-09-12 R7 成果整合与三路接续](research/tasks/B699-Binomial/runs/20260912-leader-r7-intake-4fe8697e/README.md) 进入：A 的 i14 全域纸面闭合与 i9 有限消费者、B 的平方行、C 的最小接口、D 的补指标与共同见证、E 的外部定理及审读修正。研究前沿、技术接受和发布状态分别见本批记录。
+上一接收从 [2026-09-12 R7 成果整合与三路接续](../../research/tasks/B699-Binomial/runs/20260912-leader-r7-intake-4fe8697e/README.md) 进入：A 的 i14 全域纸面闭合与 i9 有限消费者、B 的平方行、C 的最小接口、D 的补指标与共同见证、E 的外部定理及审读修正。研究前沿、技术接受和发布状态分别见本批记录。
 
-上一接收从 [2026-09-11 B 两轮成果接收与调度状态](research/tasks/B699-Binomial/runs/20260911-leader-intake-b-6e18713b/README.md) 进入：精确内容与共同进位、百万约分分子子族闭合，以及 B 的下一轮接续任务。来源、证据等级与剩余参数见本批记录。
+上一接收从 [2026-09-11 B 两轮成果接收与调度状态](../../research/tasks/B699-Binomial/runs/20260911-leader-intake-b-6e18713b/README.md) 进入：精确内容与共同进位、百万约分分子子族闭合，以及 B 的下一轮接续任务。来源、证据等级与剩余参数见本批记录。
 
-上一接收入口：[三指标闭合、光滑窗口与统一核](research/tasks/B699-Binomial/runs/20260911-leader-intake-bc-824984da/README.md)，保留为该次接收快照。
+上一接收入口：[三指标闭合、光滑窗口与统一核](../../research/tasks/B699-Binomial/runs/20260911-leader-intake-bc-824984da/README.md)，保留为该次接收快照。
 
-上一调度入口：[B699 调度与 huan 接续](research/tasks/B699-Binomial/runs/20260911-leader-dispatch-f71b38c0/README.md)，其前沿与数量为当时快照。
+上一调度入口：[B699 调度与 huan 接续](../../research/tasks/B699-Binomial/runs/20260911-leader-dispatch-f71b38c0/README.md)，其前沿与数量为当时快照。
 
-历史来源：[上一批整合](research/tasks/B699-Binomial/runs/20260910-leader-integration-ad35779e/README.md)。其他题目从 [研究索引](research/README.md) 找到入口。
+历史来源：[上一批整合](../../research/tasks/B699-Binomial/runs/20260910-leader-integration-ad35779e/README.md)。其他题目从 [研究索引](../../research/README.md) 找到入口。
