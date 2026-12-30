@@ -1,11 +1,10 @@
 # Index eight: all reciprocal columns by an integer-gap argument
 
-**Paper proof with two independent exact finite checks, 2026-12-30.**
+**Complete locked Lean 4.33.1 certification and two independent finite checks, 2026-12-30.**
 For every original triple with i=8, 8<j≤⌊n/2⌋ and j|n, the required common
 prime exists. The potential ratio b=n/j and the column j are *both*
 unbounded in the statement. This differs from the earlier fixed list of
-denominators and from a numerical row cutoff. The complete theorem is not
-here claimed Lean-certified.
+denominators and from a numerical row cutoff. The entire implication is now checked by the Lean kernel.
 
 Assume a bad reciprocal triple n=bj. The zero-shift transfer implies that b
 has no prime factors above seven. If the 2,3,5,7-part of n divides L=420,
@@ -63,7 +62,7 @@ proof of the complete periodic row cover, not an axiom or a Python Boolean.
 The locked compiler reports only `propext`, `Classical.choice`, and `Quot.sound`.
 Rebuild from the repository root with a fresh output directory:
 `bash research/tasks/B699-Binomial/runs/20261230-windmill/verify/replay-eight-den.sh /tmp/windmill-eight-bound`.
-This checkpoint alone does **not** formalize the finite denominator elimination below.
+This earlier standalone checkpoint covered the height; the subsequent complete kernel certificate also covers the finite denominator elimination below.
 
 ### Exhausting the bounded ratios
 
@@ -90,3 +89,12 @@ arbitrarily large j without iterating over all rows below a global height.
 
 The common-prime conclusion is only for the original indicated family.
 No claim of worldwide priority; see the [public frontier](frontier.md).
+
+### Complete kernel replay
+
+The final theorem `Windmill699.index_eight_of_column_dvd` compiled through all 809 local modules, with only `propext`, `Classical.choice`, and `Quot.sound`. It does not assume a height cutoff, an external finite search, or a primality oracle. The generator supplies fixed denominators, prime-power lists, and a balanced lookup tree; Lean checks the list coverage, primality, modular masks, exclusions, and the original conclusion. The fixed prime lists are checked by integer identities, not trusted from Python. See [packet soundness](lean/EightPacket.lean), [coverage and gluing](lean/EightIndex.lean), and the [separate generator](verify/generate_eight_packets.py). The roughly two million small divisor endpoints are not stored as duplicated proof artifacts.
+
+From the repository root with the pinned Lake environment:
+~~~sh
+bash research/tasks/B699-Binomial/runs/20261230-windmill/verify/replay-eight.sh /tmp/windmill-full-eight
+~~~
