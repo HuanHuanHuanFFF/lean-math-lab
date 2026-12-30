@@ -54,6 +54,17 @@ this implies b≤2215G as well. In all cases b≤11,163,600. The integer—not
 just asymptotic—separation from 150G is essential at this four-by-four
 boundary.
 
+### Kernel checkpoint: the entire unbounded analytic reduction
+
+`eight_reciprocal_den_certified` in [EightDenCertified.lean](lean/EightDenCertified.lean)
+has no table assumption: it takes the original legal column, n=bj and absence
+of a common prime and proves b≤11,163,600. Its dependencies include a kernel
+proof of the complete periodic row cover, not an axiom or a Python Boolean.
+The locked compiler reports only `propext`, `Classical.choice`, and `Quot.sound`.
+Rebuild from the repository root with a fresh output directory:
+`bash research/tasks/B699-Binomial/runs/20261230-windmill/verify/replay-eight-den.sh /tmp/windmill-eight-bound`.
+This checkpoint alone does **not** formalize the finite denominator elimination below.
+
 ### Exhausting the bounded ratios
 
 Only 2,203 positive 7-smooth denominators in [2,11163600] remain. For a
