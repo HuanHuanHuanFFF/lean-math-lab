@@ -1,6 +1,6 @@
 # Elementary height and separation bounds, at every fixed index
 
-**Paper proof, 2026-12-30; not a full solution or a claim of priority.** Let a *bad* triple mean exactly a failure of the original common-prime assertion with its weak threshold. Let
+**Status, 2026-12-30: theorem (1) and its two refinements are now independently stated and proved in Lean 4.33.1; the smooth-part corollary (2) below is a paper deduction, not yet separately replayed. This is not a full solution or a claim of priority.** Let a *bad* triple mean exactly a failure of the original common-prime assertion with its weak threshold. Let
 \[
  s=i-1\ge1,\quad L=\operatorname{lcm}(1,\ldots,s),\quad
  m=\pi(s),\qquad H=\begin{cases}i&i\text{ prime},\\1&\text{otherwise}.\end{cases}
@@ -49,3 +49,5 @@ Write \(S(n)\) for the part of \(n\) supported on primes \(<i\), and now take \(
 For \(b<m+2\), (1) gives the fixed cutoff \(s+HL((m+1)s)^{s+1}\). This proves, in particular, a fully explicit polynomial height bound in the smooth part of the *original* row, hence a positive-power lower bound for that part on any infinite sequence of bad triples. It does **not** bound \(S(n)\) itself or prove finiteness at any whole index.
 
 **Comparison.** Plasma AI's [effective row-zero reduction](https://erdosproblems.ai/wiki/research/erdos_699/methods/details/row_zero_effective) already proves effective finiteness for bounded \(S(n)\) and supplies the exact-slope determinant reduction with the \(p=i\) factor. That proof invokes the Bugeaud–Evertse–Győry bound on S-parts of polynomial values. Here the simultaneous tame/nonmultiple lemma avoids that invocation, makes the power in (2) explicit and handles every signed affine offset, not just a ray. Earlier [September work in this repository](../../../../external-results/20260910-web-results-c1bf7a69/previous-reviews/B699-shifted-slope-review-20260909.md) treats shifted slopes at index three; [Plasma's cubic midpoint estimate](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_residue_groups) is stronger than this theorem at that particular index and slope. No improvement over either in its strongest specialist regime, or literature-first claim, is asserted.
+
+**Formal replay.** From the repository root, use the locked toolchain and dependencies, then run `bash research/tasks/B699-Binomial/runs/20261230-windmill/verify/replay-affine.sh /tmp/windmill-affine`. The printed `affine_height`, `affine_height_short`, and `affine_height_offset` depend only on standard `propext`, `Classical.choice`, `Quot.sound`. The first two assumptions `a ≤ b`, `a.Coprime b` even permit endpoint cases when applicable. The code uses natural absolute difference, exactly equal to the unsigned magnitude of the signed determinant.
