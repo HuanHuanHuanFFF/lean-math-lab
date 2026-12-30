@@ -1,6 +1,6 @@
 # Index six: every reciprocal column; a denominator bound for any column
 
-**2026-12-30, proof plus two exact finite certificates.** For every j>6
+**2026-12-30, complete pinned Lean proof plus two independent exact finite checks.** For every j>6
 with j|n and 2j≤n, some prime p≥6 divides both original binomial
 coefficients. Neither j nor the ratio n/j is bounded in the statement.
 This is not an exclusion of the full index six. The classification stages
@@ -72,5 +72,9 @@ not of discarding a residue at index six, and does not rely on any external
 finiteness assertion. Compare [Plasma AI's remaining-indices
 record](https://erdosproblems.ai/wiki/research/erdos_699/remaining), whose
 index-six discussion does not assert this unrestricted reciprocal family;
-this is not a priority claim. Full kernel replay of this new result is not
-asserted until separately recorded.
+this is not a priority claim. The fixed-input certificates, denominator bound and original-row
+`index_six_of_column_dvd` have all compiled. From repository root, run
+`bash research/tasks/B699-Binomial/runs/20261230-windmill/verify/replay-six.sh /tmp/windmill-six`.
+Both final declarations printed only `propext`, `Classical.choice`, and
+`Quot.sound`. The ordinary Lean kernel checks the finite calculations;
+there is no native-decision axiom or unproved lemma.
