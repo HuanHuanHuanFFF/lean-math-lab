@@ -1,6 +1,6 @@
 # All quartic columns dividing the square of their row
 
-**Paper proof plus independent exact residue check, 2026-12-30.** If $4<j\le n/2$ and $j\mid n^2$, some prime $p\ge4$ divides both $\binom n4$ and $\binom nj$. This strictly extends the divisor-column hypothesis: for example $n=d(3d+1)$, $j=d^2$ is admissible, divides $n^2$, but does not divide $n$ for every $d\ge3$. There is no row, ratio, or prime-power search cutoff in this proof. This does not settle the unrestricted quartic index. No claim of priority.
+**Lean-verified theorem, paper proof and independent exact residue check, 2026-12-30.** If $4<j\le n/2$ and $j\mid n^2$, some prime $p\ge4$ divides both $\binom n4$ and $\binom nj$. This strictly extends the divisor-column hypothesis: for example $n=d(3d+1)$, $j=d^2$ is admissible, divides $n^2$, but does not divide $n$ for every $d\ge3$. There is no row, ratio, or prime-power search cutoff in this proof. This does not settle the unrestricted quartic index. No claim of priority.
 
 ## Reduction
 
@@ -38,3 +38,17 @@ $$
 Since $j>4$, the bracket vanishes. For $c=2$ this is impossible modulo two. For $c=1$ at residue 9, $3\nmid a$ and $9\mid ab$ imply $9\mid b$; the bracket modulo nine would give $a^2\equiv-1\bmod3$, impossible. Equivalently, imposing the bracket identity modulo 36 in the preceding table leaves **no rows**.
 
 Pure Python, standard library: [quartic_squares.py](verify/quartic_squares.py). The table is over residues of the *reduced* variables and a rigorously bounded integer quotient, not a search over a finite prefix of the claimed unbounded family. The existing Lean results used for the initial finite base, the safe-row criterion, and the two-row divisibility are in [FourBase](lean/FourBase.lean) and [FourCell](lean/FourCell.lean).
+
+
+## Formal certificate
+
+The complete statement is theorem `Windmill699.quartic_of_column_dvd_square` in [SquareClose.lean](lean/SquareClose.lean). Its hypotheses are exactly `4 < j`, `j ≤ n / 2`, and `j ∣ n^2`; `Good n 4 j` is the original existential simultaneous divisibility predicate. It is proved by a contradiction of a hypothetical bad pair, not by providing an algorithm for discovering prime factors.
+
+The exact row reduction is in [SquareRows.lean](lean/SquareRows.lean), the bounded quotient and the expansion identity in [SquareQuot.lean](lean/SquareQuot.lean). Every finite residue obligation, including the exceptional branches, is checked by Lean's kernel. Under the repository's pinned Lean 4.33.1 and Mathlib revision, the theorem compiled with axiom report `[propext, Classical.choice, Quot.sound]`.
+
+From the repository root, replay into a **new** output directory (the pinned toolchain and dependencies must already be available):
+
+```sh
+python3 research/tasks/B699-Binomial/runs/20261230-windmill/verify/quartic_squares.py
+bash research/tasks/B699-Binomial/runs/20261230-windmill/verify/replay-square.sh /tmp/windmill-square-replay
+```
