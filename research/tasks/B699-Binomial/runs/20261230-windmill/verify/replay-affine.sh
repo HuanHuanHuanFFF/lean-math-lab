@@ -8,7 +8,7 @@ out=$(cd "$1" && pwd)
 lake env bash -s -- "$src" "$out" <<'INNER'
 set -euo pipefail
 export LEAN_PATH="$2:${LEAN_PATH:-}"
-for m in RowCriterion TameShift AffineHeight SmoothHeight; do
+for m in RowCriterion TameShift AffineHeight SmoothHeight SymmetricStrip; do
   lean -j 1 -R "$1" -o "$2/$m.olean" "$1/$m.lean"
 done
 INNER
