@@ -224,7 +224,7 @@ bash research/tasks/B699-Binomial/runs/20261231-sol61-counting/reproduce.sh
 python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-counting.py
 ```
 
-实际清洁重放：[clean-replay.log](clean-replay.log) 包含 13 个本批模块的 63 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理与一般 q 维合法零和位移的锐二次势能下界已认证；一般 q 维交换盒求和、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
+实际清洁重放：[clean-replay.log](clean-replay.log) 包含 14 个本批模块的 70 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理与一般 q 维合法零和位移的锐二次势能下界已认证；一般 q 维交换盒求和、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
 
 作者署名 HuanF；AI 协作：GPT-6.1 Sol Ultra。无虚构机构、同行评审或原创性认证。
 
@@ -238,3 +238,7 @@ python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-countin
 \]
 
 其二次系数不能统一减小（单次 (1,−1) 交换取等）。[完整证明及适用范围](sharp-zero-sum-deficit.md) 与 [Lean 主定理](ZeroSumBinomial.lean) 独立于维数和枚举上限。形式化保留全部合法区间与零和条件，采用正位移总量归纳和精确组合数比率，不依赖新公理。它是纯组合计数结论，不能据此宣称 B699 原题已解决或共同素数未知域已缩小。更强的指数升级即使在线性下界仍为正时也会失败，已给出精确反例并由 Lean 验证。
+
+取等情形也已完整认证：[EqualityCases.lean](EqualityCases.lean) 证明，恰在正位移总量≤1时取等，即零向量或一个 +1 与一个 −1 的单次交换；任何至少两次单位移动都严格大于该线性势能下界。
+
+[正部根格球求和](lattice-ball.md) 给出对同一二次势能下界的最大正项求和，独立于任意坐标盒选择。固定 q 时，它保留精确 Vandermonde 比值的比例趋于 1/Γ((q−1)/2+2)；这解释了锐局部系数仍会丢失的全局常数，也严格区分领先对数位移与常数级位移。该求和及渐近为纸证，40组参数、61,802个正位移点经独立有理数核对。

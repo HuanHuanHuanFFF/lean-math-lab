@@ -47,9 +47,9 @@ theorem weight_predecessor {z : Fin q→ℤ} {a b : Fin q} (hk : 0<k) (hkj : k<j
   ring
 
 /-- All local ingredients of the sharp potential argument on a legal predecessor edge. -/
-theorem local_factor {z : Fin q→ℤ} {a b : Fin q} (hk : 0<k) (hkj : k<j)
+theorem local_factor_strict {z : Fin q→ℤ} {a b : Fin q} (hk : 0<k) (hkj : k<j)
     (hz : legal j k z) (ha : 0<z a) (hb : z b<0) :
-    ∃ F : ℚ, 0≤F ∧ F≤1 ∧
+    ∃ F : ℚ, 0≤F ∧ F<1 ∧
       weight j k z=F*weight j k (predecessor z a b) ∧
       1-F≤sharpC j k*((z a:ℚ)-(z b:ℚ)-1) := by
   let x := ((k:ℤ)+z a).toNat
@@ -95,22 +95,30 @@ theorem local_factor {z : Fin q→ℤ} {a b : Fin q} (hk : 0<k) (hkj : k<j)
     exact div_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
       (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
   have hident := WindmillSharpExchange.transfer_deficit_identity hA hB hu hv
-  have hnonneg : (0:ℚ)≤(A+B+1)*(u+v+1)/((A+u+1)*(B+v+1)) := by
-    have h1 : 0≤A+B+1 := by linarith
-    have h2 : 0≤u+v+1 := by linarith
-    have h3 : 0≤A+u+1 := by linarith
-    have h4 : 0≤B+v+1 := by linarith
-    exact div_nonneg (mul_nonneg h1 h2) (mul_nonneg h3 h4)
-  have hFle : F≤1 := by rw [hF]; linarith only [hident,hnonneg]
+  have hpositive : (0:ℚ)<(A+B+1)*(u+v+1)/((A+u+1)*(B+v+1)) := by
+    have h1 : 0<A+B+1 := by linarith
+    have h2 : 0<u+v+1 := by linarith
+    have h3 : 0<A+u+1 := by linarith
+    have h4 : 0<B+v+1 := by linarith
+    exact div_pos (mul_pos h1 h2) (mul_pos h3 h4)
+  have hFlt : F<1 := by rw [hF]; linarith only [hident,hpositive]
   have hlocal := WindmillSharpExchange.sharp_transfer_bound hA hB hu hv
   have hC : (A+B+1)/((A+1)*(B+1))=sharpC j k := by
     dsimp [A,B,sharpC]
     simp only [Nat.cast_add,Nat.cast_one,Nat.cast_sub hkj.le]
     ring
   rw [← hF,hC] at hlocal
-  refine ⟨F,hFn,hFle,weight_predecessor hk hkj hz ha hb,?_⟩
+  refine ⟨F,hFn,hFlt,weight_predecessor hk hkj hz ha hb,?_⟩
   dsimp [u,v] at hlocal
   linarith only [hlocal]
+
+theorem local_factor {z : Fin q→ℤ} {a b : Fin q} (hk : 0<k) (hkj : k<j)
+    (hz : legal j k z) (ha : 0<z a) (hb : z b<0) :
+    ∃ F : ℚ, 0≤F ∧ F≤1 ∧
+      weight j k z=F*weight j k (predecessor z a b) ∧
+      1-F≤sharpC j k*((z a:ℚ)-(z b:ℚ)-1) := by
+  obtain ⟨F,h0,h1,hw,hd⟩ := local_factor_strict hk hkj hz ha hb
+  exact ⟨F,h0,h1.le,hw,hd⟩
 
 /-- Sharp global squared-displacement lower bound on every legal zero-sum vector. -/
 theorem sharp_zero_sum_bound (hk : 0<k) (hkj : k<j)
@@ -144,6 +152,7 @@ theorem sharp_zero_sum_bound (hk : 0<k) (hkj : k<j)
 #print axioms cell_pos
 #print axioms weight_zero
 #print axioms weight_predecessor
+#print axioms local_factor_strict
 #print axioms local_factor
 #print axioms sharp_zero_sum_bound
 end WindmillZeroSumBinomial

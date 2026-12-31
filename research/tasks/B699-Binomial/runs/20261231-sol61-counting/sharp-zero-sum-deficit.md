@@ -57,6 +57,18 @@ Apply (3), sum (4), and obtain (1). The single-transfer equality (2) proves the 
 
 This is a constructive proof of a counting inequality by coordinate transport. It does not construct, search for or extract prime divisors.
 
+## Complete equality cases (Lean-certified)
+
+Equality in (1) holds **if and only if** z=0 or z is a permutation of (1,−1,0,…,0). Equivalently, the positive displacement mass ∑max(zₐ,0) is at most one. This includes dimensions zero and one, in which zero is the only legal zero-sum case.
+
+To see strictness, suppose at least two unit moves are needed. Immediately before the last move, E_prev>0. Every legal outward move has F<1, and C₀>0. Combining the induction estimate with (3), the difference between the transported lower estimate and 1−C₀E_new is
+
+\[
+ C_0E_{\rm prev}(1-F)+[C_0(u+v+1)-(1-F)]>0.
+\]
+
+The first term is strictly positive and the bracket is nonnegative. Zero and single-move vectors attain equality directly by (2). The complete equivalence, not only the strictness implication, is kernel-certified as `WindmillEqualityCases.equality_iff_at_most_one_move` in [EqualityCases.lean](EqualityCases.lean). □
+
 ## Consequences for exchange boxes
 
 The box in [multiblock-box.md](multiblock-box.md) has (2h+1)^(q−1) vectors and average energy
@@ -99,10 +111,20 @@ W(z)=\frac{\binom{12}{11}\binom{12}8^2}{\binom{12}9^3}
 \]
 [SharpExchangePotential.lean](SharpExchangePotential.lean) kernel-checks the strict failure and the positive linear lower bound. The precise rational value is also in the reproduction JSON. This prevents extending a sharp unit-move coefficient into an unjustified global exponential estimate.
 
+A simpler **two-coordinate** failure is also available: j=14, k=6, z=(2,−2). Now C₀=5/21 and E=4, so the linear lower bound is still positive (1/21), but
+
+\[
+ W(z)=\frac{\binom{14}4\binom{14}8}{\binom{14}6^2}
+ =\frac13<\left(\frac{16}{21}\right)^4
+ =\frac{65536}{194481}.
+\]
+
+This is Lean-certified in `EqualityCases.pair_exponential_upgrade_failure` (full namespace `WindmillEqualityCases`). Thus the nonlinear failure does not depend on having at least three coordinates. The earlier three-coordinate example is retained as original research history.
+
 ## Verification boundary
 
-- **Lean-certified:** the entire finite global inequality (1), including zero-sum induction by positive mass, legality of predecessors, exact product-update and binomial-ratio identities, and telescoping the quadratic energy; exact one-step deficit (3), C₀ bound, first-transfer equality, increment (4), and the fixed nonlinear-upgrade counterexample. Only standard axioms or their subset.
-- **Paper proof:** the sharpness conclusion over the full q≥2 class follows immediately by embedding the Lean-certified first transfer; the general-q box summation (5), its volume scaling, and asymptotics are not yet formalized.
+- **Lean-certified:** the entire finite global inequality (1), its complete equality classification, including zero-sum induction by positive mass, legality of predecessors, exact product-update and binomial-ratio identities, and telescoping the quadratic energy; exact one-step deficit (3), C₀ bound, first-transfer equality, increment (4), and the fixed nonlinear-upgrade counterexample. Only standard axioms or their subset.
+- **Paper proof:** the general-q box summation (5), positive-part root-lattice summation, volume scaling, and asymptotics are not yet formalized; the sharpness and full equality classification of (1) have complete Lean evidence.
 - **Independent exact checks:** `verify-multiblock-box.py` now tests the stronger C₀ bound for 110,694 boxes and 15,191 small-box individual vectors. A separate adversarial search found no counterexample among tested q=3…6, j≤50, coordinates with the first q−1 entries in [−2,2] and the last fixed by zero sum; this is not used as a proof.
 - **Not claimed:** global prime existence, factorization methods, a new theorem's priority, a full local CLT formalization, or optimality of the whole box bound.
 
@@ -111,3 +133,5 @@ The Lean construction uses `Fin q → ℤ`, arbitrary q, and induction on the su
 ## Literature check
 
 A targeted primary-source check on 2026-12-31 also located Xiaoyu Chen, Weiming Feng, Yitong Yin and Xinyuan Zhang, [*Rapid Mixing of Glauber Dynamics via Spectral Independence for All Degrees*](https://doi.org/10.1137/22M1474734), §3.5. Its definition (3.11) confirms the same multivariate hypergeometric mass, and Lemma 3.9 gives a coordinate tail bound via negative association; that is not the pointwise relative-to-mode deficit proved here. No claim about originality follows from this limited comparison, and no sampling algorithms from that article were developed or used in this work.
+
+The geometric next step is [positive-part root-lattice summation](lattice-ball.md): retain every positive quadratic estimate rather than choose one coordinate box. This yields a rigorously controlled prefactor and an exact asymptotic loss relative to the full convolution, without claiming that a sharp local coefficient implies an asymptotically exact global bound.
