@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 run="$PWD/research/tasks/B699-Binomial/runs/20261231-sol61-counting"
 # Ensure the two imported Mathlib roots are available; pinned lake-manifest is used.
-lake build Mathlib.Data.Nat.Choose.Vandermonde Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Nat.Factorial.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Data.Fintype.Fin Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Analysis.MeanInequalities Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Max Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+lake build Mathlib.Data.Nat.Choose.Vandermonde Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Nat.Factorial.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Data.Fintype.Fin Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Analysis.MeanInequalities Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Max Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset Mathlib.Algebra.Order.Ring.Abs Mathlib.Algebra.BigOperators.Fin
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 export RUN="$run" OUT="$out"
@@ -33,10 +33,15 @@ lake env bash -c '
   lean -o "$OUT/VarianceRefinement.olean" VarianceRefinement.lean
   lean ChordRefinement.lean
   lean -o "$OUT/ModeSelection.olean" ModeSelection.lean
-  lean CayleyExchange.lean
+  lean -o "$OUT/CayleyExchange.olean" CayleyExchange.lean
   lean -o "$OUT/OrderedBaseTransport.olean" OrderedBaseTransport.lean
   lean MixedModeBound.lean
   lean OrderedSharpness.lean
+  lean -o "$OUT/CentralCayley.olean" CentralCayley.lean
+  lean TwoBlockCayley.lean
+  lean -o "$OUT/SevenBandCayley.olean" SevenBandCayley.lean
+  lean -o "$OUT/GapConditionCayley.olean" GapConditionCayley.lean
+  lean SkewObstruction.lean
 '
 python3 "$run/verify-counting.py"
 python3 "$run/verify-exchange-band.py"
@@ -49,3 +54,5 @@ python3 "$run/verify-variance-centering.py"
 python3 "$run/verify-n-aware-centering.py"
 python3 "$run/verify-centered-asymptotics.py"
 python3 "$run/verify-cayley-exchange.py"
+python3 "$run/verify-central-cayley.py"
+python3 "$run/verify-gap-condition.py"
