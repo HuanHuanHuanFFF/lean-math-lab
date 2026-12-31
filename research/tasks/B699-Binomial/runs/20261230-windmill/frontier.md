@@ -14,3 +14,9 @@
 重新检索共享素数支持、列整除行的平方、四指标模类等组合，并读 Plasma AI 的[剩余五指标研究导览](https://erdosproblems.ai/wiki/research/erdos_699/remaining)和[四、五指标的行整除必要条件原证明](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/indices_4_5_row_zero)（访问 2026-12-30）。作者已有无界行必要条件 $4\mid n$ 或 $9\mid n$，及最后两个行移位的素数幂乘积充分条件；固定斜率的 Lucas 归约和这些已有结果均不应被说成本仓首创。其研究导览继续明确表示 3、4、5、6、8 尚未完成，且在四、五、六、八指标一般情形中有效全域高度界仍缺失；这里的特殊子族定理不能填补这一全域缺口。
 
 本轮新取得的整除平方及共享支持定理是针对不同的、给定列结构的限制。所读两页没有列出这些精确命题；关键词查重也没有得到相同陈述。仅是有限查重，不能推出原创优先权。保留全部自己的证明、明确归因于已知 Lucas/Kummer 行关系及上述外部进展，不把外部未复核声明作为 Lean 假设。
+
+## 2026-12-31 增量：模型实验室的新数学是否改变原题？
+
+- 核对 [DeepMind 当日 main 的 699.lean](https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/699.lean)：第48–49行仍将原题标为 open；第66–69行的已解变体有额外假设。Paul Lee 项目 main 与昨日已读版本相同。Plasma 的 [12月5日研究主张](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai)未给出原题完整解答。今日直接访问 Erdős Problems 题面受索引限制，未将昨日题面冒充今日复核。
+- [OpenAI 发布说明](https://openai.com/index/sharing-ai-progress-in-mathematics/)与[固定数学目录（Apache-2.0）](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/CONTENTS.md)。764份稿件按382个主题归类，正式证据等级不一。目录关键词未见本问题的直接答案；这不是完备文献综述。主题012的结论是相邻整数最大素因子在自然密度下的分布声明，不排除例外稀疏集合，更不直接涉及同一对二项式；主题022的度量有理逼近是几乎处处陈述，不能将依赖原始行的每个有理方向当成典型实数。这两项只核对目录陈述，未重放证明，不引作本仓假设。
+- David Jordan 与 Anthropic 合作的[12月23日定义/审计方法](https://www.anthropic.com/research/tools-for-a-golden-library)，以及 Tianyi Peng 等的[9月4日 FLT 项目](https://www.anthropic.com/research/formalizing-fermats-last-theorem)：可借用的是把“核心命题的数学含义”独立于“形式系统接受证明”进行检查，而非把拓扑或模性定理直接应用到 699。今天对 cubic envelope 的实际采用：末端陈述在原始 \(n,j\) 上，翻开 Good 核对同一素数、两项整除与 \(3\le p\)，给出非退化无界取等输入，再审计传递公理。代码为本仓独立撰写，没有移植外部实现。两篇文章自身的大型工程未在这里重编译。
