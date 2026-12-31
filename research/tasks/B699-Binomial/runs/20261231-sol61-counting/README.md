@@ -4,6 +4,10 @@
 
 **研究价值：** 明确计数比较能扩大多少，以及为何不能单凭同一不等式把短域比例扩到任意更大的常数。本次一般化与渐近推导是本仓独立推导，尚未确证文献优先权；基础工具 Vandermonde、Pascal 单调性与 Stirling 公式是经典结果，不主张原创。
 
+**后续显式余量：** [交换带计数证书](exchange-band.md) 从此前 Vandermonde 严格比较中提取 √j 量级的定量余量，给出越过旧短域 O(log j) 列的精确整数充分条件，领先系数与真实渐近阈值匹配。交换带有限整数证书现已完整 Lean 认证；最佳带宽与渐近推导仍是纸证，精确计算独立重放。
+
+**多块结构：** [q−1 维交换盒](multiblock-box.md) 给出一般 q 块的有限定量下界，揭示对数阈值位移来自零和交换格的维数；此推广有纸证与独立精确验证，未声称一般 q 的 Lean 认证。
+
 ## 1. 有限参数的多块定理
 
 令整数 q≥2、1≤i<j、n≥qj。如果 qj≤(q+1)i，则
@@ -217,5 +221,7 @@ bash research/tasks/B699-Binomial/runs/20261231-sol61-counting/reproduce.sh
 # 或只运行精确整数检验：
 python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-counting.py
 ```
+
+实际清洁重放：[clean-replay.log](clean-replay.log) 包含 9 个本批模块的 43 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理已认证；一般 q 维交换盒、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
 
 作者署名 HuanF；AI 协作：GPT-6.1 Sol Ultra。无虚构机构、同行评审或原创性认证。
