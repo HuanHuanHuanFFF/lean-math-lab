@@ -95,18 +95,126 @@ T_q(j)=\frac{qj}{q+1}
 
 因此 q=2 时临界比例确实为 2/3；任何固定更小的比例 r<2/3，i=⌊rj⌋ 最终都会使 \(\binom ji^2>\binom{2j}i\)。它否定了单靠这一个计数比较作**常数比例**扩张的希望，但没有否定别的证明方法、有限修正或原题。
 
-## 4. 文献、证据等级与复现
+## 4. 大行号与固定列的另一种计数判据
+
+对于整数 2≤i≤j≤n，有如下**严格加权比较**：
+\[
+n^i\binom ji^2\,i! < j^{2i}\binom ni.
+\]
+因此一个纯整数充分条件为
+\[
+j^{2i}\le i!n^i\quad\Longrightarrow\quad\binom ji^2<\binom ni.
+\]
+
+证明：对 0≤r<i，把 r 从 j 和 n 中同时减去。由 n≥j，
+\[
+n(j-r)\le j(n-r),\qquad j-r\le j,
+\]
+于是 \(n(j-r)^2\le j^2(n-r)\)。r=1 时后一比较严格，且所有因子均正。逐项相乘并使用下降阶乘恒等式即得结果。
+
+[FactorialCriterion.lean](FactorialCriterion.lean) 验证每个线性因子的比较、严格乘积、下降阶乘与最终精确充分条件。这里的 factorial 是组合计数中的阶乘，不涉及任何素因子算法。
+
+### 中心化改进（有限判据 Lean 已验证）
+
+未中心化的判据有一个可消除的 O(j) 松弛。令 s=(i−1)/2，J=j−s、N=n−s，皆为正实数。函数
+\[
+f(x)=2\log(j-x)-\log(n-x)\quad(0\le x\le i-1)
+\]
+满足 \(f''(x)=-2/(j-x)^2+1/(n-x)^2<0\)。严格 Jensen 不等式（i≥2，有至少两个不同采样点）给出
+\[
+\frac{\binom ji^2}{\binom ni}
+ =\frac1{i!}\prod_{r=0}^{i-1}\frac{(j-r)^2}{n-r}
+ <\frac1{i!}\left(\frac{J^2}{N}\right)^i.
+\]
+故以下**中心化整数判据**也充分：
+\[
+(2j-i+1)^{2i}\le i!\,[2(2n-i+1)]^i.
+\]
+
+这个判据的常数尺度已是固定 i 时的正确尺度。令 a=(i!)^(1/i)。固定 i≥2，令最小严格成功行号为
+\[
+N_i(j)=\min\{n\ge j:\binom ni>\binom ji^2\}.
+\]
+由下降阶乘或 Stirling 的固定长度乘积展开，
+\[
+N_i(j)=\frac{j^2}{a}-\frac{(i-1)j}{a}+O_i(1).
+\]
+其推导只需 \(\log\binom ji=i\log j-\log i!-i(i-1)/(2j)+O_i(j^{-2})\)。中心化判据的连续行阈值恰为
+\[
+s+\frac{(j-s)^2}{a}
+=\frac{j^2}{a}-\frac{(i-1)j}{a}+O_i(1),
+\]
+所以其相对精度比未中心化判据显著更好，而不会改变原组合比较的目标。它与第3节固定 n/j 的熵窗口是**两个不同的极限尺度**，不可混用。
+
+更精确地，令 ρ_i(j)≥j 是实变量下降阶乘多项式取等的唯一根，则
+\[
+\rho_i(j)=\frac{j^2-(i-1)j}{a}+\frac{i-1}{2}
+ +\frac{(i-1)(i-2)}{6a}+O_i(j^{-1}),\qquad
+N_i(j)=\lfloor\rho_i(j)\rfloor+1.
+\]
+
+证明取固定长度乘积的展开到 j⁻² 项：
+\[
+\log\binom ji=i\log j-\log i!-
+ \frac{i(i-1)}{2j}-\frac{i(i-1)(2i-1)}{12j^2}+O_i(j^{-3}).
+\]
+把 \(n=(j^2-(i-1)j+b)/a\) 代入 \(\log\binom ni-2\log\binom ji\)，j⁻² 系数为
+\[
+ ib-\frac{i(i-1)^2}{2}-\frac{ai(i-1)}2
+       +\frac{i(i-1)(2i-1)}6.
+\]
+令其为零即得到 b。剩余对数误差 O_i(j⁻³)，而比较式关于 n 的导数为 Θ_i(j⁻²)，故根的误差 O_i(j⁻¹)。中心化充分条件的连续阈值与此根之间的极限差恰为
+\[
+\frac{i^2-1}{12a}.
+\]
+这精确说明中心化为何已做到固定列下的 O_i(1) 精度。`counting-results.json` 的固定列例子与最大整数松弛（i=2…12、j=i…500）全部使用整数比较，浮点数仅展示渐近位置，不参与判定。
+
+此外，f''≤−1/j² 使严格 Jensen 具有显式余量：
+\[
+\frac{\binom ji^2}{\binom ni}
+ \le \frac1{i!}\left(\frac{J^2}{N}\right)^i
+ \exp\left[-\frac{i(i^2-1)}{24j^2}\right].
+\]
+这是把 \(g(x)=f(x)+x^2/(2j^2)\) 的凹性用于等权样本，及 \(\sum_{r=0}^{i-1}(r-s)^2=i(i^2-1)/12\) 的直接结果。它是实数计数上界，不作为浮点程序的无误差认证。
+
+中心化有限整数判据已由 [CenteredCriterion.lean](CenteredCriterion.lean) 完整验证。形式化不依赖实分析：反射配对 r↔i−1−r 后逐对应用 [MidpointPair.lean](MidpointPair.lean) 的精确多项式恒等式，乘积重排再消去平方。
+
+具体地，a,b>0、d≥0 时，
+\[
+(a+b)^4(a+d)(b+d)-4(a+b+2d)^2a^2b^2
+=(a-b)^2\{(a+b)^2ab+[d(a+b)+d^2][(a+b)^2+4ab]\}.
+\]
+右侧非负，且 a≠b 时严格为正。取 a=j−r、b=j−(i−1−r)、d=n−j。i≥2 保证至少一对严格不等。连续曲率余量与渐近部分仍是纸面证明，未声称 Lean 认证。不能把这个单独计数判据升级为原题中的共同素数结论。
+
+### 不同尺度下应保留的负结果
+
+不能因中心化判据在固定 i 时接近最优，就把它替换为唯一工具。对 n=2j、i/j→r，其充分条件的极限阈值是
+\[
+r\ge 2-\sqrt{8/(e+2)}\approx0.697873869,
+\]
+严格大于真实 2/3 阈值。这个计算把 \((i!)^{1/i}\sim i/e\) 代入 \((j-(i-1)/2)^2/(2j-(i-1)/2)\le(i!)^{1/i}\) 即得。因此在平衡尺度，应继续保留 Vandermonde 工具。
+
+两项完全精确的区分例子：
+
+- (n,i,j)=(100,3,10)：原短域条件失败，中心化整数判据成立且平方比较为真。
+- (n,i,j)=(600,200,300)：原短域条件成立、平方比较为真，但中心化判据失败。
+
+两种计数证书互补；它们都不是共同素数存在性的完整证明，不能据此宣称原题未解域缩小。
+
+## 5. 文献、证据等级与复现
 
 - Vandermonde 恒等式与 Pascal 单调性：此前 Price 组件的公开来源仍是 [2026-07-18 记录](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_07_18_price)；[NIST DLMF §26.3](https://dlmf.nist.gov/26.3) 给出经典二项式恒等式。
-- Stirling 渐近及误差：使用 [NIST DLMF §5.11.1、§5.11(ii)](https://dlmf.nist.gov/5.11)，所有阶乘参数在本地阈值窗口中都与 j 同阶，故误差一致为 O(1/j)。
+- Stirling 渐近及误差：使用 [NIST DLMF §5.11.1、§5.11(ii)](https://dlmf.nist.gov/5.11)，第3节的阶乘参数在本地阈值窗口中都与 j 同阶，故误差一致为 O(1/j)。
 - 2026-12-31 检索关键词包括 binomial coefficients / squared / block power / crossing / Stirling / Vandermonde。未找到可据以确认此精确推广和阈值位移优先权的原始论文；这不证明首次发现。两项纸面结论是经典工具的初等推论，不应包装成解决开放问题的大突破。
-- Lean **已认证**的是第1、2节及精确退化/反例端点；第3节当前是自然语言证明与独立整数检验，不声称已形式化渐近分析。
+- Lean **已认证**的是第1、2节、第4节的两项有限整数判据与中点多项式恒等式、以及精确退化/反例端点；第3节、固定列渐近式与连续曲率余量是自然语言证明和独立整数检验，不声称已形式化渐近分析。
 - `verify-counting.py` 独立核对整数阶乘组合数和有理比率递推、有限 +1 扩展、严格末区间、q块定理、阈值数据。其有限测试不替代理论证明。
 
 锁定 Lean 4.33.1、Mathlib 0df444a360eaa60ab8c11dca51a86af692955474；从依赖完整的仓库执行：
 
 ```sh
 lake env lean research/tasks/B699-Binomial/runs/20261231-sol61-counting/BlockThreshold.lean
+bash research/tasks/B699-Binomial/runs/20261231-sol61-counting/reproduce.sh
+# 或只运行精确整数检验：
 python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-counting.py
 ```
 

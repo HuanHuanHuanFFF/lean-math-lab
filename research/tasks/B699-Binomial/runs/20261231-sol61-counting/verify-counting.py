@@ -51,5 +51,49 @@ for q in [2,3,4,8]:
         report['thresholds'].append(dict(q=q,j=j,T=T,t=round(t,9),T_minus_t=round(T-t,9)))
 assert math.comb(2,1)**2==math.comb(4,1)
 assert math.comb(4,2)**2>math.comb(8,2)
+report['fixed_column_rows']=0
+report['fixed_column_examples']=[]
+for i in range(2,13):
+    fact=math.factorial(i)
+    max_gap=0
+    for j in range(i,501):
+        target=math.comb(j,i)**2
+        lo,hi=j,j*j+1
+        while lo<hi:
+            n=(lo+hi)//2
+            if math.comb(n,i)>target:hi=n
+            else:lo=n+1
+        exact=lo
+        lo,hi=j,j*j+1
+        while lo<hi:
+            n=(lo+hi)//2
+            if (2*j-i+1)**(2*i)<=fact*(2*(2*n-i+1))**i:hi=n
+            else:lo=n+1
+        centered=lo
+        assert math.comb(centered,i)>target
+        assert exact<=centered
+        # Both integer criteria are independently tested, not implemented by binomial ratios.
+        lo,hi=j,j*j+1
+        while lo<hi:
+            n=(lo+hi)//2
+            if j**(2*i)<=fact*n**i:hi=n
+            else:lo=n+1
+        uncentered=lo
+        assert math.comb(uncentered,i)>target
+        assert centered<=uncentered
+        max_gap=max(max_gap,centered-exact)
+        report['fixed_column_rows']+=1
+        if j in [50,500]:
+            a=math.exp(math.lgamma(i+1)/i)
+            approximation=(j*j-(i-1)*j)/a+(i-1)/2+(i-1)*(i-2)/(6*a)
+            report['fixed_column_examples'].append(dict(i=i,j=j,N=exact,centered_bound=centered,uncentered_bound=uncentered,second_order=round(approximation,9)))
+    report.setdefault('max_centered_integer_slack',{})[str(i)]=max_gap
+report['complementary_cases']=[]
+for n,i,j in [(100,3,10),(600,200,300)]:
+    short=2*j<=3*i
+    center=(2*j-i+1)**(2*i)<=math.factorial(i)*(2*(2*n-i+1))**i
+    actual=math.comb(j,i)**2<math.comb(n,i)
+    assert actual and short!=center
+    report['complementary_cases'].append(dict(n=n,i=i,j=j,short=short,centered=center,actual=actual))
 report['result']='All exact checks passed.'
 print(json.dumps(report,ensure_ascii=False,indent=2))

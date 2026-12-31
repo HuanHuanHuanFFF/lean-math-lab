@@ -54,3 +54,7 @@ lake env lean research/tasks/B699-Binomial/runs/20261231-literature/StatementAud
 ```
 
 实际测试环境使用仓库锁定 Lean 4.33.1、上述 Mathlib 固定提交。由于缓存里缺 Vandermonde 对应 .olean，从该提交源码在隔离输出目录补编后运行；[完整公理审计输出](StatementAudit.log) 有6项定理，均只依赖标准三项或其子集。原题本身仍未解决。没有向外部作者通信，也没有引入未获授权的新调度或研究路线。
+
+## 后续纯组合计数研究
+
+[多块比较、短域一列扩展与中心化阶乘判据](../20261231-sol61-counting/README.md) 接续本文已验证的计数组件；有限结论有独立 Lean 证明，渐近阈值有纸面推导和精确整数检验。它不包含共同素因子方法，也不构成原题的新解答。
