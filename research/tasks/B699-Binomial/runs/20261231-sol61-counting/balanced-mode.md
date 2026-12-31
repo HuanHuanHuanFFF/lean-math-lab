@@ -1,6 +1,6 @@
 # Sharp quadratic loss around non-integral balanced binomial modes
 
-HuanF with GPT-6.1 Sol Ultra, 2026-12-31. This is a new independent counting extension of the equal-column theorem, not a number-theoretic witness construction. The general theorem in this note has a paper proof and an independent exhaustive integer check. Its full arbitrary-q statement is **not** claimed Lean-certified. Priority is unconfirmed.
+HuanF with GPT-6.1 Sol Ultra, 2026-12-31. This is a new independent counting extension of the equal-column theorem, not a number-theoretic witness construction. The arbitrary-q product inequality (2), its exact energy, normalizer and available-pair coefficient maximum are now Lean-certified in MixedModeBound.lean, with an independent exhaustive integer check. The sharpness argument is paper-proved; its general fixed-base pairwise necessity mechanism is also Lean-certified in OrderedSharpness.lean. Priority is unconfirmed.
 
 ## Why a different energy is necessary
 
@@ -112,3 +112,7 @@ For the q=2 odd convolution, any h≤min(s,j−s−1) gives the paper Vandermond
 \]
 
 The right side's comparison with twice the partial sum of normalized terms, and the exact identity ∑_{t=0}^h t(t+1)=h(h+1)(h+2)/3, are Lean-certified; insertion into the whole Vandermonde sum is the explicit paper step. This distinction prevents labeling an unformalized convolution identity as certified.
+
+## Finite formalization of the alignment mechanism
+
+[ModeSelection.lean](ModeSelection.lean) proves that a set H of r largest target coordinates exists (ties arbitrary), that its balanced base has the exact sum and sum of squares, and that every positive-receiver/negative-donor pair has ordered base levels. It also proves the exact zero-sum shift and that the binomial normalizer is independent of coordinate labels. The next step is now complete: MixedModeBound.lean combines this alignment with OrderedBaseTransport.lean, proves all three coefficient cases including pair availability, removes the selected base from the statement, and certifies the literal arbitrary-q inequality (2). This is a finite product theorem, not just a statement that enumerated cases passed. Its coefficient optimality is justified by the paper first-exchange witnesses and the formal necessary-and-sufficient fixed-base theorem in OrderedSharpness.lean.

@@ -224,7 +224,7 @@ bash research/tasks/B699-Binomial/runs/20261231-sol61-counting/reproduce.sh
 python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-counting.py
 ```
 
-实际清洁重放：[clean-replay.log](clean-replay.log) 包含 20 个本批模块的 131 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理与一般 q 维合法零和位移的锐二次势能下界已认证；一般 q 维交换盒求和、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
+实际清洁重放：[clean-replay.log](clean-replay.log) 包含 25 个本批模块的 173 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理与一般 q 维合法零和位移的锐二次势能下界已认证；一般 q 维交换盒求和、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
 
 作者署名 HuanF；AI 协作：GPT-6.1 Sol Ultra。无虚构机构、同行评审或原创性认证。
 
@@ -243,9 +243,9 @@ python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-countin
 
 [正部根格球求和](lattice-ball.md) 给出对同一二次势能下界的最大正项求和，独立于任意坐标盒选择。固定 q 时，它保留精确 Vandermonde 比值的比例趋于 1/Γ((q−1)/2+2)；这解释了锐局部系数仍会丢失的全局常数，也严格区分领先对数位移与常数级位移。该求和及渐近为纸证，40组参数、61,802个正位移点经独立有理数核对。
 
-[非整数平衡模态](balanced-mode.md) 将同样思想推进到总选择数不能被块数 q 整除的情况：能量必须带有不等基点的线性修正，最优系数由实际存在的同层/跨层单位交换决定。该一般推广目前为纸证并经独立穷举核对，不混同于此前完整 Lean 的齐次定理。
+[非整数平衡模态](balanced-mode.md) 将同样思想推进到总选择数不能被块数 q 整除的情况：能量必须带有不等基点的线性修正，最优系数由实际存在的同层/跨层单位交换决定。该一般推广的全乘积下界现已由 MixedModeBound.lean 完整认证；最优性论证另见纸证及 OrderedSharpness.lean 的逐对必要性证书。
 
-非齐次推广中的二块奇总数特例现已完整 Lean 认证：[OddExchange.lean](OddExchange.lean) 对 t(t+1) 能量给出锐系数、第一步精确取等与定量有限带下界，不要求右端为正或“小带宽”。一般 q 非齐次定理仍明确为纸证。
+非齐次推广中的二块奇总数特例现已完整 Lean 认证：[OddExchange.lean](OddExchange.lean) 对 t(t+1) 能量给出锐系数、第一步精确取等与定量有限带下界，不要求右端为正或“小带宽”。一般 q 非齐次下界现已由 MixedModeBound.lean 认证，不能再与仅认证二块特例的早期检查点混淆。
 
 [有效的区间曲率指数下界](curvature-exponential.md) 修复此前已证伪的指数猜想：必须控制整个访问区间，而非只用中心点。其一般有限离散半凸 Jensen 核心（任意线性有序域）、二项局部曲率恒等式及端点归约已 Lean 认证；实对数推论与恢复完整高斯前因子的渐近为纸证。2,980组参数、852,818个乘积点用独立有理数核对。
 
@@ -269,3 +269,15 @@ python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-countin
 | i接近j、n接近j | 保留方差判据；已有明确例子优于弦判据，不外推介观结论 |
 
 这些是同一计数比较的互补工具。原Erdős #699的共同素数命题仍未解决，不能用计数证书数量、一般q形式化或有限阈值提升替代原题结论。
+
+## 8. 文献带来的校正与复用
+
+[有理Cayley交换界](cayley-exchange.md) 复用 Burić–Elezović 已发表的中心模态比较，而非把更强非线性界当成新发现。独立有限乘积证明、非中心二块精确分解和逐因子截断已由 [CayleyExchange.lean](CayleyExchange.lean) 认证；4,950组、89,525个合法项用独立有理数核对。区间曲率不是唯一的非线性改进工具。
+
+[聚焦文献对比](focused-literature.md) 记录相关经典定理和来源，区分已知结果、独立形式化与尚未确认优先权的候选贡献。研究没有得到新的完整B699指标或共同素数存在定理。
+
+非齐次模态的最高坐标选择、严格对齐和精确归一化现已由 [ModeSelection.lean](ModeSelection.lean) 认证；一般q非齐次乘积下界已进一步由 MixedModeBound.lean 全链认证，包含真实能量、归一化和可用系数最大值；其来源与边界见正文。
+
+[有序基点运输定理](ordered-base-transport.md) 现已在任意维数、任意内部整数基点上完整Lean认证。它保留合法区间、零和、对齐和逐对有理系数条件，证明能量非负及全乘积下界；不是只把局部估计写成未证假设。
+
+[OrderedSharpness.lean](OrderedSharpness.lean) 认证单次外向交换的精确权重，并证明固定有序基点的逐对系数条件不仅充分，而且必要。这给出一个完整的有限最优系数刻画，不依赖数值拟合。

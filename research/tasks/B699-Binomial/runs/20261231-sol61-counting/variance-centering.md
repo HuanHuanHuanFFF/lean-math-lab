@@ -99,6 +99,27 @@ u=V/J^2+(M_4-V^2-a^2V)/(2J^4)+O(i^6/J^6),
 
 which is (3). The constants are uniform once i/J is sufficiently small. This is not an assertion for i proportional to j.
 
+### An explicit remainder control
+
+The uniformity above can be checked without a formal power-series oracle. For 0≤u≤1/4,
+
+\[
+0\le-\log(1-u)-u-u^2/2
+=\int_0^u\frac{t^2}{1-t}\,dt\le4u^3/9.
+\]
+
+Reflecting the t_r and taking u=t_r²/X² therefore gives, for X≥2s,
+
+\[
+0\le\log X-\frac{V}{2X^2}-\frac{M_4}{4X^4}
+-\frac1i\sum_r\log(X-t_r)
+\le\frac{i^6}{288X^6}.
+\]
+
+Here |t_r|≤i/2 supplies the final coarse absolute constant. The derivative of the averaged falling-factor logarithm at N lies between 1/(N+s) and 1/(N−s). Thus the residual O(i⁶/J⁶) in the normalized root equation changes N by O(B₀i⁶/J⁶)=O(i⁶/(aJ⁴)); it is not magnified by an uncontrolled vanishing derivative. The same compact small-i/J range bounds every preceding Taylor remainder uniformly. For the chord equation its derivative is (1−2α)/N+2αN/(N²−s²), between 1/N and 4/(3N) on N≥2s, since 0<α≤1/2. This likewise justifies inversion of the chord expansion in the companion note.
+
+`verify-centered-asymptotics.py` separately pressure-tests both expansions with 90-digit Decimal arithmetic and 180 bisections on 22 fixed/mesoscopic parameter pairs. It is **numerical, not certified interval arithmetic**, and is not the proof of these remainder bounds. The JSON preserves this distinction and normalized residuals.
+
 The correction coefficient can be rewritten as
 
 \[
