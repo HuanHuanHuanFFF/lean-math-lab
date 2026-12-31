@@ -92,6 +92,12 @@ For q=2,r=1, write x=(s−t,s+1+t), 0≤t≤min(s,j−s−1), after possibly int
 
 The t=1 coefficient is sharp. Inequality (5), its exact first-move equality, adjacent recurrence, and a finite odd-band sum are now Lean-certified in [OddExchange.lean](OddExchange.lean). The whole arbitrary-q mixed-mode theorem (2) remains paper-proved, not Lean-certified. This fills the odd-total case omitted by a normalization around two identical binomial indices. General-q mixed totals similarly concern a lattice coset rather than the zero-centered root lattice; fixed-dimensional leading volume scaling remains the same, but this note does not claim a uniform asymptotic error bound in growing q.
 
+## Two necessary safeguards, with exact counterexamples
+
+1. **Do not replace E by half the squared displacement alone.** With q=2,j=8,s=3,r=1, take base (3,4) and final (2,5). The sharp coefficient is C×=3/10, the true energy is 2, and W=2/5=1−2C×. The naive displacement energy is only one; its proposed bound 1−C×=7/10 is false. `OddExchange.lean` certifies this fixed failure.
+
+2. **Do not assume every fixed labeling is aligned.** With q=3,j=8,s=5,r=1, the sharp global coefficient is C_s=3/8. Start at the poorly chosen base (5,5,6), make the low-to-low move to (6,4,6), then transfer from its last coordinate to its first to reach (7,4,5). The second local factor is 4/7 and its energy increment is one, so its local deficit 3/7 exceeds 3/8. That invalidates a proof which applies the local coefficient to this path. It does **not** invalidate the theorem: final W=5/14≥1−2·3/8=1/4. Selecting the high base position at the largest final coordinate, as in the proof, avoids the erroneous path. These exact rational comparisons are also Lean-certified.
+
 ## Independent verification and limits
 
 `verify-balanced-mode.py` uses no transport-path code: it enumerates bounded integer compositions, evaluates all binomial products with `math.comb`, and checks (2) by integer cross multiplication. It independently checks every sharpness-witness type and the integrality/nonnegativity of energy. The first full run covered q=2…5, j=3…12, all interior s, and every 0<r<q. These checks corroborate, but do not replace, the paper proof.

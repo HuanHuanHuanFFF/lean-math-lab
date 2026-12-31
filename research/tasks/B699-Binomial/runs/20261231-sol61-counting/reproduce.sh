@@ -20,16 +20,21 @@ lake env bash -c '
   lean -o "$OUT/ExchangeDeficit.olean" ExchangeDeficit.lean
   lean -o "$OUT/ChooseExchange.olean" ChooseExchange.lean
   lean -o "$OUT/VandermondeBand.olean" VandermondeBand.lean
-  lean ExchangeCertificate.lean
+  lean -o "$OUT/ExchangeCertificate.olean" ExchangeCertificate.lean
   lean -o "$OUT/SharpExchangePotential.olean" SharpExchangePotential.lean
   lean -o "$OUT/ZeroSumTransport.olean" ZeroSumTransport.lean
   lean -o "$OUT/BinomialProductTransfer.olean" BinomialProductTransfer.lean
   lean -o "$OUT/ZeroSumBinomial.olean" ZeroSumBinomial.lean
   lean EqualityCases.lean
   lean OddExchange.lean
+  lean -o "$OUT/DiscreteCurvature.olean" DiscreteCurvature.lean
+  lean CurvatureExchange.lean
 '
 python3 "$run/verify-counting.py"
 python3 "$run/verify-exchange-band.py"
 python3 "$run/verify-multiblock-box.py"
 python3 "$run/verify-lattice-ball.py"
 python3 "$run/verify-balanced-mode.py"
+python3 "$run/verify-curvature-exponential.py"
+python3 "$run/verify-exponential-certificate.py"
+python3 "$run/verify-variance-centering.py"

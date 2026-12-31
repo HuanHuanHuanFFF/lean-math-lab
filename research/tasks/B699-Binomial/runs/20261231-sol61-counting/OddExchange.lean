@@ -168,6 +168,20 @@ theorem odd_band (hs : 0<s) (hsj : s+1<j) {h : ℕ}
   push_cast at hsum
   nlinarith only [hsum]
 
+/-- Omitting the linear base correction gives a false mixed-mode bound. -/
+theorem naive_displacement_energy_failure :
+    (((8:ℕ).choose 2:ℚ)*((8:ℕ).choose 5:ℚ))/(((8:ℕ).choose 3:ℚ)*((8:ℕ).choose 4:ℚ))=(2/5:ℚ) ∧
+    (2/5:ℚ)<1-(3/10:ℚ) := by norm_num [Nat.choose]
+
+/-- A poorly aligned base labeling can violate a local coefficient bound even though
+its permutation-invariant global statement remains valid. -/
+theorem misaligned_path_failure :
+    1-(((8:ℕ).choose 7:ℚ)*((8:ℕ).choose 5:ℚ))/((8:ℕ).choose 6:ℚ)^2=(3/7:ℚ) ∧
+    (3/8:ℚ)<(3/7:ℚ) ∧
+    (((8:ℕ).choose 7:ℚ)*((8:ℕ).choose 4:ℚ)*((8:ℕ).choose 5:ℚ))/
+      (((8:ℕ).choose 5:ℚ)^2*((8:ℕ).choose 6:ℚ))=(5/14:ℚ) ∧
+    1-2*(3/8:ℚ)≤(5/14:ℚ) := by norm_num [Nat.choose]
+
 #print axioms odd_recurrence
 #print axioms odd_step
 #print axioms odd_scalar
@@ -175,4 +189,6 @@ theorem odd_band (hs : 0<s) (hsj : s+1<j) {h : ℕ}
 #print axioms odd_first_exact
 #print axioms odd_energy_sum
 #print axioms odd_band
+#print axioms naive_displacement_energy_failure
+#print axioms misaligned_path_failure
 end WindmillOddExchange
