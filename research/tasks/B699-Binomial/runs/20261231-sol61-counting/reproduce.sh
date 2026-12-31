@@ -26,8 +26,10 @@ lake env bash -c '
   lean -o "$OUT/BinomialProductTransfer.olean" BinomialProductTransfer.lean
   lean -o "$OUT/ZeroSumBinomial.olean" ZeroSumBinomial.lean
   lean EqualityCases.lean
+  lean OddExchange.lean
 '
 python3 "$run/verify-counting.py"
 python3 "$run/verify-exchange-band.py"
 python3 "$run/verify-multiblock-box.py"
 python3 "$run/verify-lattice-ball.py"
+python3 "$run/verify-balanced-mode.py"
