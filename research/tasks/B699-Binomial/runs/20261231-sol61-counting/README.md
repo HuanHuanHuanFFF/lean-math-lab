@@ -8,6 +8,8 @@
 
 **多块结构：** [q−1 维交换盒](multiblock-box.md) 给出一般 q 块的有限定量下界，揭示对数阈值位移来自零和交换格的维数；此推广有纸证与独立精确验证，未声称一般 q 的 Lean 认证。
 
+**锐化与反例：** [零和位移的锐二次亏损界](sharp-zero-sum-deficit.md) 用单位搬运路径给出最优的二次系数，统一并改进一般 q 块的盒下界；同时给出一个根处取等但全球指数加强失败的明确反例。局部恒等式和反例已 Lean 认证，任意 q 的路径实现仍为纸证。
+
 ## 1. 有限参数的多块定理
 
 令整数 q≥2、1≤i<j、n≥qj。如果 qj≤(q+1)i，则
@@ -222,6 +224,6 @@ bash research/tasks/B699-Binomial/runs/20261231-sol61-counting/reproduce.sh
 python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-counting.py
 ```
 
-实际清洁重放：[clean-replay.log](clean-replay.log) 包含 9 个本批模块的 43 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理已认证；一般 q 维交换盒、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
+实际清洁重放：[clean-replay.log](clean-replay.log) 包含 10 个本批模块的 48 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理已认证；一般 q 维交换盒、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
 
 作者署名 HuanF；AI 协作：GPT-6.1 Sol Ultra。无虚构机构、同行评审或原创性认证。

@@ -16,11 +16,14 @@ for q in range(2,7):
    for h in range(0,min(k,j-k)//d+1):
     # Full-vector tests only in deliberately small boxes; full inequality uses comb exactly.
     C=Fraction(j+1,(k+1)*(j-k))
+    Cs=Fraction(j+1,(k+1)*(j-k+1))
     N=(2*h+1)**d
     margin=N*(1-C*d*h*(h+1)/3)
     T0=comb(j,k)**q
     total=Fraction(comb(q*j,q*k),T0)
     assert total>=margin
+    sharp_margin=N*(1-Cs*d*h*(h+1)/3)
+    assert total>=sharp_margin>=margin
     out['whole_box_cases']+=1
     if j<=15 and (2*h+1)**d<=15000:
      sum_norm=0
@@ -32,6 +35,7 @@ for q in range(2,7):
       weight=1
       for t in z:weight*=comb(j,k+t)
       assert Fraction(weight,T0)>=1-C*norm/2
+      assert Fraction(weight,T0)>=1-Cs*norm/2
       sum_norm+=norm
       sum_ratio+=Fraction(weight,T0)
       out['individual_vector_cases']+=1
@@ -51,5 +55,10 @@ for q,j,i,h in [(3,1000,749,11),(4,1000,799,9),(5,1000,833,8)]:
     assert N*B*(i+1)**delta>D*(q*j-i)**delta
     assert math_comb_check(q,j,i)
     out['certificate_examples'].append(dict(q=q,j=j,i=i,h=h,delta=delta,certificate=True))
+out['sharp_quadratic_verified']={'whole_boxes':out['whole_box_cases'],'individual_vectors':out['individual_vector_cases']}
+C=Fraction(13,40)
+actual=Fraction(comb(12,11)*comb(12,8)**2,comb(12,9)**3)
+assert 0<1-3*C<=actual<(1-C)**3
+out['exponential_upgrade_counterexample']={'q':3,'j':12,'k':9,'z':[2,-1,-1],'sharp_C':str(C),'linear_lower':str(1-3*C),'actual_ratio':str(actual),'false_exponential_lower':str((1-C)**3)}
 out['result']='All exact checks passed; does not replace the uniform paper proof.'
 print(json.dumps(out,indent=2))

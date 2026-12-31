@@ -21,6 +21,7 @@ lake env bash -c '
   lean -o "$OUT/ChooseExchange.olean" ChooseExchange.lean
   lean -o "$OUT/VandermondeBand.olean" VandermondeBand.lean
   lean ExchangeCertificate.lean
+  lean SharpExchangePotential.lean
 '
 python3 "$run/verify-counting.py"
 python3 "$run/verify-exchange-band.py"

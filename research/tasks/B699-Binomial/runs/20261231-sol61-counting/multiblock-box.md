@@ -4,6 +4,8 @@ HuanF with GPT-6.1 Sol Ultra, 2026-12-31. Pure combinatorial paper proof; **not 
 
 **Classical probabilistic interpretation.** The reciprocal of the diagonal ratio is the probability of the balanced sample (k,…,k) in the multivariate hypergeometric distribution with q populations of size j and sample size qk; this follows directly from its [documented PMF](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multivariate_hypergeom.html). This terminology identifies an established literature, not a new probability distribution.
 
+**Later sharpening:** [the zero-sum transport theorem](sharp-zero-sum-deficit.md) improves the coefficient here to the symmetric sharp C₀=(j+1)/((k+1)(j−k+1)), with a path-energy proof. The original weaker proof below is retained so its assumptions and the research progression remain explicit.
+
 ## A finite root-lattice-box bound
 
 Let q≥2, d=q−1, 0<k<j, and h≥0 be integers with
