@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 run="$PWD/research/tasks/B699-Binomial/runs/20261231-sol61-counting"
 # Ensure the two imported Mathlib roots are available; pinned lake-manifest is used.
-lake build Mathlib.Data.Nat.Choose.Vandermonde Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Nat.Factorial.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Data.Fintype.Fin Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+lake build Mathlib.Data.Nat.Choose.Vandermonde Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Nat.Factorial.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Data.Fintype.Fin Mathlib.Algebra.BigOperators.Group.Finset.Piecewise Mathlib.Analysis.MeanInequalities
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 export RUN="$run" OUT="$out"
@@ -29,6 +29,8 @@ lake env bash -c '
   lean OddExchange.lean
   lean -o "$OUT/DiscreteCurvature.olean" DiscreteCurvature.lean
   lean CurvatureExchange.lean
+  lean LowColumnCounting.lean
+  lean VarianceRefinement.lean
 '
 python3 "$run/verify-counting.py"
 python3 "$run/verify-exchange-band.py"
@@ -38,3 +40,4 @@ python3 "$run/verify-balanced-mode.py"
 python3 "$run/verify-curvature-exponential.py"
 python3 "$run/verify-exponential-certificate.py"
 python3 "$run/verify-variance-centering.py"
+python3 "$run/verify-n-aware-centering.py"

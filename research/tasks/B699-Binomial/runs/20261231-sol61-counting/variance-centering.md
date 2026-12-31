@@ -1,6 +1,6 @@
 # A variance-refined centered comparison and a uniform mesoscopic limit
 
-HuanF with GPT-6.1 Sol Ultra, 2026-12-31. Independent pure counting work reusing the earlier centered-factor method. This note is paper-proved with exact integer checks, **not** fully Lean-certified. Its inputs are classical reflection pairing, AM–GM and finite Taylor expansions; priority is unconfirmed. No prime-divisor conclusion is inferred.
+HuanF with GPT-6.1 Sol Ultra, 2026-12-31. Independent pure counting work reusing the earlier centered-factor method. The finite integer criterion (2), including its non-strict hypothesis and strict conclusion on 2≤i<j≤n, is fully Lean-certified in [VarianceRefinement.lean](VarianceRefinement.lean). The real-root asymptotics below remain paper-proved with exact integer checks; no formal asymptotic claim is made. Its inputs are classical reflection pairing, AM–GM and finite Taylor expansions; priority is unconfirmed. No prime-divisor conclusion is inferred.
 
 ## A finite improvement of the old centered criterion
 
@@ -122,7 +122,7 @@ For integer thresholds, rounding contributes O(1). Therefore the old centered cr
 
 ## Evidence boundary
 
-`verify-variance-centering.py` compares the exact integer criterion (2) with exact `math.comb` strict-success thresholds and with the original centered criterion, without floating-point decisions. Decimal root approximations, if shown, are explanatory only. The finite checks do not replace the AM–GM proof or the uniform asymptotic analysis. This result has not been migrated to a general AM–GM Lean library in this batch; no conditional formal core is advertised as a full proof.
+`verify-variance-centering.py` compares the exact integer criterion (2) with exact `math.comb` strict-success thresholds and with the original centered criterion, without floating-point decisions. Decimal root approximations, if shown, are explanatory only. The finite checks do not replace the AM–GM proof or the uniform asymptotic analysis. The general finite criterion has now been migrated to the pinned [Mathlib AM–GM library](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Analysis/MeanInequalities.lean). The proof includes reflection reindexing, the exact second moment, normalized falling-factorial comparison, the i<j strictness boundary, and literal integer powers. The main theorem is `WindmillVarianceRefinement.variance_integer_criterion_nonstrict`; it has no unproved AM–GM assumption and uses only standard axioms. The ratio/square-root presentation and all asymptotic expansions remain paper-level statements unless separately certified.
 
 ## It still does not replace the balanced-scale tool
 
@@ -133,3 +133,5 @@ When n=2j and i/j→r, Stirling reduces (2) to
 \]
 
 Its crossing is approximately 0.680518455 (the reproducible numerical root is in the JSON), still larger than the true 2/3 comparison threshold. Thus it improves the old centered constant near 0.69787 but remains complementary to Vandermonde and interval-curvature certificates in the balanced regime. The numerical crossing is explanatory, not an exact finite certificate.
+
+A finite strict-advantage witness in the original short-domain range is (n,i,j)=(15,4,7): the variance criterion certifies the strict square comparison while the old centered condition fails. It obeys 1≤i<j≤n/2, and is included in the Lean theorem `variance_strict_advantage`. This still certifies only the counting comparison, not a new common-prime domain.

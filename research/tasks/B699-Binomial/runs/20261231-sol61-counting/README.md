@@ -224,7 +224,7 @@ bash research/tasks/B699-Binomial/runs/20261231-sol61-counting/reproduce.sh
 python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-counting.py
 ```
 
-实际清洁重放：[clean-replay.log](clean-replay.log) 包含 17 个本批模块的 98 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理与一般 q 维合法零和位移的锐二次势能下界已认证；一般 q 维交换盒求和、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
+实际清洁重放：[clean-replay.log](clean-replay.log) 包含 19 个本批模块的 119 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理与一般 q 维合法零和位移的锐二次势能下界已认证；一般 q 维交换盒求和、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
 
 作者署名 HuanF；AI 协作：GPT-6.1 Sol Ultra。无虚构机构、同行评审或原创性认证。
 
@@ -251,4 +251,8 @@ python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-countin
 
 二块区间曲率指数证书现已全部 Lean 认证：[CurvatureExchange.lean](CurvatureExchange.lean) 对整个访问区间检查端点，推出有限指数带、Vandermonde余量及原列比较。明确例子 (j,i)=(28,18) 可以由新证书证明，而所有锐二次带的最大余量仍不够；两边均有 Lean 证明。一般 q 的实对数应用、完整前因子恢复及最终一列误差保证仍为纸证。
 
-[方差精炼的中心判据与介观极限](variance-centering.md) 利用原反射配对再加一次 AM–GM，得到严格支配旧中心判据的新整数充分条件；11,026组参数均经精确检查，10,374组减少了最小认证行号。同时纸证指出 i→∞、i=o(j) 时旧中心判据的绝对损失约为 ei/12，不能把固定列的 O_i(1) 误读为一致有界；新判据收回其中约一半。此部分目前是纸证，未声称完整 Lean 认证。
+[方差精炼的中心判据与介观极限](variance-centering.md) 利用原反射配对再加一次 AM–GM，得到严格支配旧中心判据的新整数充分条件；11,026组参数均经精确检查，10,374组减少了最小认证行号。同时纸证指出 i→∞、i=o(j) 时旧中心判据的绝对损失约为 ei/12，不能把固定列的 O_i(1) 误读为一致有界；新判据收回其中约一半。有限整数判据及边界处理现已由 VarianceRefinement.lean 完整认证；介观渐近仍为纸证。
+
+[n-aware 弦修正](n-aware-centering.md) 再保留实际n侧分母，消除固定列的常数松弛，纸证剩余连续误差O_i(j⁻²)，并明确介观尺度i=o(j^(2/3))下的绝对误差消失。1,691组精确整数测试中1,662组命中真阈值。i=2精确判据、严格等号反例与i=3充分判据已由 [LowColumnCounting.lean](LowColumnCounting.lean) 完整认证；一般i仍为纸证。近对角例子显示不能无条件替代方差判据。
+
+[VarianceRefinement.lean](VarianceRefinement.lean) 已完成一般i的方差中心判据形式化，直接复用锁定 Mathlib 的 AM–GM。原纸证中“≥也足够得到严格比较”的边界亦已认证，并有新判据成功、旧判据失败的有限见证；不只验证小列或把AM–GM写成未证假设。
