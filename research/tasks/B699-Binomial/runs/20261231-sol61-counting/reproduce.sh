@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 run="$PWD/research/tasks/B699-Binomial/runs/20261231-sol61-counting"
 # Ensure the two imported Mathlib roots are available; pinned lake-manifest is used.
-lake build Mathlib.Data.Nat.Choose.Vandermonde Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Nat.Factorial.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+lake build Mathlib.Data.Nat.Choose.Vandermonde Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Nat.Factorial.BigOperators Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Data.Fintype.Fin Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 out="$(mktemp -d)"
 trap 'rm -rf "$out"' EXIT
 export RUN="$run" OUT="$out"
@@ -21,7 +21,10 @@ lake env bash -c '
   lean -o "$OUT/ChooseExchange.olean" ChooseExchange.lean
   lean -o "$OUT/VandermondeBand.olean" VandermondeBand.lean
   lean ExchangeCertificate.lean
-  lean SharpExchangePotential.lean
+  lean -o "$OUT/SharpExchangePotential.olean" SharpExchangePotential.lean
+  lean -o "$OUT/ZeroSumTransport.olean" ZeroSumTransport.lean
+  lean -o "$OUT/BinomialProductTransfer.olean" BinomialProductTransfer.lean
+  lean ZeroSumBinomial.lean
 '
 python3 "$run/verify-counting.py"
 python3 "$run/verify-exchange-band.py"

@@ -1,6 +1,6 @@
 # A sharp quadratic deficit for zero-sum binomial-product displacements
 
-HuanF with GPT-6.1 Sol Ultra, 2026-12-31. This is independent pure combinatorics. It makes no common-prime conclusion. The global q-coordinate theorem below has a constructive paper proof and independent exact checks; the local transfer identity, sharp coefficient, potential increment and a negative example are Lean-certified in [SharpExchangePotential.lean](SharpExchangePotential.lean). A complete Lean construction of the finite q-coordinate transport path is **not** claimed.
+HuanF with GPT-6.1 Sol Ultra, 2026-12-31. This is independent pure combinatorics. It makes no common-prime conclusion. The global finite q-coordinate inequality below is fully Lean-certified in [ZeroSumBinomial.lean](ZeroSumBinomial.lean), with constructive zero-sum induction in [ZeroSumTransport.lean](ZeroSumTransport.lean) and exact binomial-product updates in [BinomialProductTransfer.lean](BinomialProductTransfer.lean). The local identity, sharp coefficient, potential increment and negative example are also certified in [SharpExchangePotential.lean](SharpExchangePotential.lean). Independent exact checks provide a separate implementation check, not a substitute for proof.
 
 The result was independently derived in this research batch; priority is unconfirmed. It lies naturally in multivariate hypergeometric probability and discrete log-concave product weights, rather than being a new distribution or a resolution of Erdős #699.
 
@@ -101,12 +101,12 @@ W(z)=\frac{\binom{12}{11}\binom{12}8^2}{\binom{12}9^3}
 
 ## Verification boundary
 
-- **Lean-certified:** exact one-step deficit identity (3), its C₀ bound, first-transfer equality, potential increment (4), and the fixed exponential-upgrade counterexample; only standard axioms or their subset.
-- **Paper proof:** finite transport-path realization for arbitrary q and arbitrary legal z, the resulting global theorem (1), sharpness over the full class, and general-q box summation (5).
+- **Lean-certified:** the entire finite global inequality (1), including zero-sum induction by positive mass, legality of predecessors, exact product-update and binomial-ratio identities, and telescoping the quadratic energy; exact one-step deficit (3), C₀ bound, first-transfer equality, increment (4), and the fixed nonlinear-upgrade counterexample. Only standard axioms or their subset.
+- **Paper proof:** the sharpness conclusion over the full q≥2 class follows immediately by embedding the Lean-certified first transfer; the general-q box summation (5), its volume scaling, and asymptotics are not yet formalized.
 - **Independent exact checks:** `verify-multiblock-box.py` now tests the stronger C₀ bound for 110,694 boxes and 15,191 small-box individual vectors. A separate adversarial search found no counterexample among tested q=3…6, j≤50, coordinates with the first q−1 entries in [−2,2] and the last fixed by zero sum; this is not used as a proof.
 - **Not claimed:** global prime existence, factorization methods, a new theorem's priority, a full local CLT formalization, or optimality of the whole box bound.
 
-The next high-value formalization task is the finite zero-sum transport path in a general `Fin q → ℤ` vector, followed by the multiplicative telescoping argument. The local identities are already certified, so this need not be replaced by more numerical tests.
+The Lean construction uses `Fin q → ℤ`, arbitrary q, and induction on the sum of positive coordinates. It preserves the exact interval −k≤zₐ≤j−k and the original zero-sum condition. Its main theorem is `WindmillZeroSumBinomial.sharp_zero_sum_bound`. No fixed dimension, bound on coordinates beyond feasibility, or enumeration oracle is assumed.
 
 ## Literature check
 

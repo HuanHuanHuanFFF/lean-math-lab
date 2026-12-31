@@ -224,6 +224,17 @@ bash research/tasks/B699-Binomial/runs/20261231-sol61-counting/reproduce.sh
 python3 research/tasks/B699-Binomial/runs/20261231-sol61-counting/verify-counting.py
 ```
 
-实际清洁重放：[clean-replay.log](clean-replay.log) 包含 10 个本批模块的 48 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理已认证；一般 q 维交换盒、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
+实际清洁重放：[clean-replay.log](clean-replay.log) 包含 13 个本批模块的 63 项公理输出，仅使用标准公理或其子集，无 sorry/admit、编译错误或警告。中点/交换带的有限整数定理与一般 q 维合法零和位移的锐二次势能下界已认证；一般 q 维交换盒求和、最佳带宽和所有渐近式仍有明确的纸面/计算证据等级。
 
 作者署名 HuanF；AI 协作：GPT-6.1 Sol Ultra。无虚构机构、同行评审或原创性认证。
+
+## 6. 本阶段新增的全局计数定理（完整 Lean 认证）
+
+对任意 q、0<k<j、合法整数零和向量 z，有
+
+\[
+\frac{\prod_a\binom j{k+z_a}}{\binom jk^q}\ge
+1-\frac{j+1}{(k+1)(j-k+1)}\frac{\sum_a z_a^2}{2}.
+\]
+
+其二次系数不能统一减小（单次 (1,−1) 交换取等）。[完整证明及适用范围](sharp-zero-sum-deficit.md) 与 [Lean 主定理](ZeroSumBinomial.lean) 独立于维数和枚举上限。形式化保留全部合法区间与零和条件，采用正位移总量归纳和精确组合数比率，不依赖新公理。它是纯组合计数结论，不能据此宣称 B699 原题已解决或共同素数未知域已缩小。更强的指数升级即使在线性下界仍为正时也会失败，已给出精确反例并由 Lean 验证。
