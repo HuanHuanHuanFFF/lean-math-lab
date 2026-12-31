@@ -127,3 +127,27 @@ This infinite counterfamily is kernel-certified as `sharp_band_failure`. At k=6,
 `verify-gap-condition.py` checks 841 parameter pairs through row 60, all 610,228 legal dimension-three vectors in those pairs, and another 167,678 dimension-four/five vectors. All 612 failed criteria have the predicted fixed-shape witness; 229 passed criteria have no failed tested vector. It also checks 89,525 arbitrary-column two-block terms, 8,000 band-seven pairs, 94 offset-eight witnesses and the boundary equality, entirely with integers. These finite checks support, but do not substitute for, the general proofs.
 
 The finite product theorem, exact obstruction and sharp seven-band result are reliable mathematical conclusions. Their originality and relation to the broader hypergeometric mode/ratio literature need further investigation. Classical Cayley multiplication, gamma-ratio tools and the published two-block estimate retain their prior attribution. No new B699 common-prime domain is inferred.
+
+## Equality classification (paper proof; not yet formalized)
+
+There is one exceptional non-unit equality shape. Under (C), equality in (1) occurs at z=0 or a single unit exchange. In addition, at (j,k)=(20,6), permutations of (-2,1,1,0,…) attain equality; at (20,14) use the reflected shape (2,−1,−1,0,…). The complete classification in this paragraph is **paper-level**, not a claim about a Lean theorem that has not been written. The exceptional concrete value was formally checked earlier.
+
+Here is the argument, including the parameter boundary rather than guessing from the example. Along the monotone path all actual factors F are strictly positive: legality gives b−u≥1 and a−v≥1. Put S=3N²−D(d−1). If t=|u−v|>0, the residual in (2) is at least tS. For S>0 every such step is strict. If t=0, R=2u(u+1)≥0; after the initial move, E₀>0 makes the other residual term strictly positive. Thus a state requiring at least two moves is strict when S>0.
+
+If S=0, equality with t>0 requires E₀(E₀+e)=3t. The integer chain E₀≥t and e≥t+1 forces t=1,E₀=1,e=2. Equality in R≥−(d−1)t then chooses the adverse orientation, giving precisely (-2,1,1) in the lower half. A third move cannot attain equality: integer zero-sum energy dominates positive mass, so its predecessor has E₀≥2. Therefore no larger-support non-unit shapes have been omitted.
+
+It remains to identify S=0. Reflect to a=k≤b=j−k. Write d=b−a. The identity S=D(7−d)+3(d²−1) forces d≥8. Equation S=0 is equivalent to
+
+\[
+H=-(a-1)b^2+(a+1)(a+3)b+2(a+1)^2=0.
+\]
+
+For a≥7, substitute b=a+d. Then −H equals
+
+\[
+(a-1)d^2+(a^2-6a-3)d-7a^2-7a-2.
+\]
+
+It increases for d≥8 and is at least a²+9a−90>0 there, a contradiction. Thus 1≤a≤6. For a=1, H=8b+8>0. For a=2,3,4,5 respectively, H=0 would force an integer square to be 297,52,1825,54; each lies strictly between consecutive squares. For a=6, H=−(b−14)(5b+7), so b=14. This proves uniqueness of the parameter boundary and completes the equality argument.
+
+An independent exact pressure test now verifies all 9,434 equality occurrences in the enumerated valid vectors, including 45 non-unit occurrences across dimensions three, four and five; all 45 are permutations/zero embeddings of the stated exceptional shape. This is supportive finite evidence, not a replacement for the paper argument or its future formalization.
