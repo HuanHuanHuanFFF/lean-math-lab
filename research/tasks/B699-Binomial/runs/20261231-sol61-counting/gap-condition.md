@@ -151,3 +151,25 @@ For a≥7, substitute b=a+d. Then −H equals
 It increases for d≥8 and is at least a²+9a−90>0 there, a contradiction. Thus 1≤a≤6. For a=1, H=8b+8>0. For a=2,3,4,5 respectively, H=0 would force an integer square to be 297,52,1825,54; each lies strictly between consecutive squares. For a=6, H=−(b−14)(5b+7), so b=14. This proves uniqueness of the parameter boundary and completes the equality argument.
 
 An independent exact pressure test now verifies all 9,434 equality occurrences in the enumerated valid vectors, including 45 non-unit occurrences across dimensions three, four and five; all 45 are permutations/zero embeddings of the stated exceptional shape. This is supportive finite evidence, not a replacement for the paper argument or its future formalization.
+
+## A finite profile reduction beyond the sharp unit coefficient (paper-level)
+
+When (C) fails, the unit-optimal coefficient θ₀=N/D in L(E)=(1−θ₀E)/(1+θ₀E) is too small. The natural next question is the least valid θ for the same rational family in all dimensions. There is a simple exact finite reduction; it is **not yet Lean-formalized** and its priority is unconfirmed.
+
+For a nonzero legal zero-sum state, define
+
+\[
+T(z)=\frac{1-W(z)}{E(z)(1+W(z))}.
+\]
+
+Since W>0, E>0 and θ≥0, the bound W≥(1−θE)/(1+θE) is equivalent to θ≥T(z). A unit exchange has T=θ₀, so every valid θ is at least θ₀. For E≥1/θ₀, we have T<1/E≤θ₀. Such states cannot determine a larger optimum.
+
+Integer zero sum makes E an integer, because the sum of the coordinate squares is even. Put
+
+\[
+M=\lceil D/N\rceil-1.
+\]
+
+It follows that the optimal coefficient is exactly the maximum of T(z) over legal nonzero profiles with 1≤E≤M. Remove zero coordinates, which change neither E nor W. Then the number of coordinates is at most 2E≤2M, and each coordinate has absolute value at most √(2M). Thus this is a genuinely finite set, despite the original unbounded dimension. It contains a unit exchange and its maximum is attained. Moreover D/N=1+2k(j−k)/(j+1)<1+2min(k,j−k), so M≤2min(k,j−k).
+
+This reduction does not claim a closed formula for the optimum outside (C). It gives a bounded pure-counting profile problem for a future researcher, without any prime extraction or integer-factorization step. The criterion proved above exactly characterizes when this finite maximum is already attained at the unit profile.
