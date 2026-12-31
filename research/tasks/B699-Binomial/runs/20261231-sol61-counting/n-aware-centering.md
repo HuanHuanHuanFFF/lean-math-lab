@@ -1,6 +1,6 @@
 # An n-aware chord correction removes the fixed-column constant loss
 
-HuanF with GPT-6.1 Sol Ultra, 2026-12-31. This is pure combinatorial comparison research, extending [variance-centering.md](variance-centering.md). The general result is paper-proved with independent integer checks, not claimed fully Lean-certified. Classical inputs are reflection pairing, AM–GM and the chord inequality for the concave logarithm; priority is unconfirmed.
+HuanF with GPT-6.1 Sol Ultra, 2026-12-31. This is pure combinatorial comparison research, extending [variance-centering.md](variance-centering.md). The complete finite integer criterion (2) is now Lean-certified for arbitrary i in [ChordRefinement.lean](ChordRefinement.lean), including the logarithmic chord inequality, normalized falling-factorial estimates, exact exponent clearing and strict comparison. The continuous-root asymptotics remain paper proofs with independent integer checks. Classical inputs are reflection pairing, AM–GM and the chord inequality for the concave logarithm; priority is unconfirmed.
 
 Use i≥2, i<j≤n and the same s=(i−1)/2, J=j−s, N=n−s, a=(i!)^(1/i), V=(i²−1)/12. Set α=V/(2s²)=(i+1)/(6(i−1)). Then
 
@@ -84,8 +84,29 @@ Integer rounding can still cost one row when a root lies close to an integer; a 
 
 ## Evidence
 
-`verify-n-aware-centering.py` checks (2) with exact integers, compares it with the exact binomial threshold and the variance criterion, and preserves the strict triangular-square tie example. The general chord/AM–GM theorem and uniform asymptotics remain paper proofs. A low-column algebraic Lean certification is recorded separately if completed; it must not be advertised as a full arbitrary-i proof.
+`verify-n-aware-centering.py` checks (2) with exact integers, compares it with the exact binomial threshold and the variance criterion, and preserves the strict triangular-square tie example. The finite chord/AM–GM argument and literal integer criterion now have a full arbitrary-i Lean proof, using only standard axioms. The uniform root expansions remain paper-level analysis. The main theorem is `WindmillChordRefinement.chord_integer_criterion`; it does not assume the chord inequality or AM–GM as an unproved premise.
 
-The low-column statements now have a complete algebraic Lean check in [LowColumnCounting.lean](LowColumnCounting.lean): the exact i=2 strict polynomial equivalence, its equality counterexample, the centered i=3 binomial identity, and the i=3 chord sufficient criterion (allowing equality there because the remaining polynomial gap is strict). These are counting results only. They do not certify the general AM–GM/chord theorem for arbitrary i.
+The low-column statements now have a complete algebraic Lean check in [LowColumnCounting.lean](LowColumnCounting.lean): the exact i=2 strict polynomial equivalence, its equality counterexample, the centered i=3 binomial identity, and the i=3 chord sufficient criterion (allowing equality there because the remaining polynomial gap is strict). These earlier low-column certificates remain useful independent algebraic checks. They are counting results only; the later general finite proof is in `ChordRefinement.lean`.
 
 Complementarity is real, not hypothetical: at (j,i)=(101,100), the exact first strict row is 103, the variance criterion certifies 108, and this chord criterion certifies only 109. At (201,200) they give 203, 213, and 216 respectively. These examples lie outside the mesoscopic regime and prevent overgeneralizing its asymptotic advantage.
+
+The fully certified strict-advantage example is (n,i,j)=(36,3,9): the n-aware criterion succeeds while the variance criterion still fails. It lies in 1≤i<j≤n/2. This verifies improvement of a counting certificate, not an expanded common-prime domain.
+
+## Balanced-scale limit and the remaining barrier
+
+For n=2j and i/j→r∈(0,1), the bracket in (1) tends to
+
+\[
+B(r)=\frac{e(1-r+r^2/6)}{r(2-r/2)}
+ \left[1-\frac{r^2}{4(2-r/2)^2}\right]^{-1/6}.
+\]
+
+It is strictly decreasing: with M=1−r+r²/6 and N=2−r/2,
+
+\[
+(\log B)'=M'/M-1/r+1/(3N)+1/[6(2-r)]<0,
+\]
+
+since M'<0, the negative reciprocal term is at most −1, and the two positive terms sum to less than 2/9+1/6. The endpoints give B(0+)=∞ and B(1)<1, so the limiting sufficient threshold is unique. Its numerical value is about **0.667801938**, still larger than the true 2/3 threshold.
+
+Thus this closed criterion greatly improves the old centered crossing near 0.697873869 and the variance crossing near 0.680518455, but does not recover the true balanced threshold or its logarithmic displacement. The interval-curvature convolution certificate remains the appropriate tool for that scale. The numerical root is explanatory and is not substituted for a finite integer certificate.

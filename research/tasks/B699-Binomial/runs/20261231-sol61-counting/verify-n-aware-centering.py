@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact powers only for the n-aware chord certificate; no factoring."""
-from math import comb,factorial,gcd
+from math import comb,factorial,gcd,e
 from functools import reduce
 from pathlib import Path
 import json
@@ -32,6 +32,12 @@ meso=[compare(i*i,i) for i in (10,20,50,100)]
 assert comb(4,2)**2==comb(9,2)==36
 complementary=[compare(101,100),compare(201,200)]
 assert all(r['variance']<r['n_aware'] for r in complementary)
-out=dict(complementary_cases=complementary,scope='Exact finite checks; not a full Lean proof of the arbitrary-i chord theorem',cases=len(rows),exact_hits=sum(r['slack']==0 for r in rows),max_slack=max(r['slack'] for r in rows),strictly_better_than_variance=sum(r['n_aware']<r['variance'] for r in rows),variance_sometimes_better=sum(r['variance']<r['n_aware'] for r in rows),mesoscopic=meso,tie={'j':4,'i':2,'n':9,'both':36},result='All strict certificates sound; i=2 certificate is exact')
+lo=2/3;hi=0.681
+B=lambda r:e*(1-r+r*r/6)/(r*(2-r/2))*(1-r*r/(4*(2-r/2)**2))**(-1/6)
+for _ in range(70):
+    mid=(lo+hi)/2
+    if B(mid)>1:lo=mid
+    else:hi=mid
+out=dict(explanatory_balanced_crossing=(lo+hi)/2,complementary_cases=complementary,scope='Exact finite checks; not a full Lean proof of the arbitrary-i chord theorem',cases=len(rows),exact_hits=sum(r['slack']==0 for r in rows),max_slack=max(r['slack'] for r in rows),strictly_better_than_variance=sum(r['n_aware']<r['variance'] for r in rows),variance_sometimes_better=sum(r['variance']<r['n_aware'] for r in rows),mesoscopic=meso,tie={'j':4,'i':2,'n':9,'both':36},result='All strict certificates sound; i=2 certificate is exact')
 Path(__file__).with_name('n-aware-centering-results.json').write_text(json.dumps(out,indent=2)+'\n')
 print(out)

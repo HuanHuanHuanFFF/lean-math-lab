@@ -30,7 +30,8 @@ lake env bash -c '
   lean -o "$OUT/DiscreteCurvature.olean" DiscreteCurvature.lean
   lean CurvatureExchange.lean
   lean LowColumnCounting.lean
-  lean VarianceRefinement.lean
+  lean -o "$OUT/VarianceRefinement.olean" VarianceRefinement.lean
+  lean ChordRefinement.lean
 '
 python3 "$run/verify-counting.py"
 python3 "$run/verify-exchange-band.py"
