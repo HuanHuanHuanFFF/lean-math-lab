@@ -99,14 +99,14 @@ private theorem coindep_not_coloop {M : Matroid α} {e : α} (eg : e∈M.E) (he 
   exact Matroid.coindep_iff_subset_compl_isBase.mpr ⟨B,hB,Set.singleton_subset_iff.mpr ⟨eg,ne⟩⟩
 
 omit [Fintype α] [DecidableEq α] in
-private theorem rk_delete {M : Matroid α} {e : α} (eg : e∈M.E) (he : ¬ M.IsColoop e) :
+theorem rk_delete {M : Matroid α} {e : α} (eg : e∈M.E) (he : ¬ M.IsColoop e) :
     rk (M ＼ {e})=rk M := by
   obtain ⟨B,hB⟩ := (M ＼ {e}).exists_isBase
   have hb := ((coindep_not_coloop eg he).delete_isBase_iff.mp hB).1
   rw [rk_eq hB,rk_eq hb]
 
 omit [DecidableEq α] in
-private theorem rk_con {M : Matroid α} {e : α} (he : M.IsNonloop e) :
+theorem rk_con {M : Matroid α} {e : α} (he : M.IsNonloop e) :
     rk (M ／ {e})+1=rk M := by
   obtain ⟨B,hB⟩ := (M ／ {e}).exists_isBase
   obtain ⟨hb,dis⟩ := he.indep.contract_isBase_iff.mp hB
@@ -132,8 +132,16 @@ private theorem empty_val {M : Matroid α} (h : M.E=∅) : F M=1 ∧ rk M=0 := b
 noncomputable def euler (M : Matroid α) : ℤ := (-1)^rk M * (F M).eval (-1)
 
 omit [Fintype α] [DecidableEq α] in
-private theorem cofree_contract {M : Matroid α} {e : α} (hc : M.coloops=∅) :
+theorem cofree_contract {M : Matroid α} {e : α} (hc : M.coloops=∅) :
     (M ／ {e}).coloops=∅ := by simp [Matroid.contract_coloops_eq,hc]
+
+theorem euler_delete_contract {M : Matroid α} {e : α}
+    (hn : M.IsNonloop e) (hc : ¬ M.IsColoop e) :
+    euler M=euler (M ＼ {e})+euler (M ／ {e}) := by
+  have rd := rk_delete hn.mem_ground hc
+  have rc := rk_con hn
+  simp only [euler,deletion_contraction hn,eval_add,eval_mul,eval_X,rd,←rc,pow_succ]
+  ring
 
 /-- The signed specialization is always nonnegative and is positive without coloops.
 This is the elementary deletion–contraction form of the Tutte specialization T(0,1). -/
@@ -167,11 +175,7 @@ theorem euler_sign (M : Matroid α) :
               (X:={e}) (Set.singleton_subset_iff.mpr lp)
             rw [eq] at cc
             simpa [euler,rd,←loop_delete lp] using cc
-          · have rc := rk_con nl
-            have ev : euler M=euler (M ＼ {e})+euler (M ／ {e}) := by
-              simp only [euler,deletion_contraction nl,eval_add,eval_mul,eval_X,rd,←rc,pow_succ]
-              ring
-            rw [ev]
+          · rw [euler_delete_contract nl nc]
             omega
         exact ⟨pos.le,fun _ => pos⟩
 

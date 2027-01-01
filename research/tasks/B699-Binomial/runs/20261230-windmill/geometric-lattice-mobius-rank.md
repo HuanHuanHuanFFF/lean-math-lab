@@ -26,7 +26,29 @@ Let $\mathcal F$ be a nonempty pure family of facets of size $r$. Suppose its fa
 
 Apply this to the shellable broken-circuit complex of a connected matroid. The facets are the no-broken-circuit bases, their count is $|\mu|$, and there is exactly one cone vertex. These are classical facts; see Castillo–Samper [§2.3, Proposition 2.9 and §4](https://arxiv.org/abs/1809.00281v2), citing Björner. The resulting inequality is $r\le k$ again. In particular, the traversal uses the one-step loss relative to **the current intersection and the parent**, not a distance back to the root for each removed vertex.
 
-[Lean: RidgeMobius.lean](RidgeMobius.lean) proves the traversal for actual finite set families using the equivalent crossing-cut condition; it also proves the necessary component-product arithmetic, including the exceptional two-factor equality and atom bound. Six audits with Lean/Mathlib 4.33.1 report only the standard axioms. The identifications via the lattice of flats, the broken-circuit complex and the published Tutte theorem are used here as mathematical results, **not formalized in that file**. This is not a claim of an end-to-end Lean proof of Question 6.7.
+[Lean: RidgeMobius.lean](RidgeMobius.lean) proves the traversal for actual finite set families using the equivalent crossing-cut condition; it also proves the necessary component-product arithmetic, including the exceptional two-factor equality and atom bound. Six audits with Lean/Mathlib 4.33.1 report only the standard axioms. The identifications via the lattice of flats, the broken-circuit complex and the published Tutte theorem are used here as mathematical results, **not formalized in that file**. The stronger independent encoding below proves the sharp matroid statement without them.
+
+### Kernel-checked maximum, without assuming Tutte coefficient bounds
+
+There is also a third proof. For a finite matroid \(N\) put \(E(N)=(-1)^{r(N)}F_N(-1)\), where \(F_N(x)\) counts independent sets by size. This is a nonnegative integer; it is positive if there are no coloops. For a connected nontrivial \(N\), delete or contract any ground element \(e\): one of these minors is connected. Also \(E(N)=E(N\setminus e)+E(N/e)\), with \(E(N/e)\ge1\): contraction preserves the absence of coloops at this step. If deletion is connected, its corank is one less and the contraction contributes the required extra one. If contraction is connected, its corank stays the same. Induction, including the empty/singleton boundary as appropriate, proves \(|N|-r(N)\le E(N)\) for connected \(N\). For loopless \(M\) the signed spanning-subset sum is exactly the incidence-algebra Möbius number of its flat lattice, by Boolean cancellation in each order ideal. Taking complements gives \(|\mu(M)|=E(M^*)\). Dual connectivity and complementary ranks now prove \(r(M)\le|\mu(M)|\). A nonempty simple coloop-free direct summand has rank at least two, so rank additivity, Möbius multiplicativity and \(a+b\le ab\) finish the disconnected case.
+
+The following are **actual finite matroids**, not axioms standing for a coefficient inequality or an abstract score:
+* [ClosureMass.lean](ClosureMass.lean): Möbius inversion for a finite closure map.
+* [MatroidMobius.lean](MatroidMobius.lean): spanning-set mass equals the Mathlib incidence-algebra value from bottom to top of the actual lattice of flats; complementary-set identity.
+* [MatroidCorank.lean](MatroidCorank.lean): the connected induction above, using the kernel-checked connectivity/deletion/contraction library.
+* [MatroidLatticeBound.lean](MatroidLatticeBound.lean): the connected bound, direct-sum product and general upper bound.
+* [CircuitAttains.lean](CircuitAttains.lean): for every \(k\ge2\) the upper bound and an explicit instance \(U_{k,k+1}\) meeting it; at \(k=1\) the ground must be empty and the empty example has magnitude one. The sharp theorem quantifies over **finite simple coloopless matroids** and uses an actual incidence-algebra Möbius number. The classical equivalence with arbitrary finite abstract geometric lattices is **not reproved in Lean**. The classification of *all* extremizers and the separate atom maximum above remain paper proofs.
+
+Replay with Lean/Mathlib 4.33.1; Python 3, Git and the normal Lean toolchain installation are required. The command must be run in the indicated *mathlib checkout*, not the research repository:
+
+~~~sh
+git clone --branch v4.33.1 --depth 1 https://github.com/leanprover-community/mathlib4
+cd mathlib4
+lake env python3 /absolute/path/to/replay-mobius.py --cache
+~~~
+
+The [clean replay driver](replay-mobius.py) validates mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, and downloads only the fixed [Peter Nelson *et al.* Matroid source](https://github.com/apnelson1/Matroid/tree/6f5097d228fb09b4efa6f109ace6523107104753) (Apache 2.0), checking SHA-256 `dc4e0fc891e44935427a77c205df5d4ec65dc6a3bb67304e70fe5847b239988b`. With the cache and archive available, `--archive FILE.tar.gz` instead of `--cache` allows offline replay. Only needed native sources are compiled; no project or third-party matroid proof binaries are required. Our clean run compiled 66 modules (59 from the external source tree) and checked 26 explicit local transitive axiom reports. All reported transitive axiom audits allow only `propext`, `Quot.sound`, and `Classical.choice`. No theorem about common prime factors is used or obtained.
+
 
 ## A finite ambiguity core for real-rooted independence profiles
 
