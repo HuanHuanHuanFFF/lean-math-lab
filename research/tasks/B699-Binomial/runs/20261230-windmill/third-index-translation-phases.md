@@ -20,6 +20,8 @@ The remainder is uniform in *both* translations, including ones much larger than
 \]
 where \(\Phi_{\rm G}\) is the usual standard normal CDF (not the tent). For the **full** valuation, both (1) and (2) hold if \(0\le s,t\le LP\) for a fixed \(L\), with constants also depending on \(L\). They are not asserted for arbitrary-size high digits. A uniform lower-tail consequence for the full valuation is given below.
 
+**Full, unbounded high translations.** The [upper-boundary mixture theorem](third-index-high-boundary-mixture.md) gives a uniform quantitative approximation, an exact finite compressed-moment algorithm, and a certified example where the full valuation splits into two macroscopically separated groups.
+
 ### What does the phase change?
 
 Let \(\lambda_0=1/2+(2/3)b_*\), the fixed-offset variance from [the unshifted-ray calculation](third-index-variance-spectrum.md). For one fixed direction, the set of attainable limiting normalized variances over varying translations is the entire closed interval with endpoints
