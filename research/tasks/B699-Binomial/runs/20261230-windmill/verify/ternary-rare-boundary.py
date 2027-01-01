@@ -40,7 +40,24 @@ def coarse_sharp(r):
         return sum(a//(P*P)-b//(P*P) for a,b in ((x,s),(y,t),(x+y,s+t)))
     assert label(i)==label(j)==0
     assert H(P,U*i+s,i+t)-H(P,U*j+s,j+t)==2*r-1
+def exact_projection(a,b):
+    n=3**a;M=3**b;p=F(n-1,2*n)
+    def tail(q):
+        j=0
+        while j<b and q%3==1:q//=3;j+=1
+        return j
+    def variance(z):return sum((w-sum(z)/len(z))**2 for w in z)/len(z)
+    c=[F(low(b,q)) for q in range(M)]
+    r=[F(tail(q)) for q in range(M)]
+    proj=[F(sum(low(a+b,q*n+l) for l in range(n)),n) for q in range(M)]
+    mu=F(a,2)-(1-F(1,n))/4
+    for q in range(M):
+        assert proj[q]==mu+c[q]+p*r[q]
+        assert c[q]+c[M-1-q]+r[q]==b
+    assert variance(proj)==variance(c)-p*(1-p)*variance(r)
+    return n*M
 if __name__=="__main__":
+    print("spatial variance and complementary word identities:",sum(exact_projection(a,b) for a in range(5) for b in range(5)),"cells")
     print("full digit, low carry, mean and variance identities:",sum(exact(m,L) for m in range(1,8) for L in (1,2,3,8,21)),"cells; small subrange also checked by integer binomial")
     for r in range(1,101):coarse_sharp(r)
     print("sharp within-label diameter: minimal buffers r=1..100")

@@ -42,6 +42,20 @@ For a sequence of such (possibly changing) translations, the following are equiv
 
 For sufficiency use (2) and the low-digit CLT; \(H-\mathbb EH=o_{L^2}(s_m)\). For necessity use the [finite location-mixture criterion](third-index-four-peaks.md): if any centering and scale give a standard normal limit, that scale must be asymptotic to \(s_m/2\). Apply this to the actual standard deviation and then (2). Thus convergence of \(H\) to a constant in **probability** on the low scale suffices for a Gaussian after a suitable normalization, but the **variance** condition is necessary when using its own moments. The conditional-variance bound, implication (2), and limit-law criteria are paper proofs.
 
+## Exact information in an aligned spatial observation
+
+The logarithm in (1) is not an artifact of allowing singletons. Here is a finite counterpart for the **low carry count** in the central direction, valid even with arbitrarily many unseen trits. Put \(m=a+b\), write \(k=3^a q+\ell\), and reveal only the \(b\) most significant trits \(q\), i.e. one of \(3^b\) consecutive equal blocks. Let \(R_b(q)\) be the number of consecutive ones starting at the **least** significant end of the word \(q\), truncated at \(b\). With \(p_a=(1-3^{-a})/2\), one has exactly
+\[
+ \mathbb E[C_{a+b}\mid q]=\mu_a+C_b(q)+p_a R_b(q),
+ \qquad
+ \operatorname{Var}(\mathbb E[C_{a+b}\mid q])
+       =V_b-p_a(1-p_a)\operatorname{Var}R_b.
+\tag{4}
+\]
+Here and only here \(C_{a+b}\) means the unshifted central count at \(k\); \(\mu_a,V_b\) are the moments in the following section (also valid at zero). The left side therefore differs from the variance of the visible word viewed on its own by at most \(3/16\). In particular it is \(b/2+O(1)\) with an absolute error, independent of how many lower trits are hidden. Since \(Z\) differs from \(2C_{a+b}\) by at most one, this also gives the matching order in (1) even along sequences for which \(a,b\) separately tend to infinity.
+
+To see (4), supplying the initial carry 1 instead of 0 changes the total upper count by exactly \(R_b\): at a trit 1 the carry is copied, and at either other trit the two trajectories coalesce. The lower word is uniform and independent of \(q\), and its last carry has probability \(p_a\). For the variance, reflect \(q\) digitwise as \(\bar q=3^b-1-q\). The run length \(R_b\) does not change and \(C_b(q)+C_b(\bar q)+R_b(q)=b\), since complementary trits and complementary entries produce complementary outgoing carries. Thus \(C_b+R_b/2-b/2\) is odd under reflection whereas \(R_b\) is even; their covariance is zero. Expanding the variance gives (4). Moreover \(\Pr(R_b\ge j)=3^{-j}\) for \(1\le j\le b\), so \(R_b\) is a truncated geometric variable with variance at most \(3/4\) (truncation cannot increase variance by the independent-copy squared-distance formula). The [entry, digitwise reflection and exact block-concatenation identities](PascalThreeSpatialPartition.lean) are Lean-verified. The finite-moment consequences are paper deductions checked with exact rationals.
+
 ## One rare central binomial can carry almost the entire variance
 
 Let \(m,L\ge1,\ P=3^m,\ A=(3^L-1)/2,\ S=PA-(P-3)/2,\ x=y=S+k\). If \(C_m(k)\) is the number of carries coming out of the lowest \(m\) trits in adding \(x+x\), then at **every** grid cell
