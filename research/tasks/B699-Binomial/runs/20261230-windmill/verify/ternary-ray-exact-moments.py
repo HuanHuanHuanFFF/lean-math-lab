@@ -102,4 +102,21 @@ if __name__=='__main__':
                 def value(x,y):return (digit_sum(x)+digit_sum(y)-digit_sum(x+y))//2
                 assert value(j,y)-value(j,j)==(L if 2*j>=P else 0)
     print("exact two-peak boundary identity verified on all listed blocks")
+    for m in range(2,7):
+        P=3**m;cut=P//4
+        for h,L in ((1,2),(2,5),(m,3*m)):
+            qx=3**h;qz=3**L;qy=qz-qx
+            for k in range(P):
+                x=P*qx-cut+k;y=P*qy-(P-cut)+k
+                H=digit_sum(x//P)+digit_sum(y//P)-digit_sum((x+y)//P)
+                target=(2*h-1 if k<cut else 0 if 2*k<P else 2*L-1 if k<P-cut else 2*(L-h))
+                assert H==target
+    print("four exact high levels: verified pointwise for m=2..6 and three height pairs")
+    for m in (12,48,192):
+        P=3**m;cut=P//4;h=m;L=3*m
+        ray=(1,1,P*3**h-cut,P*(3**L-3**h)-(P-cut))
+        (low,whole),_=compact(ray,m)
+        print("four-peak macroscopic mean/variance, m =",m,
+              "mean/m =",round(float(whole[0]/m),6),"var/m**2 =",round(float(whole[1]/m**2),6))
+
 
