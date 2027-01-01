@@ -72,7 +72,7 @@ For the **carry count** the bounded terminal bit cannot just be subtracted by th
 
 Aligned bins need not be the *best finite* bins. On the 9-point word \(m=2\), the aligned three intervals explain only \(14/81\) of absolute variance, but cutting after grid positions \(4,7\) (zero-based inclusive) gives \(184/405\); these cut values are optimal by all 28 choices of two cuts. The accompanying [exact rational dynamic program and checks](verify/ternary-rare-boundary.py) do not assume where to cut. Whether the second-order term in (5) can be made uniformly bounded is left open here; no claim about prior literature.
 
-The [Takagi variational formula](third-index-spatial-takagi.md) complements this growing-(K) estimate: it gives the fixed-(K) limit and, when (K=2), the exact unique **finite** best cut at ((3^m+1)/2) and limiting absolute variance (9/16).
+The [Takagi variational formula](third-index-spatial-takagi.md) complements this growing-\(K\) estimate: it gives the fixed-\(K\) limit and, when \(K=2\), the exact unique **finite** best cut at \((3^m+1)/2\) and limiting absolute variance \(9/16\).
 
 ## One rare central binomial can carry almost the entire variance
 
