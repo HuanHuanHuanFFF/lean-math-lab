@@ -56,6 +56,24 @@ Here and only here \(C_{a+b}\) means the unshifted central count at \(k\); \(\mu
 
 To see (4), supplying the initial carry 1 instead of 0 changes the total upper count by exactly \(R_b\): at a trit 1 the carry is copied, and at either other trit the two trajectories coalesce. The lower word is uniform and independent of \(q\), and its last carry has probability \(p_a\). For the variance, reflect \(q\) digitwise as \(\bar q=3^b-1-q\). The run length \(R_b\) does not change and \(C_b(q)+C_b(\bar q)+R_b(q)=b\), since complementary trits and complementary entries produce complementary outgoing carries. Thus \(C_b+R_b/2-b/2\) is odd under reflection whereas \(R_b\) is even; their covariance is zero. Expanding the variance gives (4). Moreover \(\Pr(R_b\ge j)=3^{-j}\) for \(1\le j\le b\), so \(R_b\) is a truncated geometric variable with variance at most \(3/4\) (truncation cannot increase variance by the independent-copy squared-distance formula). The [entry, digitwise reflection and exact block-concatenation identities](PascalThreeSpatialPartition.lean) are Lean-verified. The finite-moment consequences are paper deductions checked with exact rationals.
 
+## Leading constant for the best arbitrary spatial bins
+
+For the central **low carry count** let \(B_m(K)\) be the supremum of the explained variance over *any* partition into at most \(K\) consecutive intervals, \(1\le K\le3^m\). Write \(d=\log_3 K\). Uniformly in the total word length,
+\[
+ \tfrac12 d-O(1)\ \le\ B_m(K)\
+ \le\ \tfrac12 d+\tfrac12\log_3(1+d)+O(1).
+\tag{5}
+\]
+Thus uniformly as \(K\to\infty\) the optimal leading constant is \(1/2\) per trit of spatial resolution, even allowing nonuniform, data-informed cut locations. This is a paper theorem, not an exact finite optimizer or a Lean claim.
+
+For the lower bound use the \(3^{\lfloor d\rfloor}\) equal bins in (4). For the upper bound set \(b=\min(m,\lceil d+\log_3(1+d)\rceil)\) in the proof of (1), so the projected lower part has norm \(O(1/\sqrt{1+d})\), or is zero if \(b=m\). In this central case the moment identities below give \(\operatorname{Var} Z_j=2j+O(1)\) with absolute additive error: \(Z_j=2C_j+c_j\), and \(|\operatorname{Cov}(C_j,c_j)|\le\sum_{\ell=1}^j 3^{\ell-j}/4\le3/8\). The centered part of \(Z_m\) after the bottom \(m-b\) innovations has variance exactly \(\operatorname{Var}Z_m-\operatorname{Var}Z_{m-b}=2b+O(1)\) by orthogonality, with exactly the same bottom innovations as the shorter word. Consequently the norm of the projection of \(Z_m-\mathbb E Z_m\) is at most \(\sqrt{2b+O(1)}+O(1/\sqrt{1+d})\).
+
+For the **carry count** the bounded terminal bit cannot just be subtracted by the triangle inequality here: doing so would artificially introduce an \(O(\sqrt d)\) variance error. Instead observe \(c_m={\bf1}_{2k\ge3^m}\). Refine the given partition at its single threshold to at most \(K+1\) intervals, so \(c_m\) is measurable. For that refined partition the cross covariance \(\operatorname{Cov}(\mathbb E[Z_m\mid\Pi],c_m)=\operatorname{Cov}(Z_m,c_m)\) is bounded absolutely by \(2(3/8)+1/4=1\). Since the refinement can only increase the explained variance of \(C_m\), using \(2C_m=Z_m-c_m\) now costs only \(O(1)\) in variance. Apply the preceding bound for \(K+1\) (or all grid points if \(K=3^m\)) and square; replacing \(\log_3(K+1)\) by \(d\) costs \(O(1)\). This proves (5).
+
+Aligned bins need not be the *best finite* bins. On the 9-point word \(m=2\), the aligned three intervals explain only \(14/81\) of absolute variance, but cutting after grid positions \(4,7\) (zero-based inclusive) gives \(184/405\); these cut values are optimal by all 28 choices of two cuts. The accompanying [exact rational dynamic program and checks](verify/ternary-rare-boundary.py) do not assume where to cut. Whether the second-order term in (5) can be made uniformly bounded is left open here; no claim about prior literature.
+
+The [Takagi variational formula](third-index-spatial-takagi.md) complements this growing-(K) estimate: it gives the fixed-(K) limit and, when (K=2), the exact unique **finite** best cut at ((3^m+1)/2) and limiting absolute variance (9/16).
+
 ## One rare central binomial can carry almost the entire variance
 
 Let \(m,L\ge1,\ P=3^m,\ A=(3^L-1)/2,\ S=PA-(P-3)/2,\ x=y=S+k\). If \(C_m(k)\) is the number of carries coming out of the lowest \(m\) trits in adding \(x+x\), then at **every** grid cell
