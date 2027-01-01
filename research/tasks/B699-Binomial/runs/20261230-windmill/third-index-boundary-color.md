@@ -42,6 +42,8 @@ The row subset \(4\mid n\) multiplies both leading constants by \(5/12\). In par
 \]
 legal third-index pairs. At \(H=177147\), the cubic inequalities cover 167,285,775; of those 63,346,108 were already covered by the fixed 3, leaving 103,939,667 incremental. The union is 2,688,617,227 (34.2733% of the whole original domain). Neither complement is a list of hypothetical counterexamples, and this is not a tally of all the repository's other theorems.
 
+**Sharper continuation.** [The surviving Pascal oscillation and dyadic row slices](third-index-fractal-discrepancy.md) separates the geometric and digital errors; it includes an exact, independently computed example on the published large-height row window. The two criteria still do not resolve the full third index.
+
 ## Provenance and reproducibility
 
 - Lucas' digit criterion and the full-row nonzero count are classical: N. J. Fine, [Binomial Coefficients Modulo a Prime](https://doi.org/10.2307/2304500), *American Mathematical Monthly* **54** (1947); E. Rowland, [The number of nonzero binomial coefficients modulo a prime power](https://ericrowland.github.io/papers/The_number_of_nonzero_binomial_coefficients_modulo_p%5Ealpha.pdf). No priority claim for these or for the elementary full-row equality classification. Here the legal-domain count, its boundary terms and the overlap are derived from these ingredients.
