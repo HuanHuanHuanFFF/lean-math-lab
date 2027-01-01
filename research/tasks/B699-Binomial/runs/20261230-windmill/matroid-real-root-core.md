@@ -9,7 +9,7 @@ Let $M$ be a finite loopless matroid, $N=|E|$, $F(z)=\sum_{I\ {\rm independent}}
    * $\varepsilon=0$: after stripping coloops, a direct sum of rank-one parallel **pairs**;
    * $\varepsilon=3$: after stripping coloops, a direct sum of **one parallel triple** and parallel pairs.
    The thresholds $1,2,4,5$ are impossible. Both displayed cases are attained, with arbitrarily many pairs and coloops.
-3. At $\varepsilon=6$ identifiability already fails: rank-two matroids with parallel-class sizes $(3,3)$ and $(4,1,1)$ both have $F=1+6z+9z^2$, no coloops, and six missing pairs. Their parallel classes have different sizes. Adding a common parallel-pair summand preserves $\varepsilon$; adding coloops preserves it too. Thus this ambiguity persists at unbounded rank and ground size. Parts 2 and 3 below are paper proofs, **not** claims of complete Lean certification.
+3. At $\varepsilon=6$ identifiability already fails: rank-two matroids with parallel-class sizes $(3,3)$ and $(4,1,1)$ both have $F=1+6z+9z^2$, no coloops, and six missing pairs. Their parallel classes have different sizes. Adding a common parallel-pair summand preserves $\varepsilon$; adding coloops preserves it too. Thus this ambiguity persists at unbounded rank and ground size. In fact these are the only two residual cores at excess six in all ranks; see the [fixed-Möbius rank bound and complete classification](geometric-lattice-mobius-rank.md). Parts 2 and 3 below are paper proofs, **not** claims of complete Lean certification.
 
 ### Genuine noncoloops, not just a polynomial quotient
 
