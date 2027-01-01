@@ -28,3 +28,6 @@
 - 同一仓库[按指标列出的有限实验](https://github.com/techno-optimist/erdos-frontier-atlas/blob/362293db4abfcb2fae1de5ec56234acab7062928/experiments/claude-699-general-i-20260928/README.md)报告，在其终检范围内未见反例：$i=4,5$ 到 $10^{18}$、$i=6$ 到 $10^{17}$、$i=8$ 到 $10^{15}$（这里仅列与剩余清单重合的指标）。均为**有界**结果，不删去任何完整指标。
 - [Plasma 的作者声明](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai)仍显示 12-05 更新；包括其待独立核验的外部依赖在内，若声明链成立，整指标剩余清单仍是 $3,4,5,6,8$。没有把更高的有限搜索上限合并成无界结论。
 - 检索范围：原题与讨论、Google DeepMind 文件历史、GitHub 研究归档及两份原记录、Plasma 作者声明、arXiv 的近期问题编号与 binomial-coefficient 组合检索。查新非穷尽；上列外部证据按原作者署名、原版本和核验层级记录。
+
+
+固定三进制独立旁线的文献界限（2027-01-01）：Spiegelhofer–Wallner 的 [The binary digits of n+t, v3](https://arxiv.org/abs/2005.07167v3) 研究一个二进制平移差；[Divisibility of binomial coefficients by powers of two, v1](https://arxiv.org/abs/1710.10884v1) 研究典型二进制固定行。与本仓固定正方向、任意移动截距的全参数块不同。上述只核过原文摘要和版本，不据此主张首创；固定方向联合数字和 CLT 的直接先例和差别见[方差说明](third-index-variance-spectrum.md)。本次复查仍未能直接读取原题网站。
