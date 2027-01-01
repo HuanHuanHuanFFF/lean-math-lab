@@ -53,4 +53,10 @@ The [Python checker](verify/boolean-fault-spectrum.py) evaluates the short carry
     python3 verify/boolean-fault-spectrum.py --selftest --max-n 12
     python3 verify/boolean-fault-spectrum.py 13 5 6 3
 
-These are proofs on paper with independent finite checks, **not a full Lean formalization**; no new case of the original Erdős conjecture follows.
+### Lean evidence
+
+The exact fixed-size extremum, including attainment after up to $t$ deletions and the family attaining every iterated shadow minimum, is now kernel-checked. [ColexBlocks.lean](ColexBlocks.lean) proves the complete-block split and chord for actual set families. [ColexDigits.lean](ColexDigits.lean) proves and attains the **numerical binomial-digit form of iterated Kruskal–Katona**. The pinned Mathlib source already establishes the initial-segment theorem; it lists the numeric cascade as a TODO. We are formalizing that classical result, not claiming a new mathematical theorem or priority. [FaultThreshold.lean](FaultThreshold.lean) realizes the worst allowed deletion set, and [ColexUnrank.lean](ColexUnrank.lean) supplies an executable proper-size unranking function and the general theorem `exact_faults`. These modules work natively with finite families of subsets, not an assumed list of extremal shadow sizes. Four small evaluation examples also reduce inside Lean. Replay the four modules in dependency order against Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`, Lean 4.33.1:
+
+    bash verify/replay-colex-spectrum.sh /path/to/mathlib4
+
+A clean replay of all four modules produced 14 named transitive axiom audits with only `propext`, `Classical.choice`, and `Quot.sound`, no warnings or extra axioms. The further carry-list reduction across *all* eligible sizes and the singleton-invisible central classification above have paper proofs, not yet full Lean certification. No new case of the original Erdős conjecture follows.
