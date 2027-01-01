@@ -43,7 +43,7 @@
 
 ## B699
 
-**二项式系数的公共大素因子。** Lean 对全部合法 n,j 接受的完整指标是 {1,2,11,29}∪[35,30000]；另有有限高度与特殊行族。七个低指标 {3,…,9} 是纸面前沿 R7；纸面结论与尚缺的 23 个低指标形式化不能混同。无界高尾没有完整的无条件 Lean 供应。新移植链只重新接受 {1,2}。
+**二项式系数的公共大素因子。** Lean 对全部合法 n,j 接受的完整指标是 {1,2,11,29}∪[35,30000]；另有有限高度与特殊行族。2026 年 10 月本仓历史纸面前沿 R7 为 {3,…,9}，不是当前外部声明的剩余清单。若 [Plasma AI 的主张](https://erdosproblems.ai/wiki/problems/factorials_binomials/E0699/claims/2026_10_19_plasma_ai)及所依赖证明全部成立，未全域排除的指标为 {3,4,5,6,8}；这不改变本仓 Lean 已验收集合。见[公开来源及证据层级](../research/tasks/B699-Binomial/runs/20261230-windmill/frontier.md)。无界高尾没有完整的无条件 Lean 供应。新移植链只重新接受 {1,2}。
 
 - [非对称 Padé 析取约束给出绝对高度，而非全域排除](arithmetic-combinatorics/asymmetric-pade-height.md) · Asymmetric Padé constraints give absolute heights, not exhaustive exclusions · *Author paper proof · not independently replayed*
 - [互素余因子迫使两个二项式系数有公共大素因子](arithmetic-combinatorics/binomial-coprime-cofactors.md) · Coprime cofactors force a common large binomial prime · *Lean-checked · library module*
