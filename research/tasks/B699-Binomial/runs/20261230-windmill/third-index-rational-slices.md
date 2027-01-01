@@ -23,3 +23,6 @@ The residue list \((uk+s)\bmod L\) repeats each of \(r_u,r_u+g_u,\ldots,r_u+L-g_
 [Independent exact-integer tests](verify/rational-slices.py) · [reproducible output](verify/rational-slices.txt) · [pinned replay](verify/replay-third-boundary-colors.sh). The one-block comparison covers 145,600 parameter values, separate from 6,534 direct integer-binomial valuation comparisons.
 
 [Integer-line growth spectrum: exact distinction between isolated support, logarithmic-polynomial and positive-power growth](third-index-line-spectrum.md).
+
+
+**Sharp replacement.** The [fixed-direction envelope](third-index-sharp-envelope.md) improves the fixed-depth exponent to the best possible direction-independent one, proves the sharp polynomial factor, and gives a constant-one finite integer-slope comparison.
