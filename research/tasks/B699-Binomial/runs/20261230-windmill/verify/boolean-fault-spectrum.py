@@ -40,7 +40,7 @@ def threshold(N,k,ell,u):
     sizes={u}; pref=0
     for j,t in digits(N,r,u):
         x=pref+comb(t+1,j)
-        if x<A: sizes.add(x)
+        if j>r-p and x<A: sizes.add(x)
         pref+=comb(t,j)
     scored=[(Fraction(A*shadow(N,r,p,s)-B*s,A-s),s) for s in sorted(sizes)]
     val=min(row[0] for row in scored)
@@ -104,7 +104,7 @@ def selftest(maxn):
                     q=Fraction(A*W[u]-B*u,A-u)
                     want=q if want is None else min(want,q)
                     v,w,c=threshold(N,k,ell,u)
-                    assert v==want and len(c)<=r+1
+                    assert v==want and len(c)<=p+1
                     cut+=len(c);checked+=1
     # Full small family search for a check independent also of the KK compression step.
     families=0
