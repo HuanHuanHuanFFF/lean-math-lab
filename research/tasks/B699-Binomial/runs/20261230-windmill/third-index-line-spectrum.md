@@ -55,3 +55,5 @@ For general affine lines there is also a short [Lean-certified exact test](Pasca
 **Evidence level.** Branching lower bounds, isolated support, this seed test, the two exceptional profiles and the stated stride equivalence have Lean proofs. The setwise shadow identity also has a Lean proof. The exact small-state product and the all-offset finite positive mixture now have [Lean proofs](PascalThreeMixture.lean). The degree interpretation and cyclic maximum are derived from those expressions in the paper proofs above; not every inference is separately formalized. No unresolved complete index of Erdős #699 is resolved here. [Independent state-graph / direct binomial / digit checks](verify/third-line-spectrum.py) · [output](verify/third-line-spectrum.txt) · [clean replay](verify/replay-third-boundary-colors.sh).
 
 [Full folded-shadow inequalities, sharp capacity bounds and the distribution of degrees across all offsets](third-index-cyclic-capacity.md).
+
+[Uniform versus cell-weighted translations: exact mean and exponential separation](third-index-translation-projection.md).
