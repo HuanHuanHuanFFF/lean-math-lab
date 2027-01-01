@@ -49,3 +49,39 @@ c++ -O2 -std=c++17 -Wall -Wextra verify/cubic-lattice-count.cpp -o /tmp/cubic-la
 /tmp/cubic-lattice-count 1000000
 ```
 The executable uses \(O(N\log(2N))\) integer operations and \(O(N)\) memory. Both asymptotics and the limiting distribution above are **paper proofs**, not Lean claims. Primitive-point density and Möbius inversion are classical; the specific constants concern the two repository envelopes, not a new general principle. No claim of first publication is made.
+
+## What was lost by collapsing the actual cubic to two linear cutoffs?
+
+The earlier paper inequality, used here as already established, says that a bad pair must satisfy
+\[
+ (n-1)(n-2) \le 3a(b-a)(b-2a),\quad (b,a)=(n/d,j/d).
+\]
+We count **only this real magnitude condition**, not any stronger arithmetic statement. For rows \(n>100\), let \(F_N\) denote its strict failure set. The elementary rational polynomial inequality [in Lean](CubicDomain.lean) verifies \(E_N\subseteq F_N\) on these rows. Then
+\[
+ |F_N|=CN^{5/3}+O(N^{4/3}),\qquad
+ C=\frac{3\pi}{10\sqrt3\,\zeta(2)}(4/3)^{1/3}
+ =0.364089580579\ldots.
+\]
+Thus the uncollapsed inequality already excludes \(C/c=1.2149261800\ldots\) times as many points as the two simple cutoffs in their leading term. Conversely the box omissions are about 17.69% of the full geometric exclusion set. **Both** still exclude a vanishing share of the full triangle. These are input-geometric consequences of earlier results and constitute no new prime-divisor test.
+
+At \(N=10^6\) and \(101\le n\le N\), the full curve rejects **3,640,104,614** pairs compared to **2,996,199,824** for the box. The corresponding counts imposing both \(4\mid n\) and \(j^2\ge n\) are **1,497,156,824** versus **1,229,031,329**. The lower row cutoff matters when comparing tables.
+
+**Derivation.** For \(t=y/x\), define \(f(t)=3t(1-t)(1-2t)\). The exact magnitude cutoff is \(d^3>x f(t)/[(1-1/x)(1-2/x)]\). Start with \(d^3>xf(t)\) and repeat the primitive-area argument above. At fixed \(d\), the new boundary has the parametrization \(x=d^3/f(t),\ y=d^3t/f(t)\). The first coordinate is monotone on either side of the one interior maximum of \(f\); the second is increasing. Clipping to the box therefore leaves at most a fixed number of monotone arcs of total length \(O(N)\), enough for the same cell discrepancy after scaling. Strict versus non-strict cuts do not affect the error estimate, including the terms at an integral threshold. The integrated \(O(T^{-2})\) error is \(O(N^{4/3})\) since \(f^{-2/3}\) is integrable at both simple zeros, \(0\) and \(1/2\).
+
+For \(x<\sqrt N\) the entire lattice triangle contains only \(O(N)\) points. In the remaining rows the exact denominator changes the homogeneous threshold by a factor \(1+O(N^{-1/2})\). Squeeze between two fixed (for that \(N\)) homogeneous cuts. The primitive-cell bounds are uniform under these dilations and the main-term difference is \(O(N^{7/6})\), proving the assertion for the exact finite-row condition.
+
+The leading coefficient is \((3/5)\zeta(2)^{-1}\int_0^{1/2}f(t)^{-1/3}\,dt\). Substitution \(u=1-2t,\ v=u^2\) gives
+\[
+ \int_0^{1/2}f(t)^{-1/3}\,dt
+ =\tfrac14(4/3)^{1/3}\mathrm B(1/3,2/3)
+ =\frac{\pi}{2\sqrt3}(4/3)^{1/3}.
+\]
+[The actual interval integral and endpoint handling](CubicAngular.lean) were independently checked by the Lean kernel with Mathlib's Beta function and Euler reflection; this does **not** certify the entire lattice-point asymptotic. The \(4\mid n\) leading coefficient is again \(5C/12\) by periodic weighting. Removing \(j^2<n\) again changes only the error: above \(x=4\sqrt N\) this strip has \(t\le1/4\) and \(xf(t)\gg y\); smaller \(x\) accounts for \(O(N)\) points. As for \(E_N\), counting the enclosing strip rather than a parabola suffices.
+
+[An independent exact count](verify/cubic-curve-count.cpp) checks the full inequality on literal coordinates, then compares an independent Möbius count with two monotone portions of the column cubic. Every cutoff to 512 and each hundredth cutoff to 2,000 agree for the unrestricted, mod-four, parabola-complement and joint subpopulations. It uses integer arithmetic, checks the strict direction at equality, and never evaluates a binomial coefficient. [Fixed output](verify/cubic-curve-count.txt).
+
+```sh
+c++ -O2 -std=c++17 -Wall -Wextra -Werror verify/cubic-curve-count.cpp -o /tmp/cubic-curve-count
+/tmp/cubic-curve-count 1000000
+bash verify/replay-cubic-geometry.sh /path/to/pinned/mathlib4
+```
