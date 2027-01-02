@@ -262,3 +262,5 @@ prime power*](https://arxiv.org/abs/1001.1783). No historical priority
 is claimed.
 
 For new sharp binary-divisibility refinements in the equal-2 class, including the exact extremizing quinary words, see [Quinary envelopes](quinary-dyadic-envelope.md).
+
+For an exact whole-triangle rare-cell law, its Gaussian/geometric limits and a power-saving estimate on the published odd-part envelope, see [Rare cells](third-depth-rare-cells.md).
