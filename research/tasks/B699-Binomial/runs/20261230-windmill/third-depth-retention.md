@@ -260,3 +260,5 @@ For general background on fixed-row valuation distributions see
 [Eric Rowland, *The number of nonzero binomial coefficients modulo a
 prime power*](https://arxiv.org/abs/1001.1783). No historical priority
 is claimed.
+
+For new sharp binary-divisibility refinements in the equal-2 class, including the exact extremizing quinary words, see [Quinary envelopes](quinary-dyadic-envelope.md).
