@@ -40,3 +40,5 @@
 
 - 本轮读到的[同一三次指标导览](https://erdosproblems.ai/wiki/research/erdos_699/remaining/index_three)还区分两条边缘：固定 `C` 下 `j≤Cn^(3/4)` 或 `n−2j≤Cn^(3/4)` 的只剩有限候选。其关于 `(n−2)/2` 的必要条件是至少三个不同奇素因子，不是必须为 7、11、13。我们的[二进制整窗子族](bulk-benford-windows.md)可取两端均为线性大小，不能由这两条边缘位置直接解释；不因此声称外部理论整体无法推出或本仓首创。
 - 固定窗口的可迁移组合背景：Gorsky–Mazin [normalized semimodule / 有理 Catalan 对应](https://arxiv.org/abs/1105.1151)；Chen–Kaplan–Lawson–O'Neill–Singhal，[数值集的 atom monoid 与反计数](https://arxiv.org/abs/2211.17090v2)；Eggleston 的[数字频率与维数](https://doi.org/10.1093/qmath/os-20.1.31)。[实际 Pascal 复合结论](pascal-lag-semigroups.md)和[异常窗口测度](bulk-exception-significands.md)分列这些经典来源与本次推导，未确认相关特化命题的文献优先权。
+
+- **重要补正。** Plasma 的[导子控制原文 §3](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_conductor)直接蕴含[奇部四次根外壳的有效有限性和对数节省](cubic-conductor-frontier.md)。这一点不能从概览中较弱的三次壳条件判断。已同步修正自己的整行子族与外部前沿的比较。

@@ -47,6 +47,8 @@ this lower bound does not prove positive density there. Passing these
 conditions does not mean a row was previously known to be unresolved
 after every other published test.
 
+**Literature correction (2027-01-02).** The [public conductor bound already implies effective finiteness at the critical odd-part scale](cubic-conductor-frontier.md). Our fixed-color interior proof and specific finite certificate remain independent in the senses stated, but the asymptotic complete-row consequence for the displayed $u\asymp n^{1/4}$ family is not an exclusion beyond the literature.
+
 ## Why the many disjoint clusters can be erased simultaneously
 
 Write \(P=3^h\); for large \(h\), \(r<P\). Lucas says that a ternary
