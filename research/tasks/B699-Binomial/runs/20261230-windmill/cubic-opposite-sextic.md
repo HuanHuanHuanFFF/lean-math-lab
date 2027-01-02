@@ -2,16 +2,15 @@
 
 Write \(n=2^a u\) with \(u\) odd. For the original index \(i=3\) we prove
 \[
- a\ge30,\quad 4\le j\le n/2,\quad 2^a\mid j^6
+ 4\le j\le n/2,\quad 2^a\mid j^6
  \quad\Longrightarrow\quad
  \exists\,p\ge3\text{ prime}:\quad p\mid {n\choose3},\quad p\mid {n\choose j}.
                                                                     \tag{1}
 \]
-There is **no smoothness hypothesis, no restriction on the real slope**, and
+This is [fully proved in Lean on the original `Good` predicate](CubicExactBinaryEnd.lean), for **every** exponent \(a\ge0\) with no exceptional rows. There is **no smoothness hypothesis, no restriction on the real slope**, and
 no ineffective Diophantine input in (1). Equivalently, a bad column on any
 such row must have \(6v_2(j)<a\). For powers of two this improves the known
-quartic scale at even columns to a strict sixth-root cutoff. Odd columns
-remain untouched. It is not a proof for every column, row, or index.
+quartic scale at even columns to a strict sixth-root cutoff. Odd columns on even rows remain untouched. It is not a proof for every column, row, or index.
 
 Independently, a uniform effective necessary inequality holds for **every**
 original bad pair, with no lower bound on \(a\). Put \(g=\gcd(n,j)\). Then
@@ -63,8 +62,7 @@ to \({n\choose j}\), and \(n\mid j{n\choose j}\). This uses the original
 coefficients from the same row. In the division \(u\mid3{n\choose3}\),
 cancel 3 directly when \(3\mid u\); if not, use coprimality.
 
-Because \(a\ge30\) and \(H\mid j^6\), both \(n,j\) are multiples of 32.
-In fact
+A hypothetical bad pair has \(n>100\) and \(4\mid n\), by the already certified base case. Since \(H\mid j^6\), also \(2\mid j\). We first have \(4n\mid Q+4j^6\); if \(8\mid n,j\), the stronger relation is
 \[
                        Q\equiv -4j^6\pmod{128n}.                    \tag{4}
 \]
@@ -72,7 +70,7 @@ To check this directly, expand \((Q+4j^6)/n\):
 \[
   4j^3n^2-12j^4n+12j^5-2(n-1)j^2(n-j)^2+(n-1)^2(n-2)j(n-j).
 \]
-Each term is divisible by 128. In particular \(4H\mid Q\). Since \(B\)
+Every term is divisible by 4 when both variables are even, and by 128 when both are divisible by 8. In particular \(4H\mid Q\). Since \(B\)
 is odd, \(A\mid432Q\) implies \(B\mid27Q\). Also \(v^3\mid Q\) (use \(v^2\mid t\));
 as \(e\mid27\), \(u v^2\mid27Q\). The three divisors \(4H,B,uv^2\) are
 pairwise coprime, and so \(nAv^2\mid27Q\). By (3),
@@ -86,7 +84,9 @@ Only the pure power \(n=2^a\) remains.
 
 ## 3. Two elementary local contradictions at the last level
 
-Write \(j=2^k z,\ z\) odd, \(d=6k-a\ge0\). Since \(a\ge30\),
+For the finitely many remaining pure powers with \(0\le a<13\) there is no integer \(4\le j\le 2^a/2\) simultaneously satisfying \(2^a\mid j^6\), \(2^a-1\mid3j(j-1)\), and \(2^a-2\mid12j(j-1)(j-2)\). This finite statement is reduced by the Lean kernel, with a separate Python loop supplied. It is not an external finite-coverage assumption.
+
+For \(a\ge13\), write \(j=2^k z,\ z\) odd, \(d=6k-a\ge0\). Thus \(k\ge3\) and the stronger congruence (4) applies. Since \(128\mid n\),
 \(B=(n-1)^3(n/2-1)^2\equiv-1\bmod32\). Divide (4) by \(4H\) in
 \(27Q=4HB K\) to obtain
 \[
@@ -112,9 +112,7 @@ divisible by 9, since \(n\equiv1\bmod3\). This contradiction proves (1).
 - The proof only used two low-row divisibilities, the odd part's column
   divisibility, positivity, and the two displayed congruences. It does not
   use the public fixed-curve finiteness theorem or any ineffective height
-  bound. The conservative \(a\ge30\) makes the congruence bookkeeping short;
-  no optimality of 30 is claimed. Combining separate public finite-range
-  checks is not part of the proof.
+  bound. The finite small-exponent cut is internal, over explicit divisibilities, not borrowed from an external search. [`original`](CubicExactBinaryEnd.lean) verifies (1), the finite table, and the entire connection to the same original index pair. No extra mathematical axioms or native decision oracle are used.
 - [Exact independent checks](verify/cubic-opposite-sextic.py): modular
   possibilities, integer sextic identities, the global maximum, and the
   lattice implication on direct integer controls. Finite consistency checks

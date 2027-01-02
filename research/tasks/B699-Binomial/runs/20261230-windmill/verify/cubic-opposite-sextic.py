@@ -24,7 +24,11 @@ def run():
         assert 5*n*n*(3*n-2)<16*(n-1)**3
     sets=[sorted({27*2**d*z**6%32 for z in range(1,32,2)}) for d in range(6)]
     assert sets==[[3,11,19,27],[6,22],[12],[24],[16],[0]]
-    for a in range(30,64):
+    for a in range(13):
+      n=2**a
+      for j in range(4,n//2+1):
+        assert j**6%n or 3*j*(j-1)%(n-1) or 12*j*(j-1)*(j-2)%(n-2)
+    for a in range(13,64):
       for u in [1,3,5,7,9,11,15,25]:
        n=2**a*u;B=A(n)//4
        for k in range((a+5)//6,(a+5)//6+8):
