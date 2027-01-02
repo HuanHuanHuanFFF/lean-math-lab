@@ -62,3 +62,5 @@ The reflected outer band uses \(\theta\) in place of \(1-\theta\), with the same
 The fixed-\(K\) formula leaves a concrete question: what are its optimal breakpoints for three intervals, and does the excess above \((\log_3 K)/2\) remain bounded as \(K\) grows? The [rational checks](verify/ternary-rare-boundary.py) include the discrete tent identity and finite exact two- and three-interval optima; no continuum optimum for \(K=3\) is asserted.
 
 **2027-01-02 update:** the [bounded-remainder theorem](spatial-information-bounded-remainder.md) answers the growing-\(K\) question affirmatively, uniformly even in the radix. It does not assume optimal cut locations.
+
+**Three bins:** the [exact continuum maximum and all eight optimizers](takagi-three-bins.md) are now proved with a finite interval certificate.
