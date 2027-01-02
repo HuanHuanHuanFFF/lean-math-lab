@@ -116,3 +116,6 @@ and 14,463 positions in square-root windows with independent Lucas/period
 tests (including ordinary coefficients on the small example). For Lean,
 compile after FixedRowMixture in the repository's pinned environment.
 This does not resolve a complete original index, and no priority claim is made.
+
+
+[Bulk-window theorem](bulk-benford-windows.md): fixing any real slope strictly above zero makes a density-one statement possible on actual fixed-odd-part cubic rows, simultaneously for all columns in a shrinking relative window. This is a different order of quantifiers from the adverse examples above.
