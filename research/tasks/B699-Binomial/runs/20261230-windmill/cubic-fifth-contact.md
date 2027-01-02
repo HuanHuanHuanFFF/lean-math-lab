@@ -74,3 +74,27 @@ The full proof, including the finite table, is checked in Lean with no
 external mathematical axioms beyond standard Mathlib use and no native
 decision oracle. No claim of solving the entire third layer or of
 bibliographic priority.
+
+## How much of an entire row do these suffixes cover?
+
+For the pure row \(n=2^a\), \(a\ge100\), put
+\(k_0=\lceil(a-2)/6\rceil\), \(k_1=\max(12,\lceil(a+12)/5\rceil)\).
+These are the [even sixth-power tail](cubic-binary-annuli.md) and the two odd
+fifth-order tails, respectively. Their **exact combined count** in the original
+legal range \(4\le j\le2^{a-1}\) is
+\[
+       2^{a-1-k_0}+2^{a-k_1}-1.
+\]
+Indeed the first contribution is the count of multiples of \(2^{k_0}\), all
+even. Residues \(+1,-1\) modulo \(2^{k_1}\) contribute respectively
+\(2^{a-1-k_1}-1\) and \(2^{a-1-k_1}\); only the positive residue loses
+its initial representative 1. The three classes are disjoint. In particular
+the fifth-order corridors contain \(\Theta(n^{4/5})\) legal columns, but they
+are only \(\Theta(n^{-1/30})\) as numerous as the already certified even
+corridor. At \(a=1000\), both odd fifth-order tails have \(2^{797}-1\)
+columns; the two prior fourth-order tails have \(3\cdot2^{746}-1\). The even
+tail alone already has \(2^{832}\). Replacing the fourth-order tests by the
+fifth-order ones thus expands these **combined** tests by only about
+\(2.91\cdot10^{-11}\) of their prior size here, despite the large factor
+within the odd part. None of these counts is a census of all columns that
+are good, or even of all those covered by other published theorems.

@@ -1,0 +1,36 @@
+Windmill 2027-01-02 | final research source revision
+fb1ea31834b33a18e326160de576509dd0d436ae
+Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Driver: replay-jan02.py (this directory). Requires matching prebuilt Mathlib.
+
+Clean source compilation: new temporary output; no old local .olean files.
+A. All daily roots through CubicUnitPhase and their dependencies:
+   84 local modules; 326 axiom outputs; 277 used all three standard axioms.
+B. CubicUnitPhasePass and CubicBoundedGaps and their dependencies:
+   29 local modules; 94 axiom outputs; 84 used all three standard axioms.
+Distinct union A+B: 86 local modules; 332 audit statements (not 420).
+No warnings, failure, unrecognized axiom listings, or nonstandard dependencies in either run.
+Only allowed dependencies: propext, Classical.choice, Quot.sound, or a subset.
+All 86 compiler inputs and the replay driver were individually checked byte-for-byte
+against their 87 pinned Git blob IDs; zero differences, including terminal newlines.
+The union was also source-scanned: no sorry/admit, custom axiom declarations,
+unsafe declarations or native_decide found outside comments. The kernel axiom
+checks, not the source scan, establish each reported theorem's dependencies.
+
+Independent arithmetic controls (from the same source revision):
+  python3 verify/cubic-unit-bounded-gaps.py
+  all fixed-odd-part windows, 89 exact Mersenne spectra, 178 sharp certificates passed
+  python3 verify/cubic-unit-phase-spectrum.py
+  b 5 pass classes 460 / 500
+  b 8 pass classes 57556 / 62500
+  b 10 pass classes 1438904 / 1562500
+  limiting certified exponent-class fraction: 943/1024
+
+Further suffix-count arithmetic check: direct power conditions, 1,834,999 legal
+columns at a=19,20,21 and 4,950 large deterministic boundary samples; all agreed
+with the disjoint residue count in cubic-fifth-contact.md. This supports the
+arithmetic sanity check, not the proof of divisibility in the original problem.
+
+No paper claim, limiting distribution, literature-priority assertion or external
+proof is certified just because an associated arithmetic module was compiled.
