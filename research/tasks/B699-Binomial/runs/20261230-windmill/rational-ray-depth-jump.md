@@ -146,6 +146,4 @@ components, compares 4,321 additional ordinary-integer binomials and checks mini
 costs at 6,408 states in other sizes by an independent shortest-path calculation.
 The component/entropy theorem is a paper result, with its arithmetic
 barrier and its attainment Lean-certified; numeric enclosures use
-replayable integer arithmetic. The question whether the strict
-\(m=3\) jump holds for every prime, and a closed spectral formula for
-the capacity-constrained box dynamics, remain open here.
+replayable integer arithmetic. The [sliding-window sector theorem](pascal-sector-entropy.md) now proves the strict four-box jump for every prime (including via an all-integer capacity argument); a closed spectral formula for general capacity remains open.
