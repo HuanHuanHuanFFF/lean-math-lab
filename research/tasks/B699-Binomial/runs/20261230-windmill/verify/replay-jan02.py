@@ -6,7 +6,7 @@ No existing project-local .olean is used. Prebuilt locked Mathlib is needed."""
 from argparse import ArgumentParser
 from pathlib import Path
 import os,re,shutil,subprocess,tempfile
-TARGETS="""AffinePascalCarry BinarySectorPeak BinaryPascalShell BoundedCarryExcursion BulkWindow CubicJetHexagon CubicOrderCap CubicRationalCorridors DyadicPascalTube FixedRowMixture HammingBallCubic HammingQuartic LagSemigroup LagSpectrumInverse MixedRadixCrown PascalCarryMass PascalColorWindows PascalDensityIsland PascalDensityIslandTransfer PascalDensitySpectrum PascalLocalDepthMix PascalRationalRay PascalRayPressure PascalRayVariance PascalReflection PascalShellGrid PascalSlidingBoxes PascalThreeFiveAtoms PascalThreeRowCrown PointwisePascalTransfer QuinaryEnvelope PositiveCostCut ScaledPascalWindows SparsePascalSurvival TakagiPinnedMargins TakagiThreeCertificate ThirdDepthRetention ThirdRareDigits""".split()
+TARGETS="""AffinePascalCarry BinarySectorPeak BinaryPascalShell BoundedCarryExcursion BulkWindow CubicCentralOriginal CubicCentralSextic CubicJetHexagon CubicOrderCap CubicRationalCorridors DyadicPascalTube FixedRowMixture HammingBallCubic HammingQuartic LagSemigroup LagSpectrumInverse MixedRadixCrown PascalCarryMass PascalColorWindows PascalDensityIsland PascalDensityIslandTransfer PascalDensitySpectrum PascalLocalDepthMix PascalRationalRay PascalRayPressure PascalRayVariance PascalReflection PascalShellGrid PascalSlidingBoxes PascalThreeFiveAtoms PascalThreeRowCrown PointwisePascalTransfer QuinaryEnvelope PositiveCostCut ScaledPascalWindows SparsePascalSurvival TakagiPinnedMargins TakagiThreeCertificate ThirdDepthRetention ThirdRareDigits""".split()
 STANDARD={"propext","Quot.sound","Classical.choice"}
 def main():
     ap=ArgumentParser();ap.add_argument("--sources",type=Path,default=Path(__file__).resolve().parent.parent)
@@ -18,16 +18,20 @@ def main():
     lib=[p for p in inherited if p.is_dir() and (p/("Mathlib")).is_dir() or
          p.is_dir() and p.name=="lean" and ".lake" in p.parts and "packages" in p.parts]
     if not any((p/"Mathlib").is_dir() for p in lib):raise SystemExit("Missing locked built Mathlib on LEAN_PATH.")
+    def loc(n):
+        choices=[p for p in (src/(n+".lean"),src/"lean"/(n+".lean")) if p.is_file()]
+        if len(choices)!=1:raise RuntimeError("missing or ambiguous local source "+n)
+        return choices[0]
     seen=set();active=set();counts=[0,0,0]
     with tempfile.TemporaryDirectory(prefix="windmill-clean-") as temp:
         out=Path(temp);env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[out,*lib])))
         def visit(n):
             if n in seen:return
             if n in active:raise RuntimeError("cyclic local import "+n)
-            active.add(n);p=src/(n+".lean");s=p.read_text()
+            active.add(n);p=loc(n);s=p.read_text()
             for im in re.findall(r"(?m)^(?:public\s+)?import\s+(\S+)",s):
                 if not im.startswith(("Mathlib.","Lean.","Std.","Init.")):
-                    if not (src/(im+".lean")).exists():raise RuntimeError("unresolved local import "+im)
+                    loc(im)
                     visit(im)
             dst=out/p.name;shutil.copyfile(p,dst)
             proc=subprocess.run([a.lean,"--root="+str(out),"-o",str(out/(n+".olean")),str(dst)],
