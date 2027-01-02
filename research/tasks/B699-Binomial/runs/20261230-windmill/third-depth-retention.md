@@ -147,11 +147,108 @@ least \(1/(2p-1)\), with equality only at \(q=2p-1\), by the
 lowers the transform by at least \(1-1/p\). In the extremal row
 \(2p-2\) its single zero column \(p-1\) has depth exactly one.
 
+
+## Sharp two-color phase change when both reference depths grow
+
+Fix \(r_3,r_5\in\{0,1,2\}\) and any loss thresholds
+\(\ell_3,\ell_5\ge1\). Range over rows
+\(n\equiv r_3\bmod9,\ n\equiv r_5\bmod5\), with **both**
+\(x_3(n),x_5(n)\to\infty\). Let \(F(n)\) be the actual fraction with
+\(L_3<\ell_3\) **and** \(L_5<\ell_5\). Set
+\[
+ a_3=(r_3+1)3^{-1-\ell_3},\qquad a_5=(r_5+1)5^{-\ell_5}.
+\]
+Then the sharp lower limit is
+\[
+ \liminf F(n)=
+ \begin{cases}
+ 1-\max(a_3,a_5),&r_3\ne r_5,\\
+ 1-\max(3a_3/4,\,5a_5/6),&r_3=r_5.
+ \end{cases}                                                   \tag{2}
+\]
+The upper limit is 1 in all nine cases. Sampling the legal lower half
+gives the same limits by exact reflection \(j\leftrightarrow n-j\) and
+removal of only \(O(1)\) endpoints. Here the liminf takes the infimum
+over all sequences with the stated residues and two diverging depths.
+In particular, for exact retention (\(\ell_3=\ell_5=1\)), equal low
+residue \(r\) gives respectively **\(5/6,2/3,1/2\)**. Without requiring
+depths to diverge the older sharp lower limits are \(4/5,3/5,2/5\) in
+these three residue classes: the low-mask theorem gives the lower inequality
+for full retention as well, and full retention is contained in the old
+first-power event. Thus retaining *growing powers* can give a stronger
+worst-case guarantee under the joint deep-row hypothesis, not a weaker one.
+
+**Proof.** In the finite count above, replacing each positive part by
+\(p^{T-a_k}\) costs at most one per term. Uniformly even in a moving
+upper word \(q\) and threshold \(\ell\) this gives
+\[
+ \Pr(L_p\ge\ell)=(r+1)p^{-d-\ell}G_p(q-1)/q+O((r+1)p^{-t}).
+\]
+Indeed the count error is in \([-(r+1)q,(r+1)(q+1)]\) before the
+\(n+1\) normalization, and replacing that normalization by \(p^t q\)
+in the leading term only adds another bounded multiple of \(p^{-t}\).
+At least one of the two color failure probabilities tends to zero in
+the sense that their minimum tends to zero, by (1) and cross-base digit
+changes. Therefore \(1-F\) differs from the larger failure probability
+by \(o(1)\); no independence of the column tests is needed.
+
+For \(p\nmid q\) the elementary binomial identity gives
+\[
+ v_p{q-1\choose j}=v_p(j+1)+v_p{q\choose j+1},\qquad
+ \frac{G_p(q-1)}q\le\frac1q\sum_{k=1}^q p^{-v_p(k)}
+                  \in[p/(p+1),\,p/(p+1)+1/q).
+\]
+The interval describes the **right-hand average**, not a lower bound on
+\(G_p(q-1)/q\). Expand \(p^{-v_p(k)}\) as
+\(1-(1-1/p)\sum_{a=1}^{v_p(k)}p^{1-a}\); after summation the floor
+errors have total weight strictly less than one. Equality in the first
+inequality occurs iff all coefficients in row \(q\) are \(p\)-units.
+In particular for \(q=p^m-1\) it is exact. These are fixed-color digit
+facts, not estimates for unprescribed prime factors.
+
+If \(r_3=r_5=r\), both specified powers divide the *same* number
+\(n-r\). Thus the upper word \(q=(n-r)/p^t\) contains an unbounded power
+of the other fixed color and tends to infinity. The last display bounds
+its amplitude by \(p/(p+1)+o(1)\). If the residues differ we have only
+the general bound 1. This gives the lower inequalities of (2).
+
+For sharpness choose the color \(p\) giving the larger indicated
+amplitude and write \(w\) for the other color. In the equal-residue case
+take \(q=p^m-1\), \(n=p^t q+r\), with \(m\to\infty\) multiples of
+\(\varphi(w^b)\) for \(b\to\infty\), and \(t\to\infty\). Both depths
+grow and the upper-word amplitude tends to \(p/(p+1)\).
+In the unequal case take \(q=1\) and \(n=p^t+r_p\). The unit
+\(r_w-r_p\bmod w^b\) occurs among powers of \(p\) for each \(b\):
+3 generates the units modulo \(5^b\) and 5 those modulo \(3^b\).
+Indeed the order is maximal in the first residue field, and
+\(v_5(3^4-1)=v_3(5^2-1)=1\); the elementary binomial lifting argument
+successively multiplies the order by \(w\). There are arbitrarily
+large eligible exponents. Consequently both depths grow while the
+selected upper-word amplitude is exactly 1. None of the sharp examples
+is asserted to meet the separate public cubic *binary odd-part*
+condition. To attain the upper limit 1, impose increasing fixed
+powers in the two residue congruences via CRT. For each resulting
+arithmetic progression the number of rows with bounded digit-change
+count in either base is polylogarithmic up to height \(X\), so that the
+progression contains rows of arbitrarily large complexity in both.
+Use a diagonal sequence and (1).
+
+[Independent exact automaton and center checks](verify/two-deep-pascal.py)
+check the full fixed-row valuation polynomial coefficients against
+ordinary binomials through row 160 for both colors and verify both-color
+enclosures throughout \(3\le n<280\). On the equal-residue rows
+\(n=5^m(5^m-1)+2,\ m=2\cdot3^k\), the rigorous enclosures for
+\(F\) converge to \(1/2\); on \(n=5^{2\cdot3^k}+1\) the unequal-residue
+enclosures converge to \(3/5\). The printed decimal endpoints are
+rounded displays; the checker uses exact rationals. The upper-word
+valuation identity is also kernel-verified in the companion Lean file;
+the sharp double-depth theorem itself is a paper proof.
+
 ## Evidence
 
 [Lean](ThirdDepthRetention.lean) checks the coordinatewise support
 equivalence and the actual third-column depth comparison on its residue
-mask, plus both low- and high-level borrow switches. Its four audited
+mask, plus both low- and high-level borrow switches. Its five audited
 declarations use only the usual three kernel axioms or a subset. The
 aggregate count, geometric law, moment and automatic-set consequences
 above are paper proofs. [Independent Python reconstruction](verify/third-depth-retention.py)

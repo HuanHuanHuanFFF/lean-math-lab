@@ -127,6 +127,23 @@ theorem lower_switch (p t e q k r s:ℕ) (fixed:p=3 ∨ p=5) (he:1≤e)
  have pe:p≤p^e:=by simpa using (Nat.pow_le_pow_right pr.pos he)
  simp only [borrow,hv,Nat.mul_assoc,Nat.mul_add_mod,Nat.mod_eq_of_lt (lt_of_lt_of_le hr pe)]
 
+
+/-- The normalized upper word is a unit. This identity supplies a sharp envelope on its inverse moment. -/
+theorem unit_upper_identity (p q j:ℕ) (fixed:p=3 ∨ p=5) (unit:¬p∣q) (hj:j<q) :
+ padicValNat p ((q-1).choose j)=padicValNat p (j+1)+padicValNat p (q.choose (j+1)) := by
+ have pr:p.Prime:=by rcases fixed with rfl|rfl <;> decide
+ let _ : Fact p.Prime:=⟨pr⟩
+ have id:=Nat.add_one_mul_choose_eq (q-1) j
+ rw [show q-1+1=q by omega] at id
+ have z:=congrArg (padicValNat p) id
+ have qnz:q≠0:=by omega
+ have a:(q-1).choose j≠0:=Nat.choose_ne_zero (by omega)
+ have b:q.choose (j+1)≠0:=Nat.choose_ne_zero (by omega)
+ simp only [padicValNat.mul qnz a,padicValNat.mul b (by omega : j+1 ≠ 0),
+    padicValNat.eq_zero_of_not_dvd unit,Nat.zero_add] at z
+ omega
+
+#print axioms unit_upper_identity
 #print axioms upper_switch
 #print axioms lower_switch
 
