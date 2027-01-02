@@ -16,7 +16,7 @@ fill any interval, even after taking all subsequential limits. Zero is the only
 point surviving arbitrarily many successive deletions of isolated points.
 For \(a=1\) the two largest values are \(1\) and \(2(p-1)/(2p-1)\). The latter
 is attained precisely in rows \(n=(2p-1)p^t-1,\ t\ge0\); a full row is precisely
-\(n+1=b p^t,\ 1\le b<p\). The gap includes **all** finite rows, not merely their limits.
+\(n+1=b p^t,\ 1\le b<p\). The gap includes **all** finite rows, not merely their limits. The [near-full island theorem](pascal-density-island.md) sharpens this: for every fixed power the second level is \(1-1/(2p^a-1)\), and the complete interval above \(1-1/p^a\) has an explicit classification.
 
 For instance, at \(p=3\) no row can have first-power survival between \(4/5\)
 and 1, and \(4/5\) occurs in rows \(4,14,44,\ldots\). At \(p=5\) the

@@ -61,6 +61,30 @@ def test():
                     dist=[sum(dist[j]*pm[k-j] for j in range(k+1)) for k in range(a)]
                 assert A==sum(dist)
                 assert supported(ds,p,a)==A/(1-sum(Q(1,p**t) for t in hi))
+    records=0; recursions=0
+    for p in (3,5):
+        for a in range(1,5):
+            Q0=p**a
+            for n in range(12000):
+                N=n+1
+                while N%p==0:N//=p
+                w=supported(digs(n,p),p,a)
+                assert (w==1)==(N<Q0)
+                if N>=Q0:
+                    assert w <= Q(2*Q0-2,2*Q0-1)
+                    assert (w==Q(2*Q0-2,2*Q0-1))==(N==2*Q0-1)
+                    v,t=N+1,0
+                    while v%p==0:v//=p;t+=1
+                    island=(t>=a and v<p)
+                    assert (w>Q(Q0-1,Q0))==island
+                    if island:assert w==1-Q(N//Q0,N)
+                records+=1
+            for v in range(1,121):
+                W=count(p,a,digs(v*Q0-2,p))
+                rhs=sum((p-1)*p**(k-1)*count(p,k,digs(v-1,p)) for k in range(1,a+1))
+                assert W==rhs
+                recursions+=1
+    print(records,'full and near-full classifications;',recursions,'exact upper-word transfers')
     print(comparisons,"ordinary binomial row/prime-power checks;",
           "50000 second-gap/equality cases and 60 separated-defect convolutions.")
 if __name__=="__main__":test()
