@@ -6,7 +6,7 @@ No existing project-local .olean is used. Prebuilt locked Mathlib is needed."""
 from argparse import ArgumentParser
 from pathlib import Path
 import os,re,shutil,subprocess,tempfile
-TARGETS="""AffinePascalCarry BinarySectorPeak CircuitBlowup BinaryPascalShell BoundedCarryExcursion BulkWindow CubicCentralOriginal CubicCentralSextic CubicJetHexagon CubicOrderCap CubicRationalCorridors DyadicPascalTube FixedRowMixture HammingBallCubic HammingQuartic LagSemigroup LagSpectrumInverse MixedRadixCrown PascalCarryMass PascalColorWindows PascalDensityIsland PascalDensityIslandTransfer PascalDensitySpectrum PascalPositiveKernel PascalGlobalCovariance PascalJointLaw PascalRareFiber PascalTraceFiber PascalMidTrace PascalTraceCubes PascalMinimumLaw PascalRankGap PascalMergedHoles PascalExtremeTrace PascalTraceBoundary PascalPathLaw PascalLocalDepthMix PascalRationalRay PascalRayPressure PascalRayVariance PascalReflection PascalRowLaw PascalShellGrid PascalSlidingBoxes PascalWindowCoupling PascalThreeFiveAtoms PascalThreeRowCrown PointwisePascalTransfer QuinaryEnvelope PositiveCostCut ScaledPascalWindows SparsePascalSurvival TakagiPinnedMargins TakagiThreeCertificate ThirdDepthRetention ThirdRareDigits""".split()
+TARGETS="""AffinePascalCarry BinarySectorPeak CircuitBlowup BinaryPascalShell BoundedCarryExcursion BulkWindow CubicCentralOriginal CubicCentralSextic CubicDyadicShelves CubicJetHexagon CubicOrderCap CubicRationalCorridors DyadicPascalTube FixedRowMixture HammingBallCubic HammingQuartic LagSemigroup LagSpectrumInverse MixedRadixCrown PascalCarryMass PascalColorWindows PascalDensityIsland PascalDensityIslandTransfer PascalDensitySpectrum PascalPositiveKernel PascalGlobalCovariance PascalJointLaw PascalRareFiber PascalTraceFiber PascalMidTrace PascalTraceCubes PascalMinimumLaw PascalRankGap PascalMergedHoles PascalExtremeTrace PascalTraceBoundary PascalPathLaw PascalLocalDepthMix PascalRationalRay PascalRayPressure PascalRayVariance PascalReflection PascalRowLaw PascalShellGrid PascalSlidingBoxes PascalWindowCoupling PascalThreeFiveAtoms PascalThreeRowCrown PointwisePascalTransfer QuinaryEnvelope PositiveCostCut ScaledPascalWindows SparsePascalSurvival TakagiPinnedMargins TakagiThreeCertificate ThirdDepthRetention ThirdRareDigits""".split()
 STANDARD={"propext","Quot.sound","Classical.choice"}
 def main():
     ap=ArgumentParser();ap.add_argument("--sources",type=Path,default=Path(__file__).resolve().parent.parent)
@@ -34,7 +34,8 @@ def main():
                     loc(im)
                     visit(im)
             dst=out/p.name;shutil.copyfile(p,dst)
-            proc=subprocess.run([a.lean,"--root="+str(out),"-o",str(out/(n+".olean")),str(dst)],
+            opts=["-Dlinter.unusedVariables=false"] if p.parent==src/"lean" else []  # Old imports contain unused binder names; do not suppress proof/sorry warnings.
+            proc=subprocess.run([a.lean,*opts,"--root="+str(out),"-o",str(out/(n+".olean")),str(dst)],
                                 env=env,cwd=out,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             if proc.returncode or re.search(r"(?m)\b(error|warning):",proc.stdout):raise RuntimeError(n+"\n"+proc.stdout)
             audits=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",proc.stdout)
