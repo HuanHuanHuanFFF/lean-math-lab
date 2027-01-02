@@ -45,6 +45,23 @@ Equivalently the coefficient of degree \(6s-1\) vanishes in the centered variabl
 \]
 The weighted root sum is \(6s+(n-2)(a+b+c)=3sn\). This imposes the displayed relation even on sums whose leading terms cancel. For the reverse inclusion, the restriction kernel on the unnormalized forms consists exactly of the multiples of \(X+Y-nT\) by the full preceding-degree space \(W(m,s-1)\); none of the five marked points is on this extra line. Normalization is a nonzero constant on its affine row, so the rank is \(3s(s+1)+1-[3(s-1)s+1]=6s\), proving equality. In particular the bound \(6s\) for column dependence is sharp. For a nonparallel unmarked transversal the analogous one restriction instead identifies its two row-intersection values after normalizing by \(B_{sss}\): on each marked line all normalized connector ratios have the same projective value by the ratio description above. Parallelism coalesces these two points at infinity and gives the derivative constraint exhibited explicitly.
 
+
+## The sixth point and the unique critical-shell extremizer
+
+At the origin \((0,0,1)\), the monomial initial term of \(B_{abc}\) is a nonzero multiple of \(X^bY^{2s-c}\). All four other factors are units there, and those ordered exponent pairs are distinct. Consequently the whole normalized subspace of elements vanishing to order at least \(k\) there has **exactly the subset of the displayed basis** with
+\[
+ (v,w)=(b,2s-c),\quad 0\le v,w\le2s,\quad |v-w|\le s,\quad v+w\ge k.
+\]
+Indeed the lowest-degree nonzero terms of a linear combination are distinct monomials and cannot cancel. The largest possible order is \(4s\), achieved by a single basis member \((a,b,c)=(s,2s,0)\):
+\[
+       B_{s,2s,0}=\bigl[X^2Y^2(T-X)(T-Y)\bigr]^s.
+\]
+If the original six-point polynomial is \(L_0^A H\), \(L_0=X+Y\), with multiplicity \(m\) at the origin and the five other points, write \(\deg H=2m+s\), \(m\ge3s\). Then \(m-A\le4s\). This bound is attained for \(m\ge4s\) by the displayed extremizer times the two forced row factors. In the scaling \(u\asymp n^\theta,\ 0<\theta\le1/4\), the formal excess exponent after removing the explicit power of two is
+\[
+  (2m+s+\theta A)-(2m+\theta m)=s-\theta(m-A)\ge s(1-4\theta).
+\]
+At the shell endpoint \(\theta=1/4\), equality for positive \(s\) forces the unique extremizer. On setting \((X,Y)=(j,n-j)\), its sextic is **exactly** the nonconstant numerator already present in the [published normalized cubic discriminant](cubic-conductor-frontier.md), not an independently new invariant. The geometric statement is its uniqueness within this near-critical model. The formal exponent computation neither asserts pointwise lower bounds on arbitrary polynomial values nor rules out cancellations, additional congruences or different constructions.
+
 ## Real size on the admissible half-row
 
 The missing coefficient is harmless for the best monic uniform approximation on a symmetric full row, but not on the true half-row. Fix a nonsingular positive \(n\), normalize the horizontal variable as \(z=j/n\), and impose a monic leading term of degree \(d=6s\). Let \(M_d\) be the infimum of the uniform norm on the **continuous interval** \([0,1/2]\) over the attainable polynomials on that row; coefficients may be real. Write \(C_d=2(1/8)^d\), the unconstrained monic Chebyshev minimum on this interval. Then
