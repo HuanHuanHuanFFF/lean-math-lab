@@ -138,7 +138,7 @@ interval of at least \(J\) consecutive legal full-row columns. Then
 \]
 There is no assumption that progressions start near zero or that window
 positions are independent of the row. This is an upper estimate, not
-a sharpness assertion for every sparse progression.
+a sharpness assertion for every sparse progression. The exponent **cannot be improved uniformly** under the stated assumptions: take \(P=p^m\) consecutive rows \(n=2P+u,\ 0\le u<P\), all with the same legal lower-half window \(4\le j<P\). For every original bad cell \((u,j)\) in the smaller triangle with \(u>r\) and \(j\ge4\), the low digits and the reference depth are unchanged and no borrow reaches the new top digit. This retains \(\gg\rho_p^m\) bad cells among \(\asymp P^2\) equally weighted choices after dropping \(O(P)\) endpoints. This example has unit row step, so it does not imply sharpness on the odd-part cube specifically.
 
 Take \(P=p^m\) the largest power not exceeding \(\min(N,J)\).
 Each row residue has probability at most \(2/P\); each column residue
@@ -183,3 +183,35 @@ paper proofs, not a full Lean proof. For established carry/valuation
 enumerators see [Rowland, *The number of nonzero binomial coefficients
 modulo a prime power*](https://arxiv.org/abs/1001.1783). We do not
 claim this literature check establishes original priority.
+
+## Reuse on original indices four and five, including the boundary \(p=i\)
+
+With the same **prescribed** color 5, replace the reference column \(3\)
+by \(i=4\) or \(5\). For \(n=5N+r\), the fourth column has depth
+\(1+v_5(N)\) on \(r<4\), zero on \(r=4\). The fifth column has depth
+\(v_5(N)\), for every \(r=0,\dots,4\); here \(p=i\) is an admissible
+witness exactly as in the original statement. Only rows \(n\ge i\)
+are included, so an active row has \(N>0\). On the specified residues
+the same definitions and proofs apply, with \(d=0\) for column four,
+\(d=1\) for column five, and the *unchanged* quinary cubic and normal
+and geometric limit parameters. Thus (1) with these substitutions is
+an exact identity, not just a rate analogy. For residue 4 with reference
+4 the loss count is simply zero.
+
+In the progression-window model (2) with \(J,N\to\infty\), the fractions
+of sampled cells where **both** the specified original coefficient
+and the column retain a genuine complete 5-depth are respectively
+\(4/5+O(\min(N,J)^{-\eta_5})\) and \(1/5+O(\min(N,J)^{-\eta_5})\);
+the latter activation is \(n\bmod25<5\). These are statements about this
+one fixed color, not about what happens on the remaining cells, and do
+not establish a new completely solved index. For either index one may
+restrict to legal \(j>i,\ j\le n/2\) whenever the window remains long.
+
+[Lean module](ThirdRareDigits.lean) proves the two genuine binomial
+valuation identities for deleting a low digit without/with an outgoing
+borrow, invariance when inserting a borrow-free zero, and the reference
+depth formulas for a short column and the boundary column \(i=p\).
+Five declarations were kernel-replayed using only the standard axioms.
+The bivariate enumerator and limit theorems remain paper proofs. The
+independent verifier additionally checks 900 coefficient identities for
+the fourth and fifth columns through \(5^4\).
