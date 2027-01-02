@@ -131,6 +131,74 @@ values are distinct and converge to the displayed one. Therefore
 zero, zero survives every finite deletion. This proves both derivative claims.
 This proof does not declare the denominator of a finite row to be constant.
 
+### Exact first-power derivatives, not just their height
+
+Write \(\mathcal F_p\) for the finite first-power row fractions (including
+1). For \(k\ge0\) define \(T_k\) to consist of 0 and all numbers
+\[
+      f\prod_{i=1}^m (b_i/p),\qquad f\in\mathcal F_p,\quad m\ge k,
+      \quad 1\le b_i<p .
+\]
+Then \(\mathcal S_{p,1}^{(k)}=T_k\) for each finite \(k\).
+The distinction between limits along increasing **row indices** and
+derivatives of a set of **distinct values** matters here.
+
+The bounded-defect formula proves \(\mathcal S_{p,1}=T_0\):
+retain the defects that stayed at finite positions to obtain a finite
+row fraction \(f\); each escaping defect contributes exactly its
+factor \(b_i/p\). Conversely these escaping factors can be placed
+in any increasingly remote positions. For the successor step, a sequence
+of distinct elements of \(T_k\) tending to \(x>0\) has bounded \(m\)
+since each factor is at most \((p-1)/p\). Pass to a subsequence with a
+common product. The remaining finite row fractions are distinct. At
+least one of their boundedly many defects must escape; otherwise their
+high digit words stabilize up to harmless trailing maximal digits and
+the fractions are constant. Thus \(T_k'\subset T_{k+1}\).
+Conversely, append an increasingly long run of maximal digits and one
+nonmaximal digit \(b-1\) to a finite row \(n\), at its low end.
+The new fraction is
+\[
+  \frac{p^t C_{p,1}(n)\,b}{p^{t+1}(n+1)-(p-b)}.
+\]
+These are distinct and tend to \(f b/p\). Leave the other \(m-1\)
+factors in place to see that every positive member of \(T_{k+1}\)
+is in \(T_k'\); zero is approached by positive products of arbitrarily
+many factors. This proves the derivative formula.
+
+**Binary closed form.** The positive binary spectrum consists exactly of
+\(2^e/N\) with \(N\) odd and positive, \(e\) integral, and
+\(e\le\operatorname{popcount}(N)-1\). Its exact Cantor–Bendixson rank
+(the last derivative containing it) is
+\(\operatorname{popcount}(N)-1-e\). Indeed every reduced finite binary
+row \(N-1\) has fraction \(2^{\operatorname{popcount}(N)-1}/N\) by
+Glaisher's count. All escape factors equal \(1/2\), and the form with
+odd \(N\) is unique. Consequently every finite binary row fraction
+has rank zero, despite repeating along infinitely many rows.
+This last property fails for base 3: the finite fraction \(1/2\) on
+row 3 also equals \((3/4)(2/3)\) from row 7 and one escaping defect.
+Its rank is exactly one since \((2/3)^2<1/2\).
+
+**Finite rank test for rational input.** For any fixed prime \(p\)
+the formula does not require enumerating unbounded row lengths. Given
+\(0<x\le1\), choose a representation and remove trailing maximal digits
+in the finite row (so its row size \(N=n+1\) is prime to \(p\)).
+If its canonical word has length \(L\), \(D\) defects, and \(m\) extra
+factors, then
+\[
+ x\le p\big((p-1)/p\big)^{D+m},\qquad
+ \nu_p(x)=L-D-m .
+\]
+The second equality uses the fact that only a maximal digit has multiplier
+divisible by the fixed prime \(p\). The empty word can represent row zero.
+The first inequality bounds \(D+m\); the second bounds \(L\).
+Consequently membership and the last derivative containing a positive
+rational reduce to finite checks. The [exact rational verifier](verify/pascal-density-rank.py)
+uses small-digit products instead of enumerating all words, checking each
+resulting potential row directly with Fine's formula. For example the base-5
+finite fraction \(1/3\) has rank one as well, with a distinct-value limit
+from row 23 and the factor \(2/5\). This is a fixed-base spectrum test, not
+an input factorization or an algorithm for the Erdős problem.
+
 ### An elementary largest-gap certificate
 
 For \(a=1\), discard trailing maximal digits without changing the fraction.
