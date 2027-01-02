@@ -42,3 +42,6 @@
 - 固定窗口的可迁移组合背景：Gorsky–Mazin [normalized semimodule / 有理 Catalan 对应](https://arxiv.org/abs/1105.1151)；Chen–Kaplan–Lawson–O'Neill–Singhal，[数值集的 atom monoid 与反计数](https://arxiv.org/abs/2211.17090v2)；Eggleston 的[数字频率与维数](https://doi.org/10.1093/qmath/os-20.1.31)。[实际 Pascal 复合结论](pascal-lag-semigroups.md)和[异常窗口测度](bulk-exception-significands.md)分列这些经典来源与本次推导，未确认相关特化命题的文献优先权。
 
 - **重要补正。** Plasma 的[导子控制原文 §3](https://erdosproblems.ai/wiki/research/erdos_699/remaining/details/cubic_conductor)直接蕴含[奇部四次根外壳的有效有限性和对数节省](cubic-conductor-frontier.md)。这一点不能从概览中较弱的三次壳条件判断。已同步修正自己的整行子族与外部前沿的比较。
+
+
+**同日新增的跨问题界限。** [Lagarias, JLMS 2009 / arXiv v4](https://arxiv.org/abs/math/0512006v4) 与 [Formal Conjectures 的 #406 原声明](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/406.lean)讨论二的幂在三进制是否仅有限次缺少数字 2。[Per Ullberg 的 2026-12-12 v3 研究草稿](https://aixiv.online/html/2612.01791v3)报告扩大有限验证范围，未在此复验其全量计算；第十节已有特定自由数字集的模分布 Fourier 块论证。本仓[新形式化的精确联系](pascal-mid-trace.md)是：行 \(4\cdot2^h\) 的三进制完整进位轨迹中存在单列类别，当且仅当 \(2^h\) 的三进表示没有 2。这说明贸然把“典型行的所有轨迹都混匀”改成“每行的所有轨迹都混匀”会蕴含另一个开放问题，不是宣称 #699 或 #406 已解。
