@@ -31,3 +31,9 @@
 
 
 固定三进制独立旁线的文献界限（2027-01-01）：Spiegelhofer–Wallner 的 [The binary digits of n+t, v3](https://arxiv.org/abs/2005.07167v3) 研究一个二进制平移差；[Divisibility of binomial coefficients by powers of two, v1](https://arxiv.org/abs/1710.10884v1) 研究典型二进制固定行。与本仓固定正方向、任意移动截距的全参数块不同。上述只核过原文摘要和版本，不据此主张首创；固定方向联合数字和 CLT 的直接先例和差别见[方差说明](third-index-variance-spectrum.md)。本次复查仍未能直接读取原题网站。
+
+## 2027-01-02：原题和作者一手材料增量查新
+
+- [Google DeepMind，原题文件](https://github.com/google-deepmind/formal-conjectures/blob/8f887c20fab71e8d11e27b45393c615fafe8b678/FormalConjectures/ErdosProblems/699.lean)：原命题仍标 open。平方列条件是另一个已知结果；陈述文件不是完整证明。
+- [Paul Lee 的 i=3 模块](https://github.com/Paulee314/erdos699-lean/blob/b45542b556275d0dbcd9275ca9b4b341d0f47337/Erdos699/I3.lean) 与 [Plasma 的三次指标公开综述及证明索引](https://erdosproblems.ai/wiki/research/erdos_699/remaining/index_three) 已核原文，尤其是奇部约束、固定代数曲线的有限性和高位数字的界。Lee 的外部工程系不同工具链，未声称在本次重编。今日[固定颜色整行结果](third-index-two-fixed-colors.md)不缩小已知剩余指标集。
+- [OpenAI 12 月 31 日变更记录](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md#december-31-2026)包含流体与动力系统等新手稿；在该版公开目录未定位到直接证明本题的条目。这只是对作者材料的主题检索，不是对手稿的集体验证。[Anthropic 的形式化工作](https://www.anthropic.com/research/formalizing-fermats-last-theorem)是与 Kevin Buzzard 等已有工程相接的形式化案例；不能从另一道题的核验标准推出 #699 已有证明。原题站及原讨论页面本次不能直接读取；不把抓取失败当作“没有进展”。
