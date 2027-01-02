@@ -81,12 +81,75 @@ def shift(p,S,kmax):
     deg=S*(p-1)-1
     for _ in range(deg):seq=[b-a for a,b in zip(seq,seq[1:])]
     assert seq[-6:]==[1]*6
+def strong(k,p,a,S):
+    """Number of completions per leading digit class; independent actual integers."""
+    M=p**a
+    total=0
+    for x in range(p**(k-1),p**k):
+        q,s=divmod(x,M);y=(M-1)*q+s
+        R=depth(x,q,p)
+        assert (p-1)*R+sum(digits(s,p))==sum(digits(y,p))
+        total+=R<S
+    return total
+
+def leading_probability(p,a,S):
+    M=p**a-1
+    D=(p-1)*(S+a-1)
+    # Convolution of residues of D-1 distinguishable powers. The leading
+    # position is distinguished and fixed in class zero (cyclic symmetry).
+    v=[0]*M;v[0]=1
+    for _ in range(D-1):
+        w=[0]*M
+        for i,h in enumerate(v):
+            for r in range(a):w[(i+p**r)%M]+=h
+        v=w
+    return F(v[-1],a**(D-1)*factorial(D-1))
+
+def lag_hist(k,p,a,S):
+    """Position-count DP from the congruence, layout and threshold of the digit sum.
+    Does not compute binomial coefficients."""
+    M=p**a; xmin=p**(k-1);xmax=p**k-1
+    total=0
+    for s in range(M):
+        q0=max(0,-((s-xmin)//M)); q1=(xmax-s)//M
+        if q1<q0:continue
+        dmax=(p-1)*(S-1)+sum(digits(s,p))
+        def upto(Y):
+            if Y<0:return 0
+            v={(0,0,True):1}
+            for cap in digits(Y,p):
+                w=defaultdict(int)
+                for (rr,d,hit),count in v.items():
+                    for c in range(1+(cap if hit else p-1)):
+                        if d+c<=dmax:
+                            w[(p*rr+c)%(M-1),d+c,hit and c==cap]+=count
+                v=w
+            return sum(c for (rr,d,hit),c in v.items() if rr==s%(M-1))
+        total+=upto((M-1)*q1+s)-upto((M-1)*q0+s-1)
+    return total
+
+
+def check_top_difference():
+    # Counts at k=18,20,...,38, without enumerating those ternary words.
+    p,a,S=3,2,2
+    degree=(p-1)*(S+a-1)-1
+    hs=[lag_hist(k,p,a,S) for k in range(18,40,2)]
+    for _ in range(degree):hs=[u-v for u,v in zip(hs[1:],hs)]
+    want=leading_probability(p,a,S)*factorial(degree)*a**degree
+    assert all(v==want for v in hs),(hs,want)
+    print("leading-coefficient check, step-two order",degree,":",hs)
+
 def main():
+    check_top_difference()
     print("ordinary-binomial scale tests:",local())
     for p in (3,5):
         for k in range(1,8 if p==3 else 6):
             lag1(p,k);weighted(p,k)
-            for a in (1,2,3):lag0(p,k,a)
+            for a in (1,2,3):
+                lag0(p,k,a)
+                for S in (1,2,3):
+                    assert strong(k,p,a,S)==lag_hist(k,p,a,S)
+                    assert leading_probability(p,a,S)>0
         for S in range(1,5):shift(p,S,50)
         root=p**(1/(p-1));lam=1+(1-1/p)/(root-1)
         from math import log

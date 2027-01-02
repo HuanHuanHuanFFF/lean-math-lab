@@ -16,25 +16,22 @@ Take lower and upper natural densities as \(h\to\infty\) first, then
 densities between positive constant multiples of the expression; no
 existence of a density at every boundary width is assumed.
 
-* At \(1/p^a\), \(a\ge1\) fixed, the exceptional frequency at first
-  depth \(S=1\) is \(\asymp\epsilon(\log(1/\epsilon))^{a(p-1)-1}\).
-* At \(1/p\), for any fixed \(S\ge1\), it is
-  \(\asymp\epsilon(\log(1/\epsilon))^{S(p-1)-1}\).
-  Both fixed-depth assertions hold in any fixed arithmetic progression
-  of exponents. In particular this describes genuine first-power
-  losses on progressions where the reference contains the named color.
-* At \(1/p\) put **\(S=v_p{n\choose3}\)** on the original row instead.
-  The exceptional frequency is now \(\asymp\epsilon^{\alpha_p}\), where
-  \[
-  \tau=p^{1/(p-1)},\qquad
-  \lambda_p=1+\frac{1-1/p}{\tau-1},\qquad
-  \alpha_p=1-\log_p\lambda_p .
-  \]
-  Numerically \(\alpha_3=0.41065552\ldots,\ \alpha_5=0.40272741\ldots\).
-  This holds over all exponents and also **conditionally on \(h=1\bmod60\)**,
-  where both colors are active and the public binary odd-part confinement
-  holds. The same all-exponent law at 5 holds for reference \(i=4\) and
-  for \(i=5=p\), after trimming to \(j>i\).
+* At **every** reciprocal place-value \(1/p^a,\ a\ge1\), and for
+  **every fixed depth** \(S\ge1\), the exceptional frequency is
+  \(\asymp \epsilon(\log(1/\epsilon))^{(p-1)(S+a-1)-1}\).
+  This holds in any fixed arithmetic progression of exponents.
+* At the same slopes, with the **actual reference depth**
+  \(S=v_p{n\choose3}\), the exceptional frequency is instead
+  \(\asymp\epsilon^{\alpha_p}\) independently of \(a\), where
+  \(\lambda_p=\sum_{d=0}^{p-1}p^{-d/(p-1)}\) and
+  \(\alpha_p=1-\log_p\lambda_p\):
+  \(\alpha_3=0.41065552\ldots,\ \alpha_5=0.40272741\ldots\).
+  This holds over all exponents and conditionally on \(h=1\bmod60\),
+  where both colors are active. The all-exponent law at 5 extends
+  to references \(i=4,5\) after trimming to \(j>i\).
+* Fixed-depth exceptions concentrate at one base-\(p\) significand
+  \(p^a/(p^a-1)\); moving-depth exceptions have a positive limiting
+  lower share in **every** open significand interval.
 
 A cell lost to a named color is not necessarily a counterexample. In
 particular losing full depth need not even mean losing divisibility by
@@ -189,3 +186,107 @@ are mathematical proofs; numerical roots are for orientation only.
 The self-similarity and borrow-count ingredients are classical (Lucas,
 Kummer). We do not claim priority for the specialization or a full
 resolution of the original problem.
+
+## All powers and all thresholds: a digit-sum compression
+
+There is a simpler mechanism that subsumes both fixed-depth special
+cases above and removes the lag-one restriction from the moving-depth
+result. Write \(P=p^a,\ x=Pq+s,\ 0\le s<P,\ y=x-q=(P-1)q+s\).
+Write \(\sigma\) for the base-\(p\) digit sum. The balanced identity
+\[
+       (p-1)R+\sigma(s)=\sigma(y),\qquad R=v_p{x\choose q},
+\]
+is immediate from the factorial digit-sum formula and
+\(\sigma(x)=\sigma(q)+\sigma(s)\). Hence all the complicated borrow
+overlaps of the lagged word have disappeared in favor of one digit sum
+and a bounded residue correction.
+
+**The fixed-depth count.** For \(S\ge1\), put \(D=(p-1)(S+a-1)\).
+The number of \(k\)-digit prefixes with \(R<S\) is
+\[
+    C_{p,a,S} k^{D-1}+O_{p,a,S}(k^{D-2}),\qquad
+    C_{p,a,S}=
+      \frac{\Pr(1+\sum_{i=1}^{D-1}p^{Z_i}\equiv0\bmod(P-1))}{(D-1)!}>0 ,
+\]
+where the \(Z_i\) are independent uniform residues \(0,\dots,a-1\).
+Consequently the exceptional frequency for the **whole original
+window** at \(1/P\) is
+\(\asymp\epsilon(\log(1/\epsilon))^{D-1}\), on any fixed progression.
+The displayed constant is for raw prefix counts; we do not assert it
+as the leading constant of the window density.
+
+Indeed \(R<S\) is \(\sigma(y)\le (p-1)(S-1)+\sigma(s)\).
+For each \(s\), there is a unique \(q\) for each admissible
+\(y\equiv s\bmod(P-1)\). The upper bound on the digit sum is at most
+\(D\), with equality only for \(s=P-1\). Since
+\((1-1/P)p^{k-1}\le y<p^k\), at least one of the two leading
+positions is nonzero. A bounded digit sum \(d\) with this constraint
+has \(O(k^{d-1})\) choices (represent by at most \(d\) unit tokens).
+If \(y<p^{k-1}\), its leading digit must be at least \(p-1\ge2\);
+this costs at least one more free position. So do any repeated token
+or a leading digit greater than one. The main term therefore has
+\(s=P-1,\ y=p^{k-1}+\sum_{\nu=1}^{D-1}p^{j_\nu}\), the lower
+positions all distinct. Excluding a bounded number of positions just
+below the top costs only \(O(k^{D-2})\) and ensures the recovered
+\(x\) has length \(k\). (For \(k\) large, \(x/p^{k-1}\) is then
+arbitrarily close to \(P/(P-1)\) up to that bounded prefix tolerance.)
+Counting ordered lower positions by their residue classes mod \(a\),
+each class has \(k/a+O(1)\) choices; divide by \((D-1)!\).
+The leading position may be rotated to class zero, since
+\(p^a\equiv1\bmod(P-1)\). This proves the constant.
+For positivity, start with \(p-1\) tokens of each of the \(a\) classes
+(their total value is \(P-1\)). Cyclically split any token of value
+\(p^{b+1}\) into \(p\) of value \(p^b\), \(S-1\) times. Rotate the
+classes so one token lies in class zero and reserve it for the leading
+position. The remaining \(D-1\) tokens witness positive probability.
+
+**Location of fixed-depth exceptions.** For every fixed neighborhood
+of \(P/(P-1)\) in significand space \([1,p)\), the fraction of bad
+prefixes outside it tends to zero, with relative bound \(O(1/k)\):
+one of the free positions would have to lie a bounded distance from
+the top. By the deterministic sandwich this concentration also holds
+for actual exceptional exponents, with error \(O(1/\log(1/\epsilon))\)
+relative to their frequency. It is a concentration law, not a necessary
+condition on any individual exponent.
+
+**Moving depths: no such localization.** For \(0<t<1\) let
+\(\xi=t^{1/(p-1)},\ \lambda(t)=1+\xi+\cdots+\xi^{p-1}\).
+The same identity gives
+\[
+       \sum_{p^{k-1}\le x<p^k} t^R\asymp_{p,a,t}\lambda(t)^k .
+\]
+Indeed \(t^R=\xi^{\sigma(y)}\xi^{-\sigma(s)}\) with a uniformly
+bounded positive correction. The monotone map \(x\mapsto x-\lfloor
+x/P\rfloor\) takes successive steps zero or one, with multiplicity at
+most two. Its image includes a fixed leading-digit cylinder with the
+remaining digits free; it is contained in all \(k\)-digit strings with
+leading zeros allowed. The full weight of \(j\) free digits is exactly
+\(\lambda(t)^j\). Both comparisons remain valid when
+\(x/p^{k-1}\) is in **any prescribed open interval** of \([1,p)\):
+the image of a smaller interior interval has positive relative length
+and contains a full fixed-prefix cylinder for every sufficiently large
+\(k\). The lower constant depends on the interval.
+
+Combine the periodic reference-depth tail above, \(t=1/p\), leading
+Benford weights comparable to \(p^{-k}\), and the two deterministic
+prefix lengths. For **every fixed \(a\ge1\)**, the actual moving-depth
+exceptional frequency is \(\asymp\epsilon^{1-\log_p\lambda(1/p)}\),
+even after restriction to any fixed nonempty open significand interval.
+This holds for the same reference columns and exponent progressions as
+the lag-one moving-depth claims above. In particular every such
+interval keeps a positive lower share of the moving-depth exceptions,
+in contrast to the fixed-depth concentration at one point. There is
+no assertion of an exact limiting conditional distribution of the
+exceptional **windows**.
+
+**Independent checks and formal scope.** The [pinned Lean module](ScaledPascalWindows.lean)
+certifies preservation of each prefix borrow, the corresponding inequality
+for actual binomial valuations, equality at the zero-suffix column, and
+the balanced digit-sum identity (four axiom audits; standard axioms only).
+The density and asymptotic counting results are paper proofs, not Lean
+certificates. The [Python check](verify/pascal-bulk-lag.py) compares
+ordinary binomials, direct digit borrowing, a separate residue/digit-sum
+counter and the top-degree coefficient: at \(p=3,a=S=2\), the predicted
+fifth difference at step two is 6, agreeing at all six successive tested
+starting lengths. No literature priority is claimed for these counting
+specializations.
