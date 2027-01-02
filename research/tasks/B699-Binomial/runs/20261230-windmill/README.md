@@ -2,7 +2,7 @@
 
 **未解。** 原命题要求同一个素数 `p ≥ i` 整除同一合法三元组的两个二项式系数。入口：[题面与运行约定](../../WINDMILL.md) · [日查来源与证据等级](frontier.md)。
 
-**2027-01-02 接续。** [两个固定颜色覆盖完整的三次指标行](third-index-two-fixed-colors.md)：区分 Lean 实证、纸证、精确有限核验和对公开约束的比较。确有无限多个完整行；所展示的两族都不缩小公开前沿的剩余指标。独立的[三段观测结果](takagi-three-bins.md)现附 Lean 整数证书，不冒充连续定理的全形式化。
+**2027-01-02 接续。** [固定两色保留第三列的完整幂次](third-depth-retention.md)：不预设幂次上限。在稀疏二进制自动行族（包括任一固定奇部）的每个趋大行中，合法列丢失的 3、5 幂次的任意固定正阶矩都趋于零。并非每列都保留，也没有解决整个指标。 [两个固定颜色覆盖完整的三次指标行](third-index-two-fixed-colors.md)：区分 Lean 实证、纸证、精确有限核验和对公开约束的比较。确有无限多个完整行；所展示的两族都不缩小公开前沿的剩余指标。独立的[三段观测结果](takagi-three-bins.md)现附 Lean 整数证书，不冒充连续定理的全形式化。
 
 **2027-01-01 交接，固定三进制 Pascal 切片。** 最重要的新区别是「低位进位」和「完整二项式赋值」：平移可以让后者不再近似单个高斯；[最多四个峰，且四个确实必要](third-index-four-peaks.md)。四个标签、标签内直径的最优常数及见证是 Lean 定理；定量高斯混合与权重分类是纸证，不是 Lean 认证。可从[高位修正与完整分布](third-index-high-boundary-mixture.md)和[复现脚本](verify/replay-third-boundary-colors.sh)接续。[单个格点如何改变整个方差](third-index-rare-variance.md)：存在严格构造，使一个格点拥有几乎全部方差；其余样本仍呈高斯宽度。实际二项式的单点恒等式已通过 Lean，标准化判据是纸证。此结论只讨论固定底数 3，**不改变原题未解范围**。[最佳单个空间分割](third-index-spatial-takagi.md)则对每个长度给出唯一阈值、精确收益及与经典 Takagi 函数的关系（纸证）。下次优先独立复审移动相位下的概率近似与误差率，并判断三段观察的最优解；不要把全块性质当成原题的新覆盖。
 
@@ -85,4 +85,4 @@
 
 [帕斯卡行支撑密度的聚点谱](pascal-density-spectrum.md)：对固定 3 或 5 的任一固定正幂，整行密度的所有极限都是有理数，只有零能经受任意有限次聚点抽取；首次幂还给出可达第二档的精确间隙。两色极限落在坐标轴上，不是二维区域。这个拓扑刻画有纸证，Lean 只认证有限核心。
 
-- [Exact two-color reflection horizons](pascal-reflection.md): fixed Pascal colors 3 and 5, sharp shared square-root scale and moment law; not an original-problem solution.
+[固定两色反射的精确半径](pascal-reflection.md)：3 与 5 的共同对称窗口达到锐平方根量级，并有临界二阶矩；不能将跨行对称误作原题同一行的证明。
