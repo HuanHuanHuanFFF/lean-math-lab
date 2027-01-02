@@ -4,7 +4,7 @@ For the uniform central low carry count and \(B_m(K)\) of the [previous note](th
 \[
  \lim_{m\to\infty} B_m(3)=5/8 .
 \]
-The optimal **continuum** breakpoints are precisely the midpoint and one of \(1/18,1/6,1/3,4/9\), or the reflection of one of these four pairs about \(1/2\). In particular, optimizers need not be equally spaced and their continuum limit need not be unique. Every sequence of optimal finite-grid pairs approaches this eight-point set; this does **not** prove that each of the eight is the limit of finite-grid global maximizers or that finite optima are exactly rounded continuum cuts.
+The optimal **continuum** breakpoints are precisely the midpoint and one of \(1/18,1/6,1/3,4/9\), or the reflection of one of these four pairs about \(1/2\). In particular, optimizers need not be equally spaced and their continuum limit need not be unique. Every sequence of optimal finite-grid pairs approaches this eight-point set. The lattice-pinning argument below strengthens this: exactly two configurations survive on all sufficiently fine grids.
 
 This is a paper proof with one finite, exact-arithmetic interval certificate. It concerns a continuous variational problem arising from a fixed ternary Pascal statistic. No consequence for unresolved indices of Erdős #699, no new special function and no priority claim. The finite certificate here has not been ported to Lean.
 
@@ -65,3 +65,90 @@ Collapsed cuts have energy at most the known two-segment maximum \(9/4\). All un
 
 
 **Kernel-checked finite component.** [TakagiThreeCertificate.lean](TakagiThreeCertificate.lean) verifies a second, coarser mesh (1/486) with Lean kernel reduction; `compact_certificate` does not use native evaluation, an oracle, or `sorry`. It proves the integer box inequalities only. The analytic comparison between real points and these boxes, and the full continuum classification, are not claimed as Lean theorems here.
+
+## Exact lattice pinning: only two of the eight continuum optima survive
+
+For **all sufficiently large** \(m\), exactly two pairs of finite cut
+indices maximize the actual explained variance:
+\[
+ \left(\frac{P+1}2,\frac{2P}3\right),\qquad
+ \left(\frac{P+1}2,\frac{5P+3}6\right),\qquad P=3^m.
+\]
+In particular
+\[
+ B_m(3)=\frac{(P-1)^2(5P+1)}{8P^2(P+1)}
+       =\frac58-\frac{14P^2-3P-1}{8P^2(P+1)} .
+\]
+The loss has leading term \(7/(4P)\), not a logarithmically inflated
+grid error. The same pair assertion was checked exhaustively for
+\(2\le m\le8\); no explicit threshold for the eventual analytical argument
+below is claimed, so this is **not** a proof for every \(m\ge2\).
+
+**Why rounding is forced, before comparing candidates.** Write
+\(S_m=-F_m\) as in the [finite tent formula](third-index-spatial-takagi.md),
+so that \(S_m\to T/2\) uniformly on the grid. At an integer cut \(n\)
+each scale \(N=3^j\), \(1\le j\le m\), contributes \(1/P\) times a
+periodic tent. On one period its value is \((1-1/N)k/2\) up to
+\(k=(N+1)/2\), and \((1+1/N)(N-k)/2\) afterwards. The opposite
+heights at a peak and at a trough therefore need different rounding.
+
+* At a reduced triadic cut \(\alpha=u/3^l\), use \(n_0=P\alpha\):
+  it is an exact trough at every scale \(j\le m-l\).
+* At a reduced half-triadic cut \(\alpha=u/(2\cdot3^l)\), \(u\) odd,
+  use \(n_0=P\alpha+1/2\): it is an exact peak at those same scales.
+
+For any nonzero offsets \(d\) with \(|d|/P\to0\), let \(J\) count the
+scales \(j\le m-l\) satisfying \(3^j\ge4|d|+3\). Then \(J\to\infty\).
+At each of these scales displacement from the pinned extremum costs at
+least \(|d|/(3P)\) of oriented ordinate, since it stays on the adjacent
+linear branch and both absolute slopes are at least \(1/3\).
+Every shorter fine scale also contributes with the favorable sign;
+the at most \(l\) coarse scales cost at most \(l|d|/P\) in the opposite
+direction. Thus correcting the ordinate towards its peak/trough has a
+gain of at least \((J/3-l)|d|/P\). This holds even for a single-grid-step
+displacement and does not follow from a continuum approximation alone.
+
+Any subsequence of grid maximizers has a further subsequence converging
+to one of the eight known continuum pairs, with all segment lengths
+bounded below. The energy is smooth as a function of its two abscissae
+and two ordinates on such a neighborhood. At an interior ordinate its
+derivative is twice the left secant slope minus twice the right one.
+At the midpoint this is strictly positive. At the left supplementary
+cut its sign is that of \(T(x)-cx\): positive at \(t_1,t_2\), negative
+at \(1/2-t_1,1/2-t_2\), with the corresponding reflected signs on the
+right. Thus all eight configurations prefer exactly the peaks and
+troughs specified above, with absolute ordinate derivative bounded
+away from zero in a sufficiently small neighborhood. When a nonpinned
+cut is replaced by \(n_0\), the abscissa change costs only \(O(|d|/P)\)
+(the other ordinates and the segment lengths stay bounded). The
+favorable ordinate gain exceeds this cost. The argument treats the
+other cut as fixed; no joint stationarity or independence is assumed.
+A nonpinned global optimum on infinitely many grids would therefore
+give a contradiction. Eventually the eight pinned pairs exhaust all
+candidates.
+
+**How the lattice removes the six ties.** For a pinned cut as above put
+\(D=P/3^l\). The fine scales contribute zero at a trough and
+\((3D-1)(D-1)/(8DP)\) at a peak, by summing their maxima. Evaluate the
+at most two remaining coarse tents directly. Let \(W\) be the displayed
+winning value; the exact margins \(W-B\), for \(P\ge27\), are:
+
+| Pinned continuum pair (with the rounding above) | Margin |
+|---|---|
+| left supplementary \(1/18\) or \(4/9\), then \(1/2\) | \((P-3)(9P^2-14P+9)/(8P^2(P+1)(P+9))\) |
+| left supplementary \(1/6\) or \(1/3\), then \(1/2\) | \((P-3)(P-1)/(2P(P+1)(P+3))\) |
+| \(1/2\), then \(17/18\) or \(5/9\) | \(3(P-1)/(8P^2)\) |
+| \(1/2\), then \(5/6\) or \(2/3\) | zero |
+
+[Lean cleared-margin certificate](TakagiPinnedMargins.lean) checks every
+polynomial factorization, all denominators' positivity, the strict six-way
+comparison and the winning rational expression for the eight explicit
+candidate ordinates. This does not formalize the analytic pinning lemma.
+[Symbolic reconstruction](verify/takagi-pinned-margins.py) derives the
+ordinates and margins directly from the tents;
+[exhaustive cut-pair checker](verify/takagi-finite-three.py) tests the
+unrestricted discrete problem using the raw carry statistics and integer
+cross-products (pass \(\texttt{--extended}\) for \(m=8\)). The continuum
+symmetry \(x\mapsto1-x\) is broken by the one-sided integer carry threshold.
+This is a result about finite digit statistics, not further original-index
+coverage.
