@@ -31,6 +31,16 @@ def tests():
         assert (n%9,n%5)==(2,2) and (m%9,m%5)==(2,0)
         assert prod(d+1 for d in digits(n,5))==3*5**(6*t)
         assert prod(d+1 for d in digits(m,3))==3**(4*t+2)
+    for r in range(3):
+        for s in range(3):
+            if F(r+1,9)>F(s+1,5):
+                w=[(3,9*3**k-9+r, (r+1)*3**k) for k in range(1,50)]
+            else:
+                w=[(5,a*5**(k+1)-5+s,(s+1)*a*5**k)
+                   for a in (1,3) for k in range(1,50)]
+            w=[(p,n,h) for p,n,h in w if (n%9,n%5)==(r,s)]
+            assert len(w)>=7 and all(prod(d+1 for d in digits(n,p))==h for p,n,h in w)
+    print("Nine residue-class spectral endpoints: exact attaining digit patterns checked")
     print("Full-row exact comparisons at fixed powers 3,5:",tested)
     # A bounded experiment about maximum of min individual survival fractions,
     # not about the last possible exception over infinitely many rows.
