@@ -45,7 +45,53 @@ def count(p,A,K):
 def direct(p,A,k):
     return sum(all(comb(x,x//(p**a))%p for a in A) for x in range(p**(k-1),p**k))
 
+def exact_semigroup_checks():
+    # Smallest-length realizations of all numerical semigroups by conductor.
+    raw=0;semigroups=0;tested=0
+    for k in range(1,10):
+        for mask in range(1<<(k-1)):
+            H={0}|{j for j in range(1,k) if mask>>(j-1)&1}
+            if any(a+b<k and a+b not in H for a in H for b in H):continue
+            semigroups+=1
+            for p in (3,5):
+                digits=[int(a in H) for a in range(k)]
+                x=0
+                for d in digits:x=p*x+d
+                for a in range(k+2):
+                    q=x//(p**a)
+                    good=all(l<=r for l,r in zip(digits,digits[a:]))
+                    assert good==(a>=k or a in H)
+                    if k<=5:
+                        assert (comb(x,q)%p!=0)==good
+                        raw+=1
+                    tested+=1
+    # Exact-profile counts independently via rejecting forbidden shifts.
+    from itertools import product
+    for p in (3,5):
+        for A in ((2,3),(2,5),(3,4),(3,5),(3,4,5)):
+            E=ideals(A);gaps=max(E,key=len)
+            def stabilizer_bad(E):
+                missing=set(E)
+                return {a for a in gaps if any(z>=a and z-a not in missing for z in missing)}
+            bad=[stabilizer_bad(e) for e in E]
+            tuples=sum(set.union(set(),*(bad[i] for i in v))==set(gaps)
+                       for v in product(range(len(E)),repeat=p-1))
+            K=50;v=[0]*(K+1)
+            for m in range(1<<len(gaps)):
+                extra=[g for j,g in enumerate(gaps) if m>>j&1]
+                f=count(p,tuple(A)+tuple(extra),K)
+                sign=(-1)**len(extra)
+                for k,y in enumerate(f):v[k]+=sign*y
+            w=v
+            for _ in range(p-2):w=[y-x for x,y in zip(w,w[1:])]
+            assert w[-8:]==[tuples]*8,(A,p,w[-8:],tuples)
+            if p==3 and A==(2,3):
+                assert v[3:]==[3*k-4 for k in range(3,K+1)]
+    print("cutoff/semigroup pairs, residue-coordinate tests, true binomials:",
+          semigroups,tested,raw)
+
 def main():
+    exact_semigroup_checks()
     direct_checks=0;diffs=0
     for p in (3,5):
         for A in ((1,),(2,3),(2,5),(3,4),(4,6),(3,4,5),(4,6,10)):

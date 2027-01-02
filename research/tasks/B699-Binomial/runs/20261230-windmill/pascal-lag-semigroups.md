@@ -140,3 +140,90 @@ arguments, not claimed as fully formalized.
 general leading coefficient, and independent gap-ideal enumeration.
 No full index or unresolved counterexample space is eliminated by
 these distributions.
+
+## Inverse result: which zero-lag spectra can a single row have?
+
+Here the variable is the displacement, not the unknown prime in the
+Erdős problem. Fix \(p=3\) or 5 and define
+\(R_a(x)=v_p{x\choose\lfloor x/p^a\rfloor}\) and
+\(Z(x)=\{a\ge0:R_a(x)=0\}\). For a positive \(k\)-digit row:
+
+1. **Depths are subadditive:** \(R_{a+b}(x)\le R_a(x)+R_b(x)\)
+   simultaneously for all \(a,b\). Hence \(Z(x)\) is a numerical
+   semigroup, with all \(a\ge k\) present.
+2. **No other zero-set restriction is possible.** For every numerical
+   semigroup \(S\) and every \(k\ge1\) at least its conductor, there
+   is one \(k\)-digit row with \(Z(x)=S\), using only the base-\(p\)
+   digits zero and one. Consequently the shortest length is exactly
+   \(\max(1,\operatorname{conductor}(S))\).
+3. For fixed \(S\), let \(A(E)=\{t:t+E\subseteq E\}\) be the atom
+   monoid. The number of \(k\)-digit rows with **exact** zero set \(S\)
+   is eventually a polynomial with leading term
+   \[
+    \frac{k^{p-2}}{(p-2)!}
+     \#\{(E_1,\ldots,E_{p-1})\in\mathcal E(S)^{p-1}:
+                   A(E_1)\cap\cdots\cap A(E_{p-1})=S\}.
+   \]
+   This positive coefficient is distinct from the count \(J^{p-1}\)
+   testing only containment. For ternary rows and
+   \(S=\langle2,3\rangle\), the exact count is \(3k-4\) for \(k\ge3\):
+   subtract the \(k+1\) positive-leading, nondecreasing ternary words
+   from \(4k-3\).
+
+For (1) put \(u=\lfloor x/p^a\rfloor,\ v=\lfloor u/p^b\rfloor\).
+The two ways to count \(v\)-subsets of a \(u\)-subset give
+\({x\choose u}{u\choose v}={x\choose v}{x-v\choose u-v}\).
+Furthermore deleting the same low digits from the row and column
+cannot create extra borrows in any surviving high position. Applied
+to \((x,\lfloor x/p^b\rfloor)\), this bounds the depth of
+\({u\choose v}\) by \(R_b(x)\). The binomial product gives the claim.
+The constant in the inequality cannot be reduced: on
+\(x=p^K,\ a+b\le K\), one has \(R_a=a,\ R_b=b,\ R_{a+b}=a+b\)
+by counting the single borrow chain (including the zero-lag case).
+
+For (2), write the digits of \(x\) from the most significant end as
+\(d_i=1_{i\in S}\) for \(0\le i<k\). The first digit is one.
+Every \(a\in S\) preserves all digit inequalities by addition. For
+\(a\notin S\), necessarily \(a<k\), and the pair
+\(d_0=1>d_a=0\) witnesses failure on that very row. Shorter lengths
+cannot realize a missing shift at the Frobenius number because the
+shifted column is then zero.
+
+For (3), take the separated, boundary-free threshold starts used in
+(1) of the preceding section, with separation larger than twice the
+conductor plus two. Testing a gap \(a\notin S\) amounts to testing
+whether every one of its independent tails is preserved by shift
+\(a\): any failure occurs within a bounded distance of that tail's
+starting point, so it survives clipping. The complementary bad
+configurations cost one degree in \(k\). The exact-set coefficient
+counts precisely the displayed ordered tuples. It is positive:
+\(E_1=S\) by itself detects every gap. Eventual polynomiality also
+follows directly by finite inclusion-exclusion over the gaps, since
+adjoining any gaps to the generators of \(S\) still gives gcd one.
+
+**Known correspondence and what is being transferred.** For binary-valued
+digits the inverse construction amounts to the classical atom monoid
+of a numerical set: extend its ones by all positions past the word,
+so the permitted shifts are exactly its stabilizer. For general
+bounded digits, intersect the stabilizers of the threshold sets
+(extend each by all positions past the word, and translate its
+minimum to zero when needed). See Chen, Kaplan, Lawson, O'Neill and
+Singhal, [*Enumerating numerical sets associated to a numerical
+semigroup*, v2](https://arxiv.org/abs/2211.17090v2),
+[Discrete Applied Mathematics 341 (2023)](https://doi.org/10.1016/j.dam.2023.08.010).
+The atom monoid and inverse enumeration problem are existing
+mathematics; the base-\(p\) Pascal encoding, subadditive *positive*
+depths and weighted multi-threshold enumeration here should not be
+confused with inventing those objects.
+
+[Full Lean realization and subadditivity](LagSpectrumInverse.lean):
+the theorem produces one actual integer with the declared number of
+digits and simultaneously the required nondivisibility equivalence
+for every shift, plus the length obstruction and the full-valuation
+subadditivity theorem. Four clean axiom audits use standard axioms or
+subsets. The eventual counting polynomial is a paper proof. The
+[verifier](verify/pascal-lag-semigroup.py) also checks 110 different
+cutoff/semigroup combinations through length nine, 2,044 coordinates
+(including 210 evaluations by ordinary binomials), and the predicted
+exact-profile leading coefficients at five example semigroups in each
+of the two named bases.
