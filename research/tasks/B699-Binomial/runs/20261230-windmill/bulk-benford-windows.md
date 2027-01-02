@@ -171,3 +171,5 @@ inconclusive. These finite counts neither prove nor estimate a universal
 asymptotic error constant. The density and discrepancy arguments are
 paper proofs, with the actual finite local-to-interval step verified in
 Lean; no full original index or worldwide priority claim follows.
+
+[Sharp small-window laws at reciprocal place-value slopes](bulk-lag-spectrum.md) give a rate for genuine window exceptions, not just a bound on failure of a certificate. The moving reference depth changes the power exponent.
