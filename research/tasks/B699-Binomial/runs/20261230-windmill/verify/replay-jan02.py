@@ -6,7 +6,7 @@ No existing project-local .olean is used. Prebuilt locked Mathlib is needed."""
 from argparse import ArgumentParser
 from pathlib import Path
 import os,re,shutil,subprocess,tempfile
-TARGETS="""AffinePascalCarry BinarySectorPeak BinaryPascalShell BoundedCarryExcursion BulkWindow DyadicPascalTube FixedRowMixture HammingBallCubic HammingQuartic LagSemigroup LagSpectrumInverse MixedRadixCrown PascalCarryMass PascalColorWindows PascalDensityIsland PascalDensityIslandTransfer PascalDensitySpectrum PascalLocalDepthMix PascalRationalRay PascalRayPressure PascalRayVariance PascalReflection PascalShellGrid PascalSlidingBoxes PascalThreeFiveAtoms PascalThreeRowCrown PointwisePascalTransfer QuinaryEnvelope PositiveCostCut ScaledPascalWindows SparsePascalSurvival TakagiPinnedMargins TakagiThreeCertificate ThirdDepthRetention ThirdRareDigits""".split()
+TARGETS="""AffinePascalCarry BinarySectorPeak BinaryPascalShell BoundedCarryExcursion BulkWindow CubicJetHexagon DyadicPascalTube FixedRowMixture HammingBallCubic HammingQuartic LagSemigroup LagSpectrumInverse MixedRadixCrown PascalCarryMass PascalColorWindows PascalDensityIsland PascalDensityIslandTransfer PascalDensitySpectrum PascalLocalDepthMix PascalRationalRay PascalRayPressure PascalRayVariance PascalReflection PascalShellGrid PascalSlidingBoxes PascalThreeFiveAtoms PascalThreeRowCrown PointwisePascalTransfer QuinaryEnvelope PositiveCostCut ScaledPascalWindows SparsePascalSurvival TakagiPinnedMargins TakagiThreeCertificate ThirdDepthRetention ThirdRareDigits""".split()
 STANDARD={"propext","Quot.sound","Classical.choice"}
 def main():
     ap=ArgumentParser();ap.add_argument("--sources",type=Path,default=Path(__file__).resolve().parent.parent)
