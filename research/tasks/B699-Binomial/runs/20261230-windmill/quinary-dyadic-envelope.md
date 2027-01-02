@@ -144,5 +144,4 @@ satisfy \(3(n/2^{v_2(n)})^3<2^{v_2(n)}\); an unbounded binary depth
 does not imply that scale-sensitive inequality. This result is an
 extremum for the two named depth tests, not an exclusion of all possible
 counterexample columns, nor a statement that the conjecture fails on the
-fraction not accounted for. The congruence-extremum theorem and its
-application are paper plus exact computation, not Lean-certified.
+fraction not accounted for. The extremum proof and its application combine a paper argument with exact computation. The [Lean kernel certificate](QuinaryEnvelope.lean) independently checks all three finite comparison tables, including strict isolation of the three heads and branches, with a shorter cutoff of 250. It evaluates weighted quinary digit transfers using integer numerators, four padded digits and denominator 625. Its three declarations replay with only `propext`; neither Kummer's interpretation of that checker nor the limiting argument is claimed to be formalized here.
