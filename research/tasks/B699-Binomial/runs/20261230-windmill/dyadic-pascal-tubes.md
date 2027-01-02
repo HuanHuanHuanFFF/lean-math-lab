@@ -24,8 +24,7 @@ Write \(D=(p-1)(S-1+a)\). For any fixed \(\eta>0\), put
 \(W=N\exp[-(\log(H+2))^{D+\eta}]\). At every sufficiently large
 \(H\), for every integer \(n,j\) with
 \[
- |n-N|\le W,\quad |j-n/P|\le W,\quad 0\le j\le n,
- \qquad v_p{n\choose j}\ge S .
+ |n-N|\le W,\quad |j-n/P|\le W,\quad 0\le j\le n\quad\Longrightarrow\quad v_p{n\choose j}\ge S .
 \]
 Here the valuation inequality is the **conclusion** from the three
 displayed hypotheses. More quantitatively, replace the two widths by

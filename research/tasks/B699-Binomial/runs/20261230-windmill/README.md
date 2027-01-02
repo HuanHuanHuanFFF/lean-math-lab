@@ -92,3 +92,8 @@
 [帕斯卡行支撑密度的聚点谱](pascal-density-spectrum.md)：对固定 3 或 5 的任一固定正幂，整行密度的所有极限都是有理数，只有零能经受任意有限次聚点抽取；首次幂还给出可达第二档的精确间隙。两色极限落在坐标轴上，不是二维区域。这个拓扑刻画有纸证，Lean 只认证有限核心。
 
 [固定两色反射的精确半径](pascal-reflection.md)：3 与 5 的共同对称窗口达到锐平方根量级，并有临界二阶矩；不能将跨行对称误作原题同一行的证明。
+
+### January 2 · prescribed-color dyadic tubes and their scope
+
+- [Two-dimensional all-large dyadic tubes at reciprocal place values](dyadic-pascal-tubes.md): closed portion of the original i=3 domain, including growing odd parts; pinned finite certificates and stated unformalized analytic step.
+- [Reciprocal-slope entropy and a ternary-digit obstruction at the exact center](reciprocal-slice-entropy.md): polynomial zero-depth language precisely at place values, exponential otherwise; distinction between exponent-density and all-center statements.
