@@ -92,9 +92,15 @@ legal column of a pair. It adds no fully solved index to Erdős #699.
 coefficients at \(p=3,5\) and arbitrary exponent, the inclusion and
 cardinality of the forced class, the sharp upper bound on the reduced row
 when \(N\ge Q\), and the reflection necessity \(N\equiv-1\bmod Q\) under
-strict supercriticality. The high-block transfer and its equality
-classification above are paper proofs. Compile after SparsePascalSurvival
-in the pinned environment. [Python reproduction](verify/pascal-density-spectrum.py)
+strict supercriticality. [Lean transfer and classification](PascalDensityIslandTransfer.lean),
+importing that first module, proves trailing-block replication of the exact count,
+the termwise higher-power valuation identity, the first-power full-support
+classification, and the complete strict near-full equivalence on reduced
+nonfull rows at **both fixed colors** and every positive exponent. Six
+kernel declaration audits use only `propext`, `Classical.choice`, and
+`Quot.sound`. The displayed aggregated convolution and statements for
+arbitrary primes are paper results, not claimed formalized. Compile after
+SparsePascalSurvival in the pinned environment. [Python reproduction](verify/pascal-density-spectrum.py)
 checks 96,000 full/near-full classifications and 960 direct upper-word
 identities using a separate finite carry automaton; the companion checks
 3,608 counts against ordinary binomial coefficients. This finite evidence
