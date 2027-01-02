@@ -1,0 +1,45 @@
+# Which individual ternary traces can be thin? A sharp extremal theorem and a cubic-index consequence
+
+A row with many nonzero ternary digits can have a singleton complete trace; [eliminating every singleton on powers of two already meets Erdős #406](pascal-mid-trace.md). But the trace on which **the prime 3 is actually absent** is not an arbitrary trace. In this note we characterize the only valuation band in which small classes can occur, and derive individual-trace conclusions for the original third column without assuming #406. All primes here are the two named colors 3 and 5.
+
+## Sharp extremal volume
+
+Let \(s\ge1\) count the nonzero ordinary ternary digits of a row, \(t\) the number of outgoing borrows on a particular realized complete ternary trace, and \(r\) the number of nonempty consecutive runs of these borrows. By Kummer, \(t\) is the ACTUAL 3-adic exponent of every binomial coefficient in that class. Its volume \(V\) counts columns. For \(t>0\) we have \(1\le r\le\min(s,t)\). The smallest possible \(V\) over all rows/traces with the specified \(s,t,r\) is
+\[
+  \begin{cases}
+   2^{|s-t-r|},&s\ge t,\\
+   2^r3^{t-s},&s<t .
+  \end{cases}                                                     \tag{1}
+\]
+For \(t=0\) the minimum is \(2^s\). Thus, allowing \(r\) to vary, the unrestricted minimum is \(2^{s-2t}\) if \(s>2t\), 1 if \(t<s\le2t\), and \(2\cdot3^{t-s}\) if \(1\le s\le t\). In particular both unusually low and unusually HIGH valuations force many independent free choices in the disclosed trace.
+
+On rows divisible by four the following is exact for every \(s\ge2,t\ge0\). There are no nonzero such rows with \(s=1\). Put \(d=s-2t,\ k=t-s\):
+- \(d>0\) even: \(2^d\); \(d\ge3\) odd: \(3\cdot2^{d-1}\); \(d=1\): 4.
+- \(t<s\le2t\): 1.
+- \(s\le t\): \(4\cdot3^k\) for even \(k\), and \(3^{k+1}\) for odd \(k\).
+
+These sharp constructions range over all \(4\mid n\); they do not assert attainment on the narrower public cubic envelope.
+
+**Proof.** Read a raw ternary trit \(d_i\) with incoming/outgoing binary carries \(b,b'\). A raw pair-sum \(d_i+3b'-b\) has width \(1,2,3,2,1\) at symbols \(0,1,2,3,4\). Invalid symbols are forbidden. For transitions \(00,01,11,10\) the unique width-one ordinary digits are respectively \(0,1,2,1\). There are \(r\) starts, \(r\) ends and \(t-r\) continuations. At minimum width these contribute \(t+r\) nonzero digits. Extra nonzero digits cost at least a factor two each and can all be placed on clear sites. To lower the count, an end must remain nonzero, a start may become zero at cost two, and a continuation may become zero at cost three. Use up to \(r\) cheap starts first, then continuations. This both proves and attains (1): choose arbitrary runs of those lengths with intervening clear zeros. Minimizing in \(r\) gives the unrestricted formula.
+
+For \(4\mid n\), the number of width-two sites is even, and if there are none the number of width-three sites is even, by [the exact class spectrum](pascal-thin-traces.md). When \(d>0\), at least \(d\) free sites are needed. For odd \(d\ge3\) one width three and \(d-1\) width twos are optimal; for \(d=1\) the spectrum excludes sizes 2 and 3. Attainment: take \(t\) isolated unit-carry runs. Add \(d\) ordinary ones, changing one to an ordinary two for odd \(d\ge3\); their free horizontal positions allow the signed residue sum modulo four to be zero (at least two ordinary ones remain). For \(d=1\) also change the ending digit of one run from one to two, so there are two width-two corrections of \(+1\) raw value; choose their positions of opposite parity. For positive even \(d\) choose half of the surplus ones in each parity. In the middle band use only width-one symbols; their row is automatically a multiple of four.
+
+Finally for \(s\le t\), at least \(k=t-s\) continuations must be on ordinary zero digits, since there are at most \(s-r\) nonzero outgoing-carry digits and at most \(r\) zero starts. Each such continuation has width three. With any width-two site the cost is therefore at least \(4\cdot3^k\). Without one, all starts must be on digit one, so at least \(k+r\) width threes are necessary and their number is even. For odd \(k\) take one run, no changed start, and \(k+1\) zero continuations. Its number of width threes is even, giving \(4\mid n\). For even \(k\) take two runs with both starts on zero and \(k\) zero continuations. There are enough continuations since \(s\ge2\); shift one entire run to make the two starts have opposite position parities. The \(k\) raw symbols 2 then contribute zero modulo four in total, as do the two raw symbols 3 combined and all the anchors. These attain both claimed minima.
+
+## From an individual extreme trace to the original index \(i=3\)
+
+The number \(F\) of freely variable coordinates in any realized trace satisfies
+\[
+     F\ge \max(s-2t,\ t-s,\ 0).
+\]
+The first inequality follows because a nonzero digit off all incident carry edges has width at least two; the second follows also from the zero continuations in the previous proof. Write \(G=\max(s-2t,t-s,0)\). On every trace with \(G\to\infty\), including the **actual zero-borrow class**, the residue of its column modulo any fixed \(5^a\) becomes uniform, on the full row and the legal half \(4\le j\le n/2\). Uniformity is over **each specified complete trace**, not only a union such as \(t\le K\). This works in particular for every expanding row in the [public binary cubic envelope](cubic-shell-local-depth.md) with \(t\le(1/2-\epsilon)s\), or \(t\ge(1+\epsilon)s\), since that fixed-base digit argument gives \(s\to\infty\). A proposed generalization into the middle interval cannot be justified by row digit count alone, even under \(4\mid n\).
+
+More quantitatively a single residue atom is \(O(1/M+1/\sqrt F)\) for \(M=5^a\), on either half. On full traces this is the elementary Fourier–Hölder estimate in [the rare-fiber note](pascal-rare-fiber.md). On the legal half expose the highest \(\lfloor F/2\rfloor\) free trits: they determine the reflection ordering except with probability at most \(3^{-\lfloor F/2\rfloor}\). On determined branches the remaining \(F-\lfloor F/2\rfloor\) choices still obey the same bound; remove at most four endpoints and normalize. For fixed \(M\), the same argument yields exponentially small absolute discrepancy. This explicitly handles nonsymmetric tests even on the legal half.
+
+Suppose \(n\bmod5=r_0\le2\) and \(D=v_5(n-r_0)\ge1\). For \(n\ge8\), \(D=v_5{n\choose3}\). If \(1\le a\le D\) and \(j\bmod5^a>r_0\), **every** level \(a,\ldots,D\) borrows, whence \(v_5{n\choose j}\ge D-a+1\). For fixed \(a\), the conditional probability of losing at least \(a\) powers from the third column is thus at most \((r_0+1)/5^a+o(1)\) on *each individual* trace with \(G\to\infty\); if \(D<a\) that probability is zero. At moving depth \(D\), the probability that 5 is absent is \(O(5^{-D}+1/\sqrt G)\). In particular when \(D,G\to\infty\), even conditional on one of these fully disclosed traces the actual loss is bounded in probability and the target/reference depth ratio has lower limit at least one **in probability** (upper valuations can exceed the reference).
+
+**Concrete family.** Take \(h=12\cdot5^b,\ n=2^h\). The row is in the true public three-index shape, \(n\equiv1\bmod9\) and \(D=b+1\) by lifting \(v_5(2^{12}-1)=1\). The ternary digit count grows by the established independent-base result already cited above. On EVERY row of this sequence in the asymptotic sense, among legal \(j\) for which 3 contributes nothing, all but a vanishing fraction have the original common prime 5, even retaining all but a tight number of the \(b+1\) target powers. This is not a result about every column; some such columns could still require an entirely different prime. Relative conditioning matters precisely because the original missing-3 population may be very small.
+
+An exact low-mask calculation confined to the legal zero-ternary-trace population gives the following certified lower bounds for having the target prime 5: \(h=12:60.2803\%\); \(60:92.0000\%\); \(300:98.3999\%\); \(1500:99.6799\%\), all rounded DOWN. It counts only the sufficient low-digit event, not all successes, and does not use a pooled sample of exponents.
+
+**Evidence.** [Lean](PascalExtremeTrace.lean) relates the outgoing count to the actual valuation, proves both finite free-site lower inequalities on original columns, and proves the true quinary block implication. The full sharp classification, Fourier bounds and asymptotics are paper proofs. [Independent integer checks](verify/pascal-extreme-trace.py) traversed all 45-trit transition/count states, checking universal lower bounds on the terminal zero-carry portion of 16,155 compressed live states and exact attainments for \(2\le s\le15,\ 0\le t\le15\). The named examples use exact integer counts, with the smallest also compared against literal binomials. None of this purports to solve the full Erdős problem.
