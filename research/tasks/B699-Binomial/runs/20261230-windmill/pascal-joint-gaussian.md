@@ -17,6 +17,8 @@ keeping the *same full-row centers and scales*. Normalized position inside that 
 
 **A mixed non-Gaussian example.** On \(n=3^m\) and \(0<j<n\), \(m-X_3=v_3(j)\); the equality follows from \(j\binom nj=n\binom{n-1}{j-1}\) and the all-maximal ternary row \(n-1\). The two endpoints are negligible. Hence this deficit tends to the zero-based geometric law \(\Pr(k)=(2/3)3^{-k}\), while the standardized \(X_5\) tends to a Gaussian **independent of the geometric variable**. For \(m\equiv3\bmod4\) both named primes occur in the actual third column.
 
+The [functional extension](pascal-path-law.md) treats arbitrary fixed finite palettes and path fluctuations, including a single central valuation pinned to an exact integer.
+
 ## 1. Finite-scale estimates
 
 Put \(N=n+1\). View the physical column as a uniform real point on \([0,N)\), rounded down: all actual borrow thresholds fall on integer boundaries. At scale \(a=p^i\le N\), write \(f_i\) for the borrow indicator minus its mean over one period; the row sum differs from \(\sum f_i\) only by a constant. Set \(s_i\) equal to the variance of this periodic indicator. For \(a\le b=p^j\), its full-period product with \(f_j\) is \(s_i a/b\), by the one-digit contraction (sample \(j\) independent lower-base digits in a padded box). More generally, on an interval \(\mathcal I\) of length \(W\ge b\),
