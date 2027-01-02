@@ -60,3 +60,5 @@ For \(0<t\le1/3\), apply induction \(S_{m-1}(w)\le J^*_{m-1}\sqrt{w(1-w)}\) at \
 The reflected outer band uses \(\theta\) in place of \(1-\theta\), with the same inductive bound. For \(m\ge2\), \(\theta\le5/9\), so the squared bound in either outer band is at most \(25/162+3/16<169/405=(J_2^*)^2\le(J_m^*)^2\). This finishes the induction and proves uniqueness and (2). It also independently recovers the two-bin limit in (1).
 
 The fixed-\(K\) formula leaves a concrete question: what are its optimal breakpoints for three intervals, and does the excess above \((\log_3 K)/2\) remain bounded as \(K\) grows? The [rational checks](verify/ternary-rare-boundary.py) include the discrete tent identity and finite exact two- and three-interval optima; no continuum optimum for \(K=3\) is asserted.
+
+**2027-01-02 update:** the [bounded-remainder theorem](spatial-information-bounded-remainder.md) answers the growing-\(K\) question affirmatively, uniformly even in the radix. It does not assume optimal cut locations.
