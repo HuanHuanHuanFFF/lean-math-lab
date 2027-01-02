@@ -97,3 +97,6 @@
 
 - [Two-dimensional all-large dyadic tubes at reciprocal place values](dyadic-pascal-tubes.md): closed portion of the original i=3 domain, including growing odd parts; pinned finite certificates and stated unformalized analytic step.
 - [Reciprocal-slope entropy and a ternary-digit obstruction at the exact center](reciprocal-slice-entropy.md): polynomial zero-depth language precisely at place values, exponential otherwise; distinction between exponent-density and all-center statements.
+
+- [Entire binary-rich shell: adaptive interior strips and sharp power](binary-rich-pascal-strips.md): on all suitably active cubic-shape rows, every fixed exponent below 3/4 works at the relevant reciprocal digit place; the critical power permits named-color failures. Ineffective theorem, not a whole-index result.
+- [Affine carry universality](affine-carry-universality.md): correlated affine inputs have exactly the independent two-summand carry chain under a three-unit criterion, with simultaneous original-window consequences at 1/8 and other slopes.

@@ -157,3 +157,75 @@ and separately checks 13,419 small cells against ordinary binomials.
 and perturbation bounds for actual binomial coefficients; the
 logarithmic-forms transfer, asymptotics and counting argument are
 paper proofs, not Lean certifications.
+## More than isolated powers: sparse signed binary heads, uniformly
+
+There is an effective extension in which the binary exponents can
+vary independently; the center is no longer a fixed multiple of a
+power of 2. Say \(X>0\) has \(l\) nonzero binary digits, or more
+generally an expansion in \(l\) signed digits \(\pm2^v\) with no
+two exponents adjacent. Let \(U\ge1,\ |n-X|\le U,\
+|Pj-n|\le U,\ 0\le j\le n\), and \(n\) large. Write
+\(d=v_p{n\choose j}\). With a constant \(C\) depending only on the
+prescribed \(p,P\), the following tradeoff holds when \(U\le c_P n\):
+\[
+  1+\log(n/U)\ \le\
+     (C\log\log(3n))^{\,l+(p-1)(d+a)-1}.                 \tag{2}
+\]
+For \(U\) comparable to \(n\) the inequality is vacuous after
+enlarging \(C\). In fact only the nonzero terms of the binary head
+above \(U\) need be counted, provided its omitted tail is \(O(U)\).
+Thus the row's lower binary digits need not be sparse.
+
+For example, fix \(l,S\). Every sufficiently large such center has
+the entire two-dimensional box at prescribed depth at least \(S\)
+for width
+\[
+  U=X\exp[-(\log\log(3X))^{\,l+(p-1)(S-1+a)-1+\eta}]
+\quad(\eta>0).
+\]
+At the polynomial width \(U=X^{1-\delta}\), (2) even permits an
+**unbounded** number of signed binary places: if
+\(l\le(1-\eta)\log\log X/\log\log\log X\), the minimum depth in the
+box is at least \((\eta/(p-1)-o(1))\log\log X/\log\log\log X\).
+The original i=3 consequence requires that the reference is active
+on the *actual* row \(n\). This is not a statement about all binary
+rows, nor is a finite sparse-prefix check a proof of an asymptotic.
+
+**Proof of (2).** Take the least \(Q=p^e>U\) and the same signal
+\(z=PQy\) as before. Then \(|(P-1)X-z|\ll_P U\), and \(z\)
+has \(m\le(p-1)(d+a)\) nonzero base-\(p\) places. Discard terms
+\(\le U\) in either head, at a total additional cost \(O_P(U)\)
+by geometric summation. Denote the two lists of place powers by
+\(2^{h_1}>\dots,\ p^{k_1}>\dots\), suppressing coefficients in
+the notation. Both top terms are comparable to \(n\); every partial
+sum starting from the top remains comparable to \(n\). For signed
+non-adjacent binary digits this follows because the complete
+opposite-sign lower tail has magnitude at most \(2^{h_1}/3\).
+For an unsigned binary or positive base-\(p\) head it is immediate.
+If \(U\) is so large that one of these heads disappears, \(\log(n/U)\)
+is already bounded.
+
+Start with both leading places exposed. At any stage write the two
+partial sums as \(A2^{h_i},Bp^{k_j}\), with positive integers \(A,B\)
+and \(\log\max(A,B)\ll_P G\), where
+\(G=1+\max(\log(n/2^{h_i}),\log(n/p^{k_j}),0)\).
+Let \(V\) be the largest unexposed place or \(U\) if none remain,
+and \(G'=1+\max(0,\log(n/V))\). Geometric tails give
+\(|A2^{h_i}/(Bp^{k_j})-1|\ll_P V/n\).
+When the ratio is not one, the same classical real logarithmic-forms
+bound as above yields \(G'\le C G\log\log(3n)\):
+the third rational height is \(\log\max(A,B)\) and the two exponents
+are \(O(\log n)\). **Exact coincidence cannot invalidate the
+argument**: \(p^{k_j}\mid A\) since \(p\) is odd, whence
+\(\log n\le \log A+G+O(1)\ll_P G\) and the same inequality follows
+without logarithmic forms. If any place remains, expose one attaining
+\(V\); the new \(G\) is at most the maximum of the two preceding
+values. There are at most \(l+m-1\) steps including the final
+comparison to \(U\). The initial \(G\) is bounded independently of
+\(l,m\) and of all place gaps. This proves (2).
+
+This is a robust window adaptation of the classical two-base
+digit-gap method, not an assertion that the underlying representation
+principle is new. See C. L. Stewart, [On the representation of an
+integer in two different bases](https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/j-reine-ange-math-1980.pdf),
+J. reine angew. Math. 319 (1980), and the Matveev source above.
